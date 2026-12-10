@@ -88,6 +88,8 @@ body.aem-editing .aem-editable { outline: 1px dashed rgba(177, 149, 52, 0.5); ou
 
 /* An open menu goes above every other edit button on the page. */
 body.aem-editing .aem-editable > .aem-hover.aem-open { z-index: 60; }
+/* ...and the element it belongs to goes above its neighbours (see setOpen). */
+body.aem-editing .aem-editable.aem-has-open { z-index: 70; }
 
 /* Category and team headings: the button sits just after the heading's text.
    Its holder takes no width, so the text stays centred. */

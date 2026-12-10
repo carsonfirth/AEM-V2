@@ -1266,6 +1266,12 @@
 	/** Open or close a menu holder, keeping aria-expanded in step. */
 	function setOpen(holder, open) {
 		holder.classList.toggle("aem-open", open);
+		// Lift the whole tile/video/heading too: a tile that's focused (or
+		// hovered) is its own layer, so its menu alone can't rise above the
+		// next tile (on phones the next wrestler's picture covered the menu).
+		if (holder.parentNode && holder.parentNode.classList) {
+			holder.parentNode.classList.toggle("aem-has-open", open);
+		}
 		var btn = holder.querySelector("[aria-expanded]");
 		if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
 	}

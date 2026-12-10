@@ -642,3 +642,27 @@ def test_wrestler_page_search_matches_tag_team(server, page):
     page.fill("#searchInput", "private party")
     expect(page.locator(".video:visible video")).to_have_attribute("aria-label", "Silly String")
     expect(page.locator(".moveset", has_text="Finishers")).to_be_hidden()
+
+
+@pytest.mark.parametrize("width", [390, 1280])
+def test_an_open_wrestler_menu_is_above_the_next_tile(server, browser, width):
+    """On phones the menu of a wrestler opens over the tile below it; a
+    focused tile is its own layer, so that tile used to cover the menu."""
+    base, _ = server
+    ctx = browser.new_context(viewport={"width": width, "height": 900})
+    page = ctx.new_page()
+    page.goto(f"{base}/{ADMIN_PREFIX}/")
+    expect(page.locator(".aem-toolbar")).to_contain_text("local@dev")
+    page.click("#aem-edit-toggle")
+    tile = page.locator(".pfp", has_text="AARON SOLO")
+    tile.locator(".aem-menu-btn").click()
+    items = tile.locator(".aem-menu button")
+    expect(items.first).to_be_visible()
+    for i in range(items.count()):
+        item = items.nth(i)
+        box = item.bounding_box()
+        top = page.evaluate("""([x, y]) => { const el = document.elementFromPoint(x, y);
+            const b = el && el.closest('button'); return b ? b.textContent : (el ? el.tagName : null); }""",
+                            [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2])
+        assert top == item.text_content(), (width, item.text_content(), top)
+    ctx.close()
