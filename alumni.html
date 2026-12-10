@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="A compendium of wrestling moves from the stars of All Elite Wrestling. Video catalogue of finishers, signature moves, submissions, and tag team moves featuring AEW wrestlers."
+		/>
+		<link rel="stylesheet" href="style.css" />
+		<title>All Elite Moves</title>
+
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script
+			async
+			src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+		></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+
+			gtag("config", "G-45DZXZZWFM");
+		</script>
+	</head>
+	<body>
+		<header>
+			<a href="index.html"
+				><img class="logo" src="Graphics/allelitemoves.png" alt="Home" height="171"
+			/></a>
+		</header>
+		<nav id="navbar">
+			<a class="navitem" href="index.html">Main</a>
+
+			<script>
+				window.onscroll = function () {
+					myFunction();
+				};
+
+				var navbar = document.querySelector("nav");
+				var sticky = navbar.offsetTop;
+
+				function myFunction() {
+					if (window.pageYOffset >= sticky) {
+						navbar.classList.add("sticky");
+					} else {
+						navbar.classList.remove("sticky");
+					}
+				}
+			</script>
+			<a class="navitem" href="#men">Men</a>
+			<a class="navitem" href="#women">Women</a>
+			<input
+				class="searchfield"
+				type="text"
+				id="searchInput"
+				placeholder="Search"
+			/>
+
+			<script>
+				const searchInput = document.getElementById("searchInput");
+				const images = document.getElementsByClassName("pfp");
+
+				searchInput.addEventListener("input", function () {
+					const searchTerm = searchInput.value.toLowerCase();
+					for (const image of images) {
+						const altText = image
+							.getElementsByTagName("img")[0]
+							.alt.toLowerCase();
+						if (altText.includes(searchTerm)) {
+							image.style.display = "";
+						} else {
+							image.style.display = "none";
+						}
+					}
+				});
+			</script>
+		</nav>
+
+		<div id="men" class="textheading">Men</div>
+		<hr />
+		<div class="profile">
+                        <div class="pfp">
+				<a href="men/Action Bronson/"
+					><img
+						src="men/Action Bronson/Action Bronson.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Action Bronson"
+				/></a>
+				<div class="nameplate">ACTION BRONSON</div>
+			</div>
+            <div class="pfp">
+				<a href="men/Adam Priest/"
+					><img
+						src="men/Adam Priest/Adam Priest.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Adam Priest"
+				/></a>
+				<div class="nameplate">ADAM PRIEST</div>
+			</div>
+			<div class="pfp">
+				<a href="men/Aero Star/"
+					><img
+						src="men/Aero Star/Aero Star.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Aero Star"
+				/></a>
+				<div class="nameplate">AERO STAR</div>
+			</div>
+            <div class="pfp">
+				<a href="men/Arn Anderson/"
+					><img
+						src="men/Arn Anderson/Arn Anderson.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Arn Anderson"
+				/></a>
+				<div class="nameplate">ARN ANDERSON</div>
+			</div>
+			<div class="pfp">
+				<a href="men/Alan Angels/"
+					><img
+						src="men/Alan Angels/Alan Angels.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Alan Angels"
+				/></a>
+				<div class="nameplate">ALAN ANGELS</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Andrei Arlovski/"
+					><img
+						src="men/Andrei Arlovski/Andrei Arlovski.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Andrei Arlovski"
+				/></a>
+				<div class="nameplate">ANDREI ARLOVSKI</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Anthony Henry/"
+                    ><img
+                        src="men/Anthony Henry/Anthony Henry.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Anthony Henry"
+                /></a>
+                <div class="nameplate">ANTHONY HENRY</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Atlantis/"
+                    ><img
+                        src="men/Atlantis/Atlantis.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Atlantis"
+                /></a>
+                <div class="nameplate">ATLANTIS</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Atlantis Jr/"
+                    ><img
+                        src="men/Atlantis Jr/Atlantis Jr.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Atlantis Jr"
+                /></a>
+                <div class="nameplate">ATLANTIS JR</div>
+            </div>
+            <div class="pfp">
+                <a href="men/Bad Dude Tito/"
+                    ><img
+                        src="men/Bad Dude Tito/Bad Dude Tito.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Bad Dude Tito"
+                /></a>
+                <div class="nameplate">BAD DUDE TITO</div>
+            </div>
+			<div class="pfp">
+				<a href="men/Baron von Raschke/"
+					><img
+						src="men/Baron von Raschke/Baron von Raschke.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Baron von Raschke"
+				/></a>
+				<div class="nameplate">BARON VON RASCHKE</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Bear Boulder/"
+                    ><img
+                        src="men/Bear Boulder/Bear Boulder.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Bear Boulder"
+                /></a>
+                <div class="nameplate">BEAR BOULDER</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Bear Bronson/"
+                    ><img
+                        src="men/Bear Bronson/Bear Bronson.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Bear Bronson"
+                /></a>
+                <div class="nameplate">BEAR BRONSON</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Big Bill/"
+					><img
+						src="men/Big Bill/Big Bill.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Big Bill (Big Cass)"
+				/></a>
+				<div class="nameplate">BIG BILL</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Big Boom AJ/"
+                    ><img
+                        src="men/Big Boom AJ/Big Boom AJ.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Big Boom AJ"
+                /></a>
+                <div class="nameplate">BIG BOOM AJ</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Big Justice/"
+                    ><img
+                        src="men/Big Justice/Big Justice.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Big Justice"
+                /></a>
+                <div class="nameplate">BIG JUSTICE</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Bobby Fish/"
+					><img
+						src="men/Bobby Fish/Bobby Fish.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Bobby Fish"
+				/></a>
+				<div class="nameplate">BOBBY FISH</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Brian Pillman Jr/"
+					><img
+						src="men/Brian Pillman Jr/Brian Pillman Jr.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Brian Pillman Jr (Lexis King)"
+				/></a>
+				<div class="nameplate">BRIAN PILLMAN JR</div>
+			</div>
+			<div class="pfp">
+				<a href="men/Brock Anderson/"
+					><img
+						src="men/Brock Anderson/Brock Anderson.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Brock Anderson"
+				/></a>
+				<div class="nameplate">BROCK ANDERSON</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Brodie Lee Jr/"
+                    ><img
+                        src="men/Brodie Lee Jr/Brodie Lee Jr.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Brodie Lee Jr"
+                /></a>
+                <div class="nameplate">BRODIE LEE JR</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Callum Newman/"
+                    ><img
+                        src="men/Callum Newman/Callum Newman.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Callum Newman"
+                /></a>
+                <div class="nameplate">CALLUM NEWMAN</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Cezar Bononi/"
+                    ><img
+                        src="men/Cezar Bononi/Cezar Bononi.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Cezar Bononi"
+                /></a>
+                <div class="nameplate">CEZAR BONONI</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Cima/"
+					><img
+						src="men/Cima/Cima.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="CIMA"
+				/></a>
+				<div class="nameplate">CIMA</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/CM Punk/"
+					><img
+						src="men/CM Punk/CM Punk.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="CM Punk"
+				/></a>
+				<div class="nameplate">CM PUNK</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Cody Rhodes/"
+					><img
+						src="men/Cody Rhodes/Cody Rhodes.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Cody Rhodes"
+				/></a>
+				<div class="nameplate">CODY RHODES</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Dalton Castle/"
+                    ><img
+                        src="men/Dalton Castle/Dalton Castle.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Dalton Castle"
+                /></a>
+                <div class="nameplate">DALTON CASTLE</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Danhausen/"
+					><img
+						src="men/Danhausen/Danhausen.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Danhausen"
+				/></a>
+				<div class="nameplate">DANHAUSEN</div>
+			</div>
+            
+            <div class="pfp">
+                <a href="men/Danny Limelight/"
+                    ><img
+                        src="men/Danny Limelight/Danny Limelight.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Danny Limelight"
+                /></a>
+                <div class="nameplate">DANNY LIMELIGHT</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Diamond Dallas Page/"
+                    ><img
+                        src="men/Diamond Dallas Page/Diamond Dallas Page.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Diamond Dallas Page"
+                /></a>
+                <div class="nameplate">DIAMOND DALLAS PAGE</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Doc Gallows/"
+                    ><img
+                        src="men/Doc Gallows/Doc Gallows.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Doc Gallows"
+                /></a>
+                <div class="nameplate">DOC GALLOWS</div>
+            </div>
+
+                        <div class="pfp">
+                <a href="men/Don Callis/"
+                    ><img
+                        src="men/Don Callis/Don Callis.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Don Callis"
+                /></a>
+                <div class="nameplate">DON CALLIS</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Dragon Lee/"
+                    ><img
+                        src="men/Dragon Lee/Dragon Lee.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Dragon Lee"
+                /></a>
+                <div class="nameplate">DRAGON LEE</div>
+            </div>
+            <div class="pfp">
+                <a href="men/Drilla Moloney/"
+                    ><img
+                        src="men/Drilla Moloney/Drilla Moloney.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Drilla Moloney"
+                /></a>
+                <div class="nameplate">DRILLA MOLONEY</div>
+            </div>
+			<div class="pfp">
+				<a href="men/Dutch/"
+					><img
+						src="men/Dutch/Dutch.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Dutch"
+				/></a>
+				<div class="nameplate">DUTCH</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/El Desperado/"
+                    ><img
+                        src="men/El Desperado/El Desperado.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="El Desperado"
+                /></a>
+                <div class="nameplate">EL DESPERADO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/El Phantasmo/"
+                    ><img
+                        src="men/El Phantasmo/El Phantasmo.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="El Phantasmo"
+                /></a>
+                <div class="nameplate">EL PHANTASMO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Erick Redbeard/"
+                    ><img
+                        src="men/Erick Redbeard/Erick Redbeard.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Erick Redbeard"
+                /></a>
+                <div class="nameplate">ERICK REDBEARD</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Ethan Page/"
+					><img
+						src="men/Ethan Page/Ethan Page.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Ethan Page"
+				/></a>
+				<div class="nameplate">ETHAN PAGE</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Francesco Akira/"
+					><img
+						src="men/Francesco Akira/Francesco Akira.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Francesco Akira"
+				/></a>
+				<div class="nameplate">FRANCESCO AKIRA</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Frankie Kazarian/"
+					><img
+						src="men/Frankie Kazarian/Frankie Kazarian.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Frankie Kazarian"
+				/></a>
+				<div class="nameplate">FRANKIE KAZARIAN</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Fuego Del Sol/"
+					><img
+						src="men/Fuego Del Sol/Fuego Del Sol.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Fuego Del Sol (KJ Orso)"
+				/></a>
+				<div class="nameplate">FUEGO DEL SOL</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Gangrel/"
+                    ><img
+                        src="men/Gangrel/Gangrel.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Gangrel"
+                /></a>
+                <div class="nameplate">GANGREL</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Great Muta/"
+                    ><img
+                        src="men/Great Muta/Great Muta.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Great Muta"
+                /></a>
+                <div class="nameplate">GREAT MUTA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Gravity/"
+                    ><img
+                        src="men/Gravity/Gravity.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Gravity"
+                /></a>
+                <div class="nameplate">GRAVITY</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Haku/"
+                    ><img
+                        src="men/Haku/Haku.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Haku"
+                /></a>
+                <div class="nameplate">HAKU</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/HENARE/"
+                    ><img
+                        src="men/HENARE/HENARE.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="HENARE"
+                /></a>
+                <div class="nameplate">HENARE</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Hikuleo/"
+                    ><img
+                        src="men/Hikuleo/Hikuleo.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Hikuleo"
+                /></a>
+                <div class="nameplate">HIKULEO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Hiromu Takahashi/"
+                    ><img
+                        src="men/Hiromu Takahashi/Hiromu Takahashi.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Hiromu Takahashi"
+                /></a>
+                <div class="nameplate">HIROMU TAKAHASHI</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Hiroshi Tanahashi/"
+                    ><img
+                        src="men/Hiroshi Tanahashi/Hiroshi Tanahashi.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Hiroshi Tanahashi"
+                /></a>
+                <div class="nameplate">HIROSHI TANAHASHI</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Jack Evans/"
+					><img
+						src="men/Jack Evans/Jack Evans.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Jack Evans"
+				/></a>
+				<div class="nameplate">JACK EVANS</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Jake Atlas/"
+                    ><img
+                        src="men/Jake Atlas/Jake Atlas.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Jake Atlas"
+                /></a>
+                <div class="nameplate">JAKE ATLAS</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Jake Hager/"
+					><img
+						src="men/Jake Hager/Jake Hager.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Jake Hager"
+				/></a>
+				<div class="nameplate">JAKE HAGER</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Jake Roberts/"
+                    ><img
+                        src="men/Jake Roberts/Jake Roberts.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Jake Roberts"
+                /></a>
+                <div class="nameplate">JAKE ROBERTS</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/JD Drake/"
+                    ><img
+                        src="men/JD Drake/JD Drake.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="JD Drake"
+                /></a>
+                <div class="nameplate">JD DRAKE</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Jeff Cobb/"
+                    ><img
+                        src="men/Jeff Cobb/Jeff Cobb.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Jeff Cobb"
+                /></a>
+                <div class="nameplate">JEFF COBB</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Jeff Hardy/"
+					><img
+						src="men/Jeff Hardy/Jeff Hardy.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Jeff Hardy"
+				/></a>
+				<div class="nameplate">JEFF HARDY</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Jimmy Havoc/"
+					><img
+						src="men/Jimmy Havoc/Jimmy Havoc.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Jimmy Havoc"
+				/></a>
+				<div class="nameplate">JIMMY HAVOC</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Joey Janela/"
+					><img
+						src="men/Joey Janela/Joey Janela.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Joey Janela"
+				/></a>
+				<div class="nameplate">JOEY JANELA</div>
+			</div>
+            
+            <div class="pfp">
+                <a href="men/Jonathan Gresham/"
+                    ><img
+                        src="men/Jonathan Gresham/Jonathan Gresham.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Jonathan Gresham"
+                /></a>
+                <div class="nameplate">JONATHAN GRESHAM</div>
+            </div>
+            
+            <div class="pfp">
+                <a href="men/Jun Akiyama/"
+                    ><img
+                        src="men/Jun Akiyama/Jun Akiyama.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Jun Akiyama"
+                /></a>
+                <div class="nameplate">JUN AKIYAMA</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Junior dos Santos/"
+					><img
+						src="men/Junior dos Santos/Junior dos Santos.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Junior dos Santos"
+				/></a>
+				<div class="nameplate">JUNIOR DOS SANTOS</div>
+			</div>
+			<div class="pfp">
+				<a href="men/Juventud Guerrera/"
+					><img
+						src="men/Juventud Guerrera/Juventud Guerrera.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Juventud Guerrera"
+				/></a>
+				<div class="nameplate">JUVENTUD GUERRERA</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Karl Anderson/"
+                    ><img
+                        src="men/Karl Anderson/Karl Anderson.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Karl Anderson"
+                /></a>
+                <div class="nameplate">KARL ANDERSON</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/KeMalito/"
+                    ><img
+                        src="men/KeMalito/KeMalito.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="KeMalito"
+                /></a>
+                <div class="nameplate">KEMALITO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/KENTA/"
+                    ><img
+                        src="men/KENTA/KENTA.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="KENTA"
+                /></a>
+                <div class="nameplate">KENTA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/KUSHIDA/"
+                    ><img
+                        src="men/KUSHIDA/KUSHIDA.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="KUSHIDA"
+                /></a>
+                <div class="nameplate">KUSHIDA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Laredo Kid/"
+                    ><img
+                        src="men/Laredo Kid/Laredo Kid.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Laredo Kid"
+                /></a>
+                <div class="nameplate">LAREDO KID</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Magnus/"
+                    ><img
+                        src="men/Magnus/Magnus.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Magnus"
+                /></a>
+                <div class="nameplate">MAGNUS</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Malakai Black/"
+					><img
+						src="men/Malakai Black/Malakai Black.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Malakai Black"
+				/></a>
+				<div class="nameplate">MALAKAI BLACK</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Mance Warner/"
+					><img
+						src="men/Mance Warner/Mance Warner.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Mance Warner"
+				/></a>
+				<div class="nameplate">MANCE WARNER</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Marko Stunt/"
+					><img
+						src="men/Marko Stunt/Marko Stunt.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Marko Stunt"
+				/></a>
+				<div class="nameplate">MARKO STUNT</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Matt Cardona/"
+                    ><img
+                        src="men/Matt Cardona/Matt Cardona.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Matt Cardona"
+                /></a>
+                <div class="nameplate">MATT CARDONA</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Matt Hardy/"
+					><img
+						src="men/Matt Hardy/Matt Hardy.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Matt Hardy"
+				/></a>
+				<div class="nameplate">MATT HARDY</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Matt Taven/"
+					><img
+						src="men/Matt Taven/Matt Taven.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Matt Taven"
+				/></a>
+				<div class="nameplate">MATT TAVEN</div>
+			</div>
+            
+			<div class="pfp">
+				<a href="men/Max Caster/"
+					><img
+						src="men/Max Caster/Max Caster.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Max Caster"
+				/></a>
+				<div class="nameplate">MAX CASTER</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Metalik/"
+                    ><img
+                        src="men/Metalik/Metalik.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Metalik"
+                /></a>
+                <div class="nameplate">METALIK</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Michael Oku/"
+                    ><img
+                        src="men/Michael Oku/Michael Oku.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Michael Oku"
+                /></a>
+                <div class="nameplate">MICHAEL OKU</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Mike Sydal/"
+                    ><img
+                        src="men/Mike Sydal/Mike Sydal.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Mike Sydal"
+                /></a>
+                <div class="nameplate">MIKE SYDAL</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Mike Tyson/"
+                    ><img
+                        src="men/Mike Tyson/Mike Tyson.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Iron Mike Tyson"
+                /></a>
+                <div class="nameplate">MIKE TYSON</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Minoru Suzuki/"
+                    ><img
+                        src="men/Minoru Suzuki/Minoru Suzuki.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Minoru Suzuki"
+                /></a>
+                <div class="nameplate">MINORU SUZUKI</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Miro/"
+					><img
+						src="men/Miro/Miro.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Miro"
+				/></a>
+				<div class="nameplate">MIRO</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Neon/"
+                    ><img
+                        src="men/Neon/Neon.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Neon"
+                /></a>
+                <div class="nameplate">NEON</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Nick Gage/"
+                    ><img
+                        src="men/Nick Gage/Nick Gage.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Nick Gage"
+                /></a>
+                <div class="nameplate">NICK GAGE</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Parker Boudreaux/"
+					><img
+						src="men/Parker Boudreaux/Parker Boudreaux.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Parker Boudreaux"
+				/></a>
+				<div class="nameplate">PARKER BOUDREAUX</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Paul Walter Hauser/"
+					><img
+						src="men/Paul Walter Hauser/Paul Walter Hauser.jpg"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Paul Walter Hauser"
+				/></a>
+				<div class="nameplate">PAUL WALTER HAUSER</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Penta El Zero M/"
+					><img
+						src="men/Penta El Zero M/Penta El Zero M.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Penta El Zero M (Pentagon Jr)"
+				/></a>
+				<div class="nameplate">PENTA EL ZERO M</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Powerhouse Hobbs/"
+					><img
+						src="men/Powerhouse Hobbs/Powerhouse Hobbs.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Powerhouse Hobbs"
+				/></a>
+				<div class="nameplate">POWERHOUSE HOBBS</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/QT Marshall/"
+					><img
+						src="men/QT Marshall/QT Marshall.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="QT Marshall"
+				/></a>
+				<div class="nameplate">QT MARSHALL</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Rey Fenix/"
+					><img
+						src="men/Rey Fenix/Rey Fenix.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Rey Fenix"
+				/></a>
+				<div class="nameplate">REY FENIX</div>
+			</div>
+
+            <div class="pfp">
+				<a href="men/Rhino/"
+					><img
+						src="men/Rhino/Rhino.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Rhino"
+				/></a>
+				<div class="nameplate">Rhino</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Ricky Starks/"
+					><img
+						src="men/Ricky Starks/Ricky Starks.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Ricky Starks (Ricky Saints)"
+				/></a>
+				<div class="nameplate">RICKY STARKS</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Rob Van Dam/"
+                    ><img
+                        src="men/Rob Van Dam/Rob Van Dam.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Rob Van Dam"
+                /></a>
+                <div class="nameplate">ROB VAN DAM</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Robbie Eagles/"
+                    ><img
+                        src="men/Robbie Eagles/Robbie Eagles.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Robbie Eagles"
+                /></a>
+                <div class="nameplate">ROBBIE EAGLES</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Rugido/"
+                    ><img
+                        src="men/Rugido/Rugido.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Rugido"
+                /></a>
+                <div class="nameplate">RUGIDO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Ryan Nemeth/"
+                    ><img
+                        src="men/Ryan Nemeth/Ryan Nemeth.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Ryan Nemeth"
+                /></a>
+                <div class="nameplate">RYAN NEMETH</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Santana/"
+					><img
+						src="men/Santana/Santana.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Santana (Mike Santana)"
+				/></a>
+				<div class="nameplate">SANTANA</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Sabu/"
+                    ><img
+                        src="men/Sabu/Sabu.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Sabu"
+                /></a>
+                <div class="nameplate">SABU</div>
+            </div>
+			<div class="pfp">
+				<a href="men/Samuray del Sol/"
+					><img
+						src="men/Samuray del Sol/Samuray del Sol.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Samuray del Sol"
+				/></a>
+				<div class="nameplate">SAMURAY DEL SOL</div>
+			</div>
+            <div class="pfp">
+                <a href="men/SANADA/"
+                    ><img
+                        src="men/SANADA/SANADA.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="SANADA"
+                /></a>
+                <div class="nameplate">SANADA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Satoshi Kojima/"
+                    ><img
+                        src="men/Satoshi Kojima/Satoshi Kojima.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Satoshi Kojima"
+                /></a>
+                <div class="nameplate">SATOSHI KOJIMA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Security Sam/"
+                    ><img
+                        src="men/Security Sam/Security Sam.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Security Sam"
+                /></a>
+                <div class="nameplate">SECURITY SAM</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/SHAQ/"
+                    ><img
+                        src="men/SHAQ/SHAQ.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="SHAQ"
+                /></a>
+                <div class="nameplate">SHAQ</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Shawn Spears/"
+					><img
+						src="men/Shawn Spears/Shawn Spears.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Shawn Spears"
+				/></a>
+				<div class="nameplate">SHAWN SPEARS</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Shingo Takagi/"
+                    ><img
+                        src="men/Shingo Takagi/Shingo Takagi.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Shingo Takagi"
+                /></a>
+                <div class="nameplate">SHINGO TAKAGI</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Shota Umino/"
+                    ><img
+                        src="men/Shota Umino/Shota Umino.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Shota Umino"
+                /></a>
+                <div class="nameplate">SHOTA UMINO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Snoop Dogg/"
+                    ><img
+                        src="men/Snoop Dogg/Snoop Dogg.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Snoop Dogg"
+                /></a>
+                <div class="nameplate">SNOOP DOGG</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Sonny Kiss/"
+					><img
+						src="men/Sonny Kiss/Sonny Kiss.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Sonny Kiss"
+				/></a>
+				<div class="nameplate">SONNY KISS</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Steven Borden/"
+					><img
+						src="men/Steven Borden/Steven Borden.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Steven Borden"
+				/></a>
+				<div class="nameplate">STEVEN BORDEN</div>
+			</div>
+
+			<div class="pfp">
+				<a href="men/Stu Grayson/"
+					><img
+						src="men/Stu Grayson/Stu Grayson.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Stu Grayson"
+				/></a>
+				<div class="nameplate">STU GRAYSON</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Templario/"
+                    ><img
+                        src="men/Templario/Templario.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Templario"
+                /></a>
+                <div class="nameplate">TEMPLARIO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Tetsuya Naito/"
+                    ><img
+                        src="men/Tetsuya Naito/Tetsuya Naito.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Tetsuya Naito"
+                /></a>
+                <div class="nameplate">TETSUYA NAITO</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/The Hurricane/"
+                    ><img
+                        src="men/The Hurricane/The Hurricane.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="THE HURRICANE"
+                /></a>
+                <div class="nameplate">THE HURRICANE</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Titan/"
+                    ><img
+                        src="men/Titan/Titan.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Titan"
+                /></a>
+                <div class="nameplate">TITAN</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Tommy Billington/"
+                    ><img
+                        src="men/Tommy Billington/Tommy Billington.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Tommy Billington"
+                /></a>
+                <div class="nameplate">TOMMY BILLINGTON</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Tomohiro Ishii/"
+                    ><img
+                        src="men/Tomohiro Ishii/Tomohiro Ishii.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Tomohiro Ishii"
+                /></a>
+                <div class="nameplate">TOMOHIRO ISHII</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Trent Seven/"
+                    ><img
+                        src="men/Trent Seven/Trent Seven.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Trent Seven"
+                /></a>
+                <div class="nameplate">TRENT SEVEN</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Tully Blanchard/"
+                    ><img
+                        src="men/Tully Blanchard/Tully Blanchard.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Tully Blanchard"
+                /></a>
+                <div class="nameplate">TULLY BLANCHARD</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Vikingo/"
+                    ><img
+                        src="men/Vikingo/Vikingo.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Vikingo"
+                /></a>
+                <div class="nameplate">VIKINGO</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Vincent/"
+					><img
+						src="men/Vincent/Vincent.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Vincent"
+				/></a>
+				<div class="nameplate">VINCENT</div>
+			</div>
+
+            <div class="pfp">
+                <a href="men/Volador Jr/"
+                    ><img
+                        src="men/Volador Jr/Volador Jr.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Volador Jr"
+                /></a>
+                <div class="nameplate">VOLADOR JR</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Willie Mack/"
+                    ><img
+                        src="men/Willie Mack/Willie Mack.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Willie Mack"
+                /></a>
+                <div class="nameplate">WILLIE MACK</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Yuji Nagata/"
+                    ><img
+                        src="men/Yuji Nagata/Yuji Nagata.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Yuji Nagata"
+                /></a>
+                <div class="nameplate">YUJI NAGATA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="men/Yuya Uemura/"
+                    ><img
+                        src="men/Yuya Uemura/Yuya Uemura.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Yuya Uemura"
+                /></a>
+                <div class="nameplate">YUYA UEMURA</div>
+            </div>
+
+			<div class="pfp">
+				<a href="men/Zack Clayton/"
+					><img
+						src="men/Zack Clayton/Zack Clayton.jpg"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Zack Clayton"
+				/></a>
+				<div class="nameplate">ZACK CLAYTON</div>
+			</div>
+            <div class="pfp">
+                <a href="men/Zak Knight/"
+                    ><img
+                        src="men/Zak Knight/Zak Knight.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Zak Knight"
+                /></a>
+                <div class="nameplate">ZAK KNIGHT</div>
+            </div>
+		</div>
+		<br />
+
+		<div id="women" class="textheading">Women</div>
+		<hr />
+		<div class="profile">
+            <div class="pfp">
+				<a href="women/Abadon/"
+					><img
+						src="women/Abadon/Abadon.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Abadon"
+				/></a>
+				<div class="nameplate">ABADON</div>
+			</div>
+        
+			<div class="pfp">
+				<a href="women/Aja Kong/"
+					><img
+						src="women/Aja Kong/Aja Kong.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Aja Kong"
+				/></a>
+				<div class="nameplate">AJA KONG</div>
+			</div>
+			<div class="pfp">
+				<a href="women/AQA/"
+					><img
+						src="women/AQA/AQA.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="AQA"
+				/></a>
+				<div class="nameplate">AQA</div>
+			</div>
+			<div class="pfp">
+				<a href="women/Awesome Kong/"
+					><img
+						src="women/Awesome Kong/Awesome Kong.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Awesome Kong"
+				/></a>
+				<div class="nameplate">AWESOME KONG</div>
+			</div>
+
+            <div class="pfp">
+                <a href="women/AZM/"
+                    ><img
+                        src="women/AZM/AZM.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="AZM"
+                /></a>
+                <div class="nameplate">AZM</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Bea Priestley/"
+					><img
+						src="women/Bea Priestley/Bea Priestley.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Bea Priestley"
+				/></a>
+				<div class="nameplate">BEA PRIESTLEY</div>
+			</div>
+
+			<div class="pfp">
+				<a href="women/Big Swole/"
+					><img
+						src="women/Big Swole/Big Swole.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Big Swole"
+				/></a>
+				<div class="nameplate">BIG SWOLE</div>
+			</div>
+
+			<div class="pfp">
+				<a href="women/Bozilla/"
+					><img
+						src="women/Bozilla/Bozilla.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Bozilla"
+				/></a>
+				<div class="nameplate">BOZILLA</div>
+			</div>
+
+			<div class="pfp">
+                <a href="women/Billie Starkz/"
+                    ><img
+                        src="women/Billie Starkz/Billie Starkz.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Billie Starkz"
+                /></a>
+                <div class="nameplate">BILLIE STARKZ</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Brandi Rhodes/"
+					><img
+						src="women/Brandi Rhodes/Brandi Rhodes.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Brandi Rhodes"
+				/></a>
+				<div class="nameplate">BRANDI RHODES</div>
+			</div>
+
+            <div class="pfp">
+                <a href="women/Dani Jordyn/"
+                    ><img
+                        src="women/Dani Jordyn/Dani Jordyn.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Dani Jordyn"
+                /></a>
+                <div class="nameplate">DANI JORDYN</div>
+            </div>
+
+            <div class="pfp">
+                <a href="women/Fuwachan/"
+                    ><img
+                        src="women/Fuwachan/Fuwachan.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Fuwa-Chan"
+                /></a>
+                <div class="nameplate">FUWA-CHAN</div>
+            </div>
+
+            <div class="pfp">
+                <a href="women/Hazuki/"
+                    ><img
+                        src="women/Hazuki/Hazuki.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Hazuki"
+                /></a>
+                <div class="nameplate">HAZUKI</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Isla Dawn/"
+					><img
+						src="women/Isla Dawn/Isla Dawn.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Isla Dawn"
+				/></a>
+				<div class="nameplate">ISLA DAWN</div>
+			</div>
+
+			<div class="pfp">
+				<a href="women/Jade Cargill/"
+					><img
+						src="women/Jade Cargill/Jade Cargill.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Jade Cargill"
+				/></a>
+				<div class="nameplate">JADE CARGILL</div>
+			</div>
+
+			<div class="pfp">
+				<a href="women/Kiera Hogan/"
+					><img
+						src="women/Kiera Hogan/Kiera Hogan.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Kiera Hogan"
+				/></a>
+				<div class="nameplate">KIERA HOGAN</div>
+			</div>
+            
+            <div class="pfp">
+                <a href="women/Kilynn King/"
+                    ><img
+                        src="women/Kilynn King/Kilynn King.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Kilynn King"
+                /></a>
+                <div class="nameplate">KILYNN KING</div>
+            </div>
+            
+            <div class="pfp">
+                <a href="women/Koguma/"
+                    ><img
+                        src="women/Koguma/Koguma.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Koguma"
+                /></a>
+                <div class="nameplate">KOGUMA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="women/Lacey Lane/"
+                    ><img
+                        src="women/Lacey Lane/Lacey Lane.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Lacey Lane (Kayden Carter)"
+                /></a>
+                <div class="nameplate">LACEY LANE</div>
+            </div>
+
+            <div class="pfp">
+                <a href="women/Lady Frost/"
+                    ><img
+                        src="women/Lady Frost/Lady Frost.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Lady Frost"
+                /></a>
+                <div class="nameplate">LADY FROST</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Leva Bates/"
+					><img
+						src="women/Leva Bates/Leva Bates.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Leva Bates"
+				/></a>
+				<div class="nameplate">LEVA BATES</div>
+			</div>
+
+			<div class="pfp">
+				<a href="women/Leyla Hirsch/"
+					><img
+						src="women/Leyla Hirsch/Leyla Hirsch.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Leyla Hirsch"
+				/></a>
+				<div class="nameplate">LEYLA HIRSCH</div>
+			</div>
+            
+            <div class="pfp">
+                <a href="women/Madi Wrenkowski/"
+                    ><img
+                        src="women/Madi Wrenkowski/Madi Wrenkowski.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Madi Wrenkowski (Wren Sinclair)"
+                /></a>
+                <div class="nameplate">MADI WRENKOWSKI</div>
+            </div>
+			<div class="pfp">
+				<a href="women/Maika/"
+					><img
+						src="women/Maika/Maika.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Maika"
+				/></a>
+				<div class="nameplate">MAIKA</div>
+			</div>
+            <div class="pfp">
+                <a href="women/Maki Itoh/"
+                    ><img
+                        src="women/Maki Itoh/Maki Itoh.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Maki Itoh"
+                /></a>
+                <div class="nameplate">MAKI ITOH</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Mariah May/"
+					><img
+						src="women/Mariah May/Mariah May.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Mariah May (Blake Monroe)"
+				/></a>
+				<div class="nameplate">MARIAH MAY</div>
+			</div>
+
+            <div class="pfp">
+                <a href="women/Mei Suruga/"
+                    ><img
+                        src="women/Mei Suruga/Mei Suruga.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Mei Suruga"
+                /></a>
+                <div class="nameplate">MEI SURUGA</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Mel/"
+					><img
+						src="women/Mel/Mel.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Mel"
+				/></a>
+				<div class="nameplate">MEL</div>
+			</div>
+
+			<div class="pfp">
+				<a href="women/Mercedes Martinez/"
+					><img
+						src="women/Mercedes Martinez/Mercedes Martinez.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Mercedes Martinez"
+				/></a>
+				<div class="nameplate">MERCEDES MARTINEZ</div>
+			</div>
+
+			<div class="pfp">
+				<a href="women/Miyu Yamashita/"
+					><img
+						src="women/Miyu Yamashita/Miyu Yamashita.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Miyu Yamashita"
+				/></a>
+				<div class="nameplate">MIYU YAMASHITA</div>
+			</div>
+
+            <div class="pfp">
+                <a href="women/Momo Watanabe/"
+                    ><img
+                        src="women/Momo Watanabe/Momo Watanabe.png"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Momo Watanabe"
+                /></a>
+                <div class="nameplate">MOMO WATANABE</div>
+            </div>
+
+            <div class="pfp">
+                <a href="women/Olympia/"
+                    ><img
+                        src="women/Olympia/Olympia.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Olympia"
+                /></a>
+                <div class="nameplate">OLYMPIA</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Paige Vanzant/"
+					><img
+						src="women/Paige Vanzant/Paige Vanzant.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Paige Vanzant"
+				/></a>
+				<div class="nameplate">PAIGE VANZANT</div>
+			</div>
+            <div class="pfp">
+                <a href="women/Rina/"
+                    ><img
+                        src="women/Rina/Rina.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Rina"
+                /></a>
+                <div class="nameplate">RINA</div>
+            </div>
+            <div class="pfp">
+                <a href="women/Ryo Mizunami/"
+                    ><img
+                        src="women/Ryo Mizunami/Ryo Mizunami.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Ryo Mizunami"
+                /></a>
+                <div class="nameplate">RYO MIZUNAMI</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/Sadie Gibbs/"
+					><img
+						src="women/Sadie Gibbs/Sadie Gibbs.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Sadie Gibbs"
+				/></a>
+				<div class="nameplate">SADIE GIBBS</div>
+			</div>
+            <div class="pfp">
+				<a href="women/Saraya/"
+					><img
+						src="women/Saraya/Saraya.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"
+						alt="Saraya"
+				/></a>
+				<div class="nameplate">SARAYA</div>
+			</div>
+			<div class="pfp">
+				<a href="women/Shanna/"
+					><img
+						src="women/Shanna/Shanna.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Shanna"
+				/></a>
+				<div class="nameplate">SHANNA</div>
+			</div>
+			<div class="pfp">
+				<a href="women/Starlight Kid/"
+					><img
+						src="women/Starlight Kid/Starlight Kid.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="Starlight Kid"
+				/></a>
+				<div class="nameplate">STARLIGHT KID</div>
+			</div>
+            <div class="pfp">
+                <a href="women/Stephanie Vaquer/"
+                    ><img
+                        src="women/Stephanie Vaquer/Stephanie Vaquer.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Stephanie Vaquer"
+                /></a>
+                <div class="nameplate">STEPHANIE VAQUER</div>
+            </div>
+
+            <div class="pfp">
+                <a href="women/Syuri/"
+                    ><img
+                        src="women/Syuri/Syuri.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Syuri"
+                /></a>
+                <div class="nameplate">SYURI</div>
+            </div>
+
+			<div class="pfp">
+				<a href="women/The Bunny/"
+					><img
+						src="women/The Bunny/The Bunny.jpg"
+						loading="lazy"
+						width="190"
+						height="190"
+						loading="lazy"						
+						alt="The Bunny (Allie)"
+				/></a>
+				<div class="nameplate">THE BUNNY</div>
+			</div>
+
+            <div class="pfp">
+                <a href="women/Trish Adora/"
+                    ><img
+                        src="women/Trish Adora/Trish Adora.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Trish Adora"
+                /></a>
+                <div class="nameplate">TRISH ADORA</div>
+            </div>
+
+            <div class="pfp">
+                <a href="women/Zeuxis/"
+                    ><img
+                        src="women/Zeuxis/Zeuxis.jpg"
+                        width="190"
+                        height="190"
+                        loading="lazy"
+                        alt="Zeuxis"
+                /></a>
+                <div class="nameplate">ZEUXIS</div>
+            </div>
+
+			</div>
+		</div>
+		<footer>
+			All media is owned by All Elite Wrestling. <br />
+			This page is a noncommercial project for reference and educational
+			purposes only.<br />
+			All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+			<br />
+			For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+			<br /><br /><br />
+			<img class="cf" src="Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		</footer>
+	</body>
+</html>

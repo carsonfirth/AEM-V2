@@ -1,0 +1,888 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Beast Mortos of All Elite Wrestling. Video catalogue of Beast Mortos finishers, Beast Mortos signature moves, Beast Mortos submissions, and tag team moves featuring Beast Mortos."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Beast Mortos Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Destination Hellhole </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Argentine Backbreaker </div><br />
+                        <div class=movename>Avalanche Gorilla Press Slam </div><br />
+                        <div class=movename>Discus Lariat </div><br />
+                        <div class=movename>Popup Samoan Drop </div><br />
+                        <div class=movename>Powerbreaker </div><br />
+                        <div class=movename>Tornillo Suicida </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Apron Powerbomb </div><br />
+                        <div class=movename>Avalanche Cradle Drop </div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Backpack Cannonball </div><br />
+                        <div class=movename>Belly to Belly Suplex </div><br />
+                        <div class=movename>Biel </div><br />
+                        <div class=movename>Cannonball </div><br />
+                        <div class=movename>Crucifix Driver </div><br />
+                        <div class=movename>Curb Stomp into turnbuckle </div><br />
+                        <div class=movename>Diving Crucifix Driver </div><br />
+                        <div class=movename>Double Knee Armbreaker </div><br />
+                        <div class=movename>Escalera Diving Headbutt </div><br />
+                        <div class=movename>Frog Splash </div><br />
+                        <div class=movename>Front Chop Block </div><br />
+                        <div class=movename>Front Flip DDT </div><br />
+                        <div class=movename>Gore </div><br />
+                        <div class=movename>Gorilla Press Slam </div><br />
+                        <div class=movename>Gorilla Press </div><br />
+                        <div class=movename>Gory Neckbreaker </div><br />
+                        <div class=movename>Headbutt </div><br />
+                        <div class=movename>Leg DDT </div><br />
+                        <div class=movename>Mariposa </div><br />
+                        <div class=movename>Monkey Flip </div><br />
+                        <div class=movename>Neck Twist </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex into corner </div><br />
+                        <div class=movename>Pescado </div><br />
+                        <div class=movename>Pounce </div><br />
+                        <div class=movename>Powerslam </div><br />
+                        <div class=movename>Pumphandle Backbreaker </div><br />
+                        <div class=movename>Shoulderbreaker </div><br />
+                        <div class=movename>Sling Blade Bulldog </div><br />
+                        <div class=movename>Tijeras </div><br />
+                        <div class=movename>Tilt-a-Whirl Backbreaker </div><br />
+                        <div class=movename>Tilt-a-Whirl Gourdbuster </div><br />
+                        <div class=movename>Tombstone Lungblower </div><br />
+                        <div class=movename>Topé Atomico </div><br />
+                        <div class=movename>Tornillo Headbutt </div><br />
+                        <div class=movename>Tree of Woe Gore </div><br />
+                        <div class=movename>Ushigoroshi </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Backstabber + Diving Double Stomp </div><br />
+                        <div class=movename>Cazadora Gore </div><br />
+                        <div class=movename>Trio Gorilla Press to floor </div><br />
+                        <div class=movename>Trio Splashes + Dropkicks </div><br />
+                        <div class=movename>Backstabber + Diving Double Stomp </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Half Crab </div><br />
+                        <div class=movename>Inverted Figure-Four </div><br />
+                        <div class=movename>La Tapatía </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Diving Sling Blade </div><br />
+                        <div class=movename>Gorilla Press Slam onto ladder </div><br />
+                        <div class=movename>Powerbomb onto ladder </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Destination Hellhole">
+                                <source data-src="./Finishers/Beast%20Mortos%20-%20Destination%20Hellhole.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Argentine Backbreaker">
+                                <source data-src="./Signature Moves/Beast%20Mortos%20-%20Argentine%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Gorilla Press Slam">
+                                <source data-src="./Signature Moves/Beast%20Mortos%20-%20Avalanche%20Gorilla%20Press%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Discus Lariat">
+                                <source data-src="./Signature Moves/Beast%20Mortos%20-%20Discus%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Popup Samoan Drop">
+                                <source data-src="./Signature Moves/Beast%20Mortos%20-%20Popup%20Samoan%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerbreaker">
+                                <source data-src="./Signature Moves/Beast%20Mortos%20-%20Powerbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tornillo Suicida">
+                                <source data-src="./Signature Moves/Beast%20Mortos%20-%20Tornillo%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Powerbomb">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Apron%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Cradle Drop">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Avalanche%20Cradle%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backpack Cannonball">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Backpack%20Cannonball.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Belly to Belly Suplex">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Belly%20to%20Belly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Biel">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Biel.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cannonball">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Cannonball.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crucifix Driver">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Crucifix%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Curb Stomp into turnbuckle">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Curb%20Stomp%20into%20turnbuckle.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Crucifix Driver">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Diving%20Crucifix%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Knee Armbreaker">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Double%20Knee%20Armbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Escalera Diving Headbutt">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Escalera%20Diving%20Headbutt.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Frog Splash">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Frog%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Front Chop Block">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Front%20Chop%20Block.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Front Flip DDT">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Front%20Flip%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gore">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Gore.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press Slam">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Gorilla%20Press%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Gorilla%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gory Neckbreaker">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Gory%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Headbutt">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Headbutt.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg DDT">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Leg%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Mariposa">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Mariposa.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Monkey Flip">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Monkey%20Flip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Neck Twist">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Neck%20Twist.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex into corner">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pescado">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Pescado.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pounce">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Pounce.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerslam">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Powerslam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pumphandle Backbreaker">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Pumphandle%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shoulderbreaker">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Shoulderbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sling Blade Bulldog">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Sling%20Blade%20Bulldog.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Backbreaker">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Tilt-a-Whirl%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Gourdbuster">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Tilt-a-Whirl%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tombstone Lungblower">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Tombstone%20Lungblower.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Topé Atomico">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Top%C3%A9%20Atomico.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tornillo Headbutt">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Tornillo%20Headbutt.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tree of Woe Gore">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Tree%20of%20Woe%20Gore.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Ushigoroshi">
+                                <source data-src="./Full Moveset/Beast%20Mortos%20-%20Ushigoroshi.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backstabber + Diving Double Stomp">
+                                <source data-src="./Tag Team Moves/Beast%20Mortos%2C%20Dralistico%20-%20Backstabber%20%2B%20Diving%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Gore">
+                                <source data-src="./Tag Team Moves/LFI%20-%20Cazadora%20Gore.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Trio Gorilla Press to floor">
+                                <source data-src="./Tag Team Moves/LFI%20-%20Trio%20Gorilla%20Press%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Trio Splashes + Dropkicks">
+                                <source data-src="./Tag Team Moves/LFI%20-%20Trio%20Splashes%20%2B%20Dropkicks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backstabber + Diving Double Stomp">
+                                <source data-src="./Tag Team Moves/RUSH%2C%20Beast%20Mortos%20-%20Backstabber%20%2B%20Diving%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Half Crab">
+                                <source data-src="./Submissions/Beast%20Mortos%20-%20Half%20Crab.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Inverted Figure-Four">
+                                <source data-src="./Submissions/Beast%20Mortos%20-%20Inverted%20Figure-Four.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="La Tapatía">
+                                <source data-src="./Submissions/Beast%20Mortos%20-%20La%20Tapat%C3%ADa.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Sling Blade">
+                                <source data-src="./Variants/Beast%20Mortos%20-%20Diving%20Sling%20Blade.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press Slam onto ladder">
+                                <source data-src="./Variants/Beast%20Mortos%20-%20Gorilla%20Press%20Slam%20onto%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerbomb onto ladder">
+                                <source data-src="./Variants/Beast%20Mortos%20-%20Powerbomb%20onto%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

@@ -1,0 +1,594 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Big Bill of All Elite Wrestling. Video catalogue of Big Bill finishers, Big Bill signature moves, Big Bill submissions, and tag team moves featuring Big Bill."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Big Bill Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<a class="navitem" href="#super finishers">Super Finishers</a>
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Chokeslam </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Big Boot </div><br />
+                        <div class=movename>Bossman Slam </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Biel </div><br />
+                        <div class=movename>Choke Toss Suplex </div><br />
+                        <div class=movename>Clubbing Forearms </div><br />
+                        <div class=movename>Corner Splash </div><br />
+                        <div class=movename>Delayed Vertical Suplex </div><br />
+                        <div class=movename>Elbow Drop </div><br />
+                        <div class=movename>Fallaway Slam </div><br />
+                        <div class=movename>Gorilla Press </div><br />
+                        <div class=movename>Head Smash </div><br />
+                        <div class=movename>Lariat </div><br />
+                        <div class=movename>Powerbomb </div><br />
+                        <div class=movename>Release Back Suplex </div><br />
+                        <div class=movename>Sidewalk Slam </div><br />
+                        <div class=movename>Snake Eyes </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Lariat + Powerbomb </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Bear Hug </div><br />
+                        <div class=movename>Rope Choke </div><br />
+                        <div class=movename>Standing Half Crab </div><br />
+                        <div class=movename>Torture Rack </div><br />
+                        <div class=movelistheader>Super Finishers</div><br />
+                        <div class=movename>Chokeslam into dumpster </div><br />
+                        <div class=movename>Chokeslam onto announce desk </div><br />
+                        <div class=movename>Chokeslam onto apron </div><br />
+                        <div class=movename>Chokeslam onto chairs </div><br />
+                        <div class=movename>Chokeslam onto ladder </div><br />
+                        <div class=movename>Chokeslam onto timekeepers table </div><br />
+                        <div class=movename>Chokeslam onto windshield </div><br />
+                        <div class=movename>Chokeslam through table </div><br />
+                        <div class=movename>Chokeslam to floor </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Big Boot through tables </div><br />
+                        <div class=movename>Gorilla Press to floor </div><br />
+                        <div class=movename>Military Press over limo </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam">
+                                <source data-src="./Finishers/Big%20Bill%20-%20Chokeslam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Big Boot">
+                                <source data-src="./Signature Moves/Big%20Bill%20-%20Big%20Boot.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bossman Slam">
+                                <source data-src="./Signature Moves/Big%20Bill%20-%20Bossman%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Biel">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Biel.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Choke Toss Suplex">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Choke%20Toss%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Clubbing Forearms">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Clubbing%20Forearms.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Splash">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Corner%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Delayed Vertical Suplex">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Delayed%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Elbow Drop">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Elbow%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fallaway Slam">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Fallaway%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Gorilla%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Head Smash">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Head%20Smash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lariat">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerbomb">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Release Back Suplex">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Release%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sidewalk Slam">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Sidewalk%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snake Eyes">
+                                <source data-src="./Full Moveset/Big%20Bill%20-%20Snake%20Eyes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lariat + Powerbomb">
+                                <source data-src="./Tag Team Moves/Big%20Bill%2C%20Brian%20Cage%20-%20Lariat%20%2B%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bear Hug">
+                                <source data-src="./Submissions/Big%20Bill%20-%20Bear%20Hug.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rope Choke">
+                                <source data-src="./Submissions/Big%20Bill%20-%20Rope%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Half Crab">
+                                <source data-src="./Submissions/Big%20Bill%20-%20Standing%20Half%20Crab.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Torture Rack">
+                                <source data-src="./Submissions/Big%20Bill%20-%20Torture%20Rack.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="super finishers" class="textheading">Super Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam into dumpster">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20into%20dumpster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam onto announce desk">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20onto%20announce%20desk.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam onto apron">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20onto%20apron.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam onto chairs">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20onto%20chairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam onto ladder">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20onto%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam onto timekeepers table">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20onto%20timekeepers%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam onto windshield">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20onto%20windshield.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam through table">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20through%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokeslam to floor">
+                                <source data-src="./Super Finishers/Big%20Bill%20-%20Chokeslam%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Big Boot through tables">
+                                <source data-src="./Variants/Big%20Bill%20-%20Big%20Boot%20through%20tables.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press to floor">
+                                <source data-src="./Variants/Big%20Bill%20-%20Gorilla%20Press%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Military Press over limo">
+                                <source data-src="./Variants/Big%20Bill%20-%20Military%20Press%20over%20limo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

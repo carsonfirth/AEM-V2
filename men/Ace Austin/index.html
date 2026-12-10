@@ -1,0 +1,636 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Ace Austin of All Elite Wrestling. Video catalogue of Ace Austin finishers, Ace Austin signature moves, Ace Austin submissions, and tag team moves featuring Ace Austin."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Ace Austin Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<!-- <a class="navitem" href="#tag team moves">Tag Team Moves</a> -->
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>The Fold </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Bangarama </div><br />
+                        <div class=movename>Floating Fame-Acer </div><br />
+                        <div class=movename>House of Cards </div><br />
+                        <div class=movename>Listo Kick </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Apron PK </div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Basement Dropkick </div><br />
+                        <div class=movename>Brainbuster </div><br />
+                        <div class=movename>Cartwheel Armdrag </div><br />
+                        <div class=movename>Cazadora Armdrag </div><br />
+                        <div class=movename>Corner Lariats </div><br />
+                        <div class=movename>Death Valley Driver </div><br />
+                        <div class=movename>Diving Hurricanrana </div><br />
+                        <div class=movename>Doctor Bomb </div><br />
+                        <div class=movename>Dropkick </div><br />
+                        <div class=movename>Fosbury Flop </div><br />
+                        <div class=movename>Leg Drop </div><br />
+                        <div class=movename>Neckbreaker </div><br />
+                        <div class=movename>Outside-In Avalanche Astro Scissors </div><br />
+                        <div class=movename>Plancha Suicida </div><br />
+                        <div class=movename>Russian Legsweep </div><br />
+                        <div class=movename>Short-Arm Lariat </div><br />
+                        <div class=movename>Shotgun Dropkick </div><br />
+                        <div class=movename>Spinning Heel Kick </div><br />
+                        <div class=movename>Springboard Crossbody </div><br />
+                        <div class=movename>Step-In Springboard Enzuigiri </div><br />
+                        <div class=movename>Straitjacket Brainbuster </div><br />
+                        <div class=movename>Superplex </div><br />
+                        <div class=movename>Swinging Flatliner </div><br />
+                        <div class=movename>Tijeras </div><br />
+                        <div class=movename>Topé Suicida </div><br />
+                        <div class=movename>Vertical Suplex </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Muta Lock </div><br />
+                        <div class=movename>Rear Triangle Choke </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Death Valley Driver into corner </div><br />
+                        <div class=movename>Double Samoan Drop </div><br />
+                        <div class=movename>Pescado over turnbuckle </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Fold">
+                                <source data-src="./Finishers/Ace%20Austin%20-%20The%20Fold.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bangarama">
+                                <source data-src="./Signature Moves/Ace%20Austin%20-%20Bangarama.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Floating Fame-Acer">
+                                <source data-src="./Signature Moves/Ace%20Austin%20-%20Floating%20Fame-Acer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="House of Cards">
+                                <source data-src="./Signature Moves/Ace%20Austin%20-%20House%20of%20Cards.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Listo Kick">
+                                <source data-src="./Signature Moves/Ace%20Austin%20-%20Listo%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron PK">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Apron%20PK.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Basement Dropkick">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Basement%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brainbuster">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Brainbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cartwheel Armdrag">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Cartwheel%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Armdrag">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Cazadora%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Lariats">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Corner%20Lariats.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Death Valley Driver">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Death%20Valley%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Hurricanrana">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Diving%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Doctor Bomb">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Doctor%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dropkick">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fosbury Flop">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Fosbury%20Flop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg Drop">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Leg%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Neckbreaker">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Outside-In Avalanche Astro Scissors">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Outside-In%20Avalanche%20Astro%20Scissors.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Plancha Suicida">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Plancha%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Russian Legsweep">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Russian%20Legsweep.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Short-Arm Lariat">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Short-Arm%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spinning Heel Kick">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Spinning%20Heel%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crossbody">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Springboard%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-In Springboard Enzuigiri">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Step-In%20Springboard%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Straitjacket Brainbuster">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Straitjacket%20Brainbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superplex">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swinging Flatliner">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Swinging%20Flatliner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Topé Suicida">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Top%C3%A9%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex">
+                                <source data-src="./Full Moveset/Ace%20Austin%20-%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Muta Lock">
+                                <source data-src="./Submissions/Ace%20Austin%20-%20Muta%20Lock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rear Triangle Choke">
+                                <source data-src="./Submissions/Ace%20Austin%20-%20Rear%20Triangle%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Death Valley Driver into corner">
+                                <source data-src="./Variants/Ace%20Austin%20-%20Death%20Valley%20Driver%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Samoan Drop">
+                                <source data-src="./Variants/Ace%20Austin%20-%20Double%20Samoan%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pescado over turnbuckle">
+                                <source data-src="./Variants/Ace%20Austin%20-%20Pescado%20over%20turnbuckle.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

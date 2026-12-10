@@ -1,0 +1,610 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Angelico of All Elite Wrestling. Video catalogue of Angelico finishers, Angelico signature moves, Angelico submissions, and tag team moves featuring Angelico."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Angelico Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<!-- <a class="navitem" href="#variants">Variants</a> -->
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Navarro Death Roll </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Flatliner </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Arm Wringer </div><br />
+                        <div class=movename>Avalanche One-Handed Bulldog </div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Bicycle Knee </div><br />
+                        <div class=movename>Capoeira Kick </div><br />
+                        <div class=movename>Crucifix Buckle Bomb </div><br />
+                        <div class=movename>Double Stomp </div><br />
+                        <div class=movename>Dragon Screw Leg Whip </div><br />
+                        <div class=movename>Dropkick </div><br />
+                        <div class=movename>Gory Bomb </div><br />
+                        <div class=movename>Pele Kick </div><br />
+                        <div class=movename>Tilt-a-Whirl Backbreaker </div><br />
+                        <div class=movename>Upkick </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Assisted 450 Splash </div><br />
+                        <div class=movename>Back Handspring Elbow + Flying Karate Kick </div><br />
+                        <div class=movename>Back Suplex + Double Stomp </div><br />
+                        <div class=movename>Backbreaker + Neckbreaker + Flatliner </div><br />
+                        <div class=movename>Bridging Facelock + PK </div><br />
+                        <div class=movename>Dropsault + Gory Bomb </div><br />
+                        <div class=movename>Release Suplex </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Ankle Lock </div><br />
+                        <div class=movename>Butterfly Lock </div><br />
+                        <div class=movename>Calf Slicer </div><br />
+                        <div class=movename>Indian Deathlock </div><br />
+                        <div class=movename>Llave 311 </div><br />
+                        <div class=movename>Modified STF </div><br />
+                        <div class=movename>Navarro 264 </div><br />
+                        <div class=movename>Navarro 321 </div><br />
+                        <div class=movename>Navarro Catorce </div><br />
+                        <div class=movename>Navarro Especial 233 </div><br />
+                        <div class=movename>Navarro Figuro Quatro </div><br />
+                        <div class=movename>Pluma Blanca </div><br />
+                        <div class=movename>Scorpion Cross Lock </div><br />
+                        <div class=movename>Torture Rack </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Navarro Death Roll">
+                                <source data-src="./Finishers/Angelico%20-%20Navarro%20Death%20Roll.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flatliner">
+                                <source data-src="./Signature Moves/Angelico%20-%20Flatliner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Arm Wringer">
+                                <source data-src="./Full Moveset/Angelico%20-%20Arm%20Wringer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche One-Handed Bulldog">
+                                <source data-src="./Full Moveset/Angelico%20-%20Avalanche%20One-Handed%20Bulldog.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/Angelico%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bicycle Knee">
+                                <source data-src="./Full Moveset/Angelico%20-%20Bicycle%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Capoeira Kick">
+                                <source data-src="./Full Moveset/Angelico%20-%20Capoeira%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crucifix Buckle Bomb">
+                                <source data-src="./Full Moveset/Angelico%20-%20Crucifix%20Buckle%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Stomp">
+                                <source data-src="./Full Moveset/Angelico%20-%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dragon Screw Leg Whip">
+                                <source data-src="./Full Moveset/Angelico%20-%20Dragon%20Screw%20Leg%20Whip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dropkick">
+                                <source data-src="./Full Moveset/Angelico%20-%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gory Bomb">
+                                <source data-src="./Full Moveset/Angelico%20-%20Gory%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pele Kick">
+                                <source data-src="./Full Moveset/Angelico%20-%20Pele%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Backbreaker">
+                                <source data-src="./Full Moveset/Angelico%20-%20Tilt-a-Whirl%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Upkick">
+                                <source data-src="./Full Moveset/Angelico%20-%20Upkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Assisted 450 Splash">
+                                <source data-src="./Tag Team Moves/TH2%20-%20Assisted%20450%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Handspring Elbow + Flying Karate Kick">
+                                <source data-src="./Tag Team Moves/TH2%20-%20Back%20Handspring%20Elbow%20%2B%20Flying%20Karate%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex + Double Stomp">
+                                <source data-src="./Tag Team Moves/TH2%20-%20Back%20Suplex%20%2B%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backbreaker + Neckbreaker + Flatliner">
+                                <source data-src="./Tag Team Moves/TH2%20-%20Backbreaker%20%2B%20Neckbreaker%20%2B%20Flatliner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bridging Facelock + PK">
+                                <source data-src="./Tag Team Moves/TH2%20-%20Bridging%20Facelock%20%2B%20PK.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dropsault + Gory Bomb">
+                                <source data-src="./Tag Team Moves/TH2%20-%20Dropsault%20%2B%20Gory%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Release Suplex">
+                                <source data-src="./Tag Team Moves/TH2%20-%20Release%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Ankle Lock">
+                                <source data-src="./Submissions/Angelico%20-%20Ankle%20Lock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Butterfly Lock">
+                                <source data-src="./Submissions/Angelico%20-%20Butterfly%20Lock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Calf Slicer">
+                                <source data-src="./Submissions/Angelico%20-%20Calf%20Slicer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Indian Deathlock">
+                                <source data-src="./Submissions/Angelico%20-%20Indian%20Deathlock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Llave 311">
+                                <source data-src="./Submissions/Angelico%20-%20Llave%20311.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Modified STF">
+                                <source data-src="./Submissions/Angelico%20-%20Modified%20STF.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Navarro 264">
+                                <source data-src="./Submissions/Angelico%20-%20Navarro%20264.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Navarro 321">
+                                <source data-src="./Submissions/Angelico%20-%20Navarro%20321.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Navarro Catorce">
+                                <source data-src="./Submissions/Angelico%20-%20Navarro%20Catorce.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Navarro Especial 233">
+                                <source data-src="./Submissions/Angelico%20-%20Navarro%20Especial%20233.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Navarro Figuro Quatro">
+                                <source data-src="./Submissions/Angelico%20-%20Navarro%20Figuro%20Quatro.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pluma Blanca">
+                                <source data-src="./Submissions/Angelico%20-%20Pluma%20Blanca.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Scorpion Cross Lock">
+                                <source data-src="./Submissions/Angelico%20-%20Scorpion%20Cross%20Lock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Torture Rack">
+                                <source data-src="./Submissions/Angelico%20-%20Torture%20Rack.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div></div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            
