@@ -1,0 +1,628 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Rush of All Elite Wrestling. Video catalogue of Rush finishers, Rush signature moves, Rush submissions, and tag team moves featuring Rush."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Rush Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Bull&#x27;s Horns </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Corner Kick </div><br />
+                        <div class=movename>Corner Splash + Stomps </div><br />
+                        <div class=movename>German Suplex </div><br />
+                        <div class=movename>Straitjacket Piledriver </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Deadlift Superplex </div><br />
+                        <div class=movename>Diving Senton </div><br />
+                        <div class=movename>Diving Shotgun Dropkick </div><br />
+                        <div class=movename>Double Knee Armbreaker </div><br />
+                        <div class=movename>Double Stomp </div><br />
+                        <div class=movename>Flying Heel Kick </div><br />
+                        <div class=movename>Headbutt </div><br />
+                        <div class=movename>Northern Lights Suplex </div><br />
+                        <div class=movename>Olympic Slam </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex </div><br />
+                        <div class=movename>Piledriver </div><br />
+                        <div class=movename>Powerslam </div><br />
+                        <div class=movename>Release German Superplex </div><br />
+                        <div class=movename>Rolling Elbow </div><br />
+                        <div class=movename>Senton </div><br />
+                        <div class=movename>Shotgun Dropkick </div><br />
+                        <div class=movename>Superplex </div><br />
+                        <div class=movename>Tope con Hilo </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Trio Shotgun Dropkicks </div><br />
+                        <div class=movename>Trio Gorilla Press to floor </div><br />
+                        <div class=movename>Trio Splashes + Dropkicks </div><br />
+                        <div class=movename>Apron Double Chokeslam through table </div><br />
+                        <div class=movename>Backstabber + Diving Double Stomp </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Cable Choke </div><br />
+                        <div class=movename>Crossface </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron Overhead Belly to Belly Suplex </div><br />
+                        <div class=movename>Apron Straitjacket Piledriver </div><br />
+                        <div class=movename>Avalanche Gourdbuster </div><br />
+                        <div class=movename>Back Body Drop onto timekeepers table </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex into corner </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex onto ladder </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bull&#x27;s Horns">
+                                <source data-src="./Finishers/RUSH%20-%20Bull%27s%20Horns.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Kick">
+                                <source data-src="./Signature Moves/RUSH%20-%20Corner%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Splash + Stomps">
+                                <source data-src="./Signature Moves/RUSH%20-%20Corner%20Splash%20%2B%20Stomps.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="German Suplex">
+                                <source data-src="./Signature Moves/RUSH%20-%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Straitjacket Piledriver">
+                                <source data-src="./Signature Moves/RUSH%20-%20Straitjacket%20Piledriver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/RUSH%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Deadlift Superplex">
+                                <source data-src="./Full Moveset/RUSH%20-%20Deadlift%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Senton">
+                                <source data-src="./Full Moveset/RUSH%20-%20Diving%20Senton.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Shotgun Dropkick">
+                                <source data-src="./Full Moveset/RUSH%20-%20Diving%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Knee Armbreaker">
+                                <source data-src="./Full Moveset/RUSH%20-%20Double%20Knee%20Armbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Stomp">
+                                <source data-src="./Full Moveset/RUSH%20-%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flying Heel Kick">
+                                <source data-src="./Full Moveset/RUSH%20-%20Flying%20Heel%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Headbutt">
+                                <source data-src="./Full Moveset/RUSH%20-%20Headbutt.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Northern Lights Suplex">
+                                <source data-src="./Full Moveset/RUSH%20-%20Northern%20Lights%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Olympic Slam">
+                                <source data-src="./Full Moveset/RUSH%20-%20Olympic%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex">
+                                <source data-src="./Full Moveset/RUSH%20-%20Overhead%20Belly%20to%20Belly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Piledriver">
+                                <source data-src="./Full Moveset/RUSH%20-%20Piledriver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerslam">
+                                <source data-src="./Full Moveset/RUSH%20-%20Powerslam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Release German Superplex">
+                                <source data-src="./Full Moveset/RUSH%20-%20Release%20German%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rolling Elbow">
+                                <source data-src="./Full Moveset/RUSH%20-%20Rolling%20Elbow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Senton">
+                                <source data-src="./Full Moveset/RUSH%20-%20Senton.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick">
+                                <source data-src="./Full Moveset/RUSH%20-%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superplex">
+                                <source data-src="./Full Moveset/RUSH%20-%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tope con Hilo">
+                                <source data-src="./Full Moveset/RUSH%20-%20Tope%20con%20Hilo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Trio Shotgun Dropkicks">
+                                <source data-src="./Tag Team Moves/Dragon%20Lee%2C%20Andrade%20El%20Idolo%2C%20RUSH%20-%20Trio%20Shotgun%20Dropkicks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Trio Gorilla Press to floor">
+                                <source data-src="./Tag Team Moves/LFI%20-%20Trio%20Gorilla%20Press%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Trio Splashes + Dropkicks">
+                                <source data-src="./Tag Team Moves/LFI%20-%20Trio%20Splashes%20%2B%20Dropkicks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Double Chokeslam through table">
+                                <source data-src="./Tag Team Moves/Preston%20Vance%2C%20RUSH%20-%20Apron%20Double%20Chokeslam%20through%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backstabber + Diving Double Stomp">
+                                <source data-src="./Tag Team Moves/RUSH%2C%20Beast%20Mortos%20-%20Backstabber%20%2B%20Diving%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cable Choke">
+                                <source data-src="./Submissions/RUSH%20-%20Cable%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crossface">
+                                <source data-src="./Submissions/RUSH%20-%20Crossface.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Overhead Belly to Belly Suplex">
+                                <source data-src="./Variants/RUSH%20-%20Apron%20Overhead%20Belly%20to%20Belly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Straitjacket Piledriver">
+                                <source data-src="./Variants/RUSH%20-%20Apron%20Straitjacket%20Piledriver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Gourdbuster">
+                                <source data-src="./Variants/RUSH%20-%20Avalanche%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Body Drop onto timekeepers table">
+                                <source data-src="./Variants/RUSH%20-%20Back%20Body%20Drop%20onto%20timekeepers%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex into corner">
+                                <source data-src="./Variants/RUSH%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex onto ladder">
+                                <source data-src="./Variants/RUSH%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20onto%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

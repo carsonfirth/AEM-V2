@@ -1,0 +1,857 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Rocky Romero of All Elite Wrestling. Video catalogue of Rocky Romero finishers, Rocky Romero signature moves, Rocky Romero submissions, and tag team moves featuring Rocky Romero."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Rocky Romero Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Azúcar Trigger </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Arm Wringer </div><br />
+                        <div class=movename>Avalanche Hurricanrana </div><br />
+                        <div class=movename>Cazadora Armdrag </div><br />
+                        <div class=movename>Corner Rising Knee </div><br />
+                        <div class=movename>Diving Crossbody </div><br />
+                        <div class=movename>Diving Double Stomp </div><br />
+                        <div class=movename>Diving Hurricanrana </div><br />
+                        <div class=movename>Diving Kneedrop </div><br />
+                        <div class=movename>Diving Tornado DDT </div><br />
+                        <div class=movename>Double Hurricanrana </div><br />
+                        <div class=movename>Dropkick </div><br />
+                        <div class=movename>Forever Clotheslines </div><br />
+                        <div class=movename>Hiptoss Springboard Facebuster </div><br />
+                        <div class=movename>Hurricanrana </div><br />
+                        <div class=movename>Jawbreaker </div><br />
+                        <div class=movename>Kneedrop </div><br />
+                        <div class=movename>Monkey Flip </div><br />
+                        <div class=movename>Northern Lights Suplex </div><br />
+                        <div class=movename>Pendulum Backbreaker </div><br />
+                        <div class=movename>Satellite DDT </div><br />
+                        <div class=movename>Shotgun Dropkick </div><br />
+                        <div class=movename>Sliced Bread </div><br />
+                        <div class=movename>Springboard Crossbody </div><br />
+                        <div class=movename>Step-Up Hurricanrana </div><br />
+                        <div class=movename>Strong Zero </div><br />
+                        <div class=movename>Superplex </div><br />
+                        <div class=movename>Tijeras version 2 </div><br />
+                        <div class=movename>Tijeras </div><br />
+                        <div class=movename>Tope Suicida </div><br />
+                        <div class=movename>Vertical Suplex </div><br />
+                        <div class=movename>Wrecking Ball Dropkick </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Electric Chair Splash </div><br />
+                        <div class=movename>Cazadora Knee </div><br />
+                        <div class=movename>Diving Knee Drop + Death Valley Driver </div><br />
+                        <div class=movename>Diving Shotgun Dropkick + Running Knee </div><br />
+                        <div class=movename>Doomsday Device </div><br />
+                        <div class=movename>Double Rising Knee </div><br />
+                        <div class=movename>Double Vertical Suplex </div><br />
+                        <div class=movename>Dual German Suplexes </div><br />
+                        <div class=movename>Jackal Driver </div><br />
+                        <div class=movename>Strong Zero </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Camel Clutch </div><br />
+                        <div class=movename>Flying Armbar </div><br />
+                        <div class=movename>Juji-Gatame </div><br />
+                        <div class=movename>Rope Choke </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron Double Stomp </div><br />
+                        <div class=movename>Apron PK </div><br />
+                        <div class=movename>Apron Snap Suplex </div><br />
+                        <div class=movename>Avalanche Sliced Bread </div><br />
+                        <div class=movename>Double Standing Sliced Bread </div><br />
+                        <div class=movename>Running Sliced Bread </div><br />
+                        <div class=movename>Splash to floor </div><br />
+                        <div class=movename>Springboard Shotgun Dropkick </div><br />
+                        <div class=movename>Springboard Tornado DDT </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Azúcar Trigger">
+                                <source data-src="./Finishers/Rocky%20Romero%20-%20Az%C3%BAcar%20Trigger.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Arm Wringer">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Arm%20Wringer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Hurricanrana">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Avalanche%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Armdrag">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Cazadora%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Rising Knee">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Corner%20Rising%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Crossbody">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Diving%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Double Stomp">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Diving%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Hurricanrana">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Diving%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Kneedrop">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Diving%20Kneedrop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Tornado DDT">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Diving%20Tornado%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Hurricanrana">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Double%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dropkick">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Forever Clotheslines">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Forever%20Clotheslines.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hiptoss Springboard Facebuster">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Hiptoss%20Springboard%20Facebuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hurricanrana">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Jawbreaker">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Jawbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kneedrop">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Kneedrop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Monkey Flip">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Monkey%20Flip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Northern Lights Suplex">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Northern%20Lights%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pendulum Backbreaker">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Pendulum%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Satellite DDT">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sliced Bread">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Sliced%20Bread.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crossbody">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Springboard%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Hurricanrana">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Step-Up%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Strong Zero">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Strong%20Zero.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superplex">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras version 2">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Tijeras%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tope Suicida">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Tope%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Wrecking Ball Dropkick">
+                                <source data-src="./Full Moveset/Rocky%20Romero%20-%20Wrecking%20Ball%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Electric Chair Splash">
+                                <source data-src="./Tag Team Moves/Lance%20Archer%2C%20Rocky%20Romero%20-%20Electric%20Chair%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Knee">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Cazadora%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Knee Drop + Death Valley Driver">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Diving%20Knee%20Drop%20%2B%20Death%20Valley%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Shotgun Dropkick + Running Knee">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Diving%20Shotgun%20Dropkick%20%2B%20Running%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Doomsday Device">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Doomsday%20Device.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Rising Knee">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Double%20Rising%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Vertical Suplex">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Double%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual German Suplexes">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Dual%20German%20Suplexes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Jackal Driver">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Jackal%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Strong Zero">
+                                <source data-src="./Tag Team Moves/Roppongi%20Vice%20-%20Strong%20Zero.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Camel Clutch">
+                                <source data-src="./Submissions/Rocky%20Romero%20-%20Camel%20Clutch.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flying Armbar">
+                                <source data-src="./Submissions/Rocky%20Romero%20-%20Flying%20Armbar.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Juji-Gatame">
+                                <source data-src="./Submissions/Rocky%20Romero%20-%20Juji-Gatame.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rope Choke">
+                                <source data-src="./Submissions/Rocky%20Romero%20-%20Rope%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Double Stomp">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Apron%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron PK">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Apron%20PK.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Snap Suplex">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Apron%20Snap%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Sliced Bread">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Avalanche%20Sliced%20Bread.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Standing Sliced Bread">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Double%20Standing%20Sliced%20Bread.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Sliced Bread">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Running%20Sliced%20Bread.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Splash to floor">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Splash%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Shotgun Dropkick">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Springboard%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Tornado DDT">
+                                <source data-src="./Variants/Rocky%20Romero%20-%20Springboard%20Tornado%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

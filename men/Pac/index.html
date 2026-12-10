@@ -1,0 +1,1525 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Pac of All Elite Wrestling. Video catalogue of Pac finishers, Pac signature moves, Pac submissions, and tag team moves featuring Pac."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Pac Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Black Arrow </div><br />
+                        <div class=movename>Lariat </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>German Suplex </div><br />
+                        <div class=movename>Kick Combo </div><br />
+                        <div class=movename>Slingshot Cutter </div><br />
+                        <div class=movename>Spaceman Plancha </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>450 Splash </div><br />
+                        <div class=movename>Asai Moonsault </div><br />
+                        <div class=movename>Avalanche Falcon Arrow </div><br />
+                        <div class=movename>Avalanche Neckbreaker </div><br />
+                        <div class=movename>Awesome Bomb </div><br />
+                        <div class=movename>Back Body Drop </div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Biel </div><br />
+                        <div class=movename>Blue Thunder Bomb </div><br />
+                        <div class=movename>Brainbuster </div><br />
+                        <div class=movename>Bridging German Suplex </div><br />
+                        <div class=movename>Busaiku Knee </div><br />
+                        <div class=movename>Cazadora Armdrag </div><br />
+                        <div class=movename>Corner Dropkick </div><br />
+                        <div class=movename>Corner Pump Kick </div><br />
+                        <div class=movename>Corner Stomps </div><br />
+                        <div class=movename>Crucifix Powerbomb Toss </div><br />
+                        <div class=movename>Deadlift German Suplex </div><br />
+                        <div class=movename>Decapitator </div><br />
+                        <div class=movename>Delayed Vertical Suplex </div><br />
+                        <div class=movename>Diving Double Stomp </div><br />
+                        <div class=movename>Diving Elbow Drop </div><br />
+                        <div class=movename>Diving Hurricanrana </div><br />
+                        <div class=movename>Diving Leg Drop </div><br />
+                        <div class=movename>Diving Poisonrana </div><br />
+                        <div class=movename>Diving Shotgun Dropkick </div><br />
+                        <div class=movename>Enzuigiri </div><br />
+                        <div class=movename>Face Scrape </div><br />
+                        <div class=movename>Falcon Arrow </div><br />
+                        <div class=movename>Gourdbuster </div><br />
+                        <div class=movename>Hanging Satellite DDT </div><br />
+                        <div class=movename>Hurricanrana </div><br />
+                        <div class=movename>Knee Drop </div><br />
+                        <div class=movename>Leg Drop </div><br />
+                        <div class=movename>Liger Bomb </div><br />
+                        <div class=movename>Moonsault Satellite DDT </div><br />
+                        <div class=movename>Northern Lights Suplex </div><br />
+                        <div class=movename>Orihara Moonsault </div><br />
+                        <div class=movename>Overhead Belly to Belly Superplex </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex into corner </div><br />
+                        <div class=movename>Pescado </div><br />
+                        <div class=movename>Release German Suplex </div><br />
+                        <div class=movename>Russian Legsweep </div><br />
+                        <div class=movename>Satellite DDT </div><br />
+                        <div class=movename>Shooting Star Press </div><br />
+                        <div class=movename>Shotgun Dropkick </div><br />
+                        <div class=movename>Snap Suplex </div><br />
+                        <div class=movename>Springboard 450 </div><br />
+                        <div class=movename>Springboard Elbow Drop </div><br />
+                        <div class=movename>Springboard Shotgun Dropkick </div><br />
+                        <div class=movename>Standing Moonsault </div><br />
+                        <div class=movename>Superkick + Poisonrana </div><br />
+                        <div class=movename>Superplex </div><br />
+                        <div class=movename>Tiger Suplex </div><br />
+                        <div class=movename>Tijeras </div><br />
+                        <div class=movename>Tilt-a-Whirl Backbreaker </div><br />
+                        <div class=movename>Tombstone Piledriver </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Spike Neutralizer </div><br />
+                        <div class=movename>Butthole Lanza to trashcan </div><br />
+                        <div class=movename>Standing Moonsault + Cazadora Splash </div><br />
+                        <div class=movename>Triple Shotgun Dropkicks </div><br />
+                        <div class=movename>Triple Tombstone Piledrivers </div><br />
+                        <div class=movename>Cazadora Senton </div><br />
+                        <div class=movename>Kick Combo </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Brutalizer in sandtrap </div><br />
+                        <div class=movename>Brutalizer </div><br />
+                        <div class=movename>Bulldog Choke </div><br />
+                        <div class=movename>Indian Burn </div><br />
+                        <div class=movename>Rope Choke </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron 450 Splash </div><br />
+                        <div class=movename>Apron Diving Hurricanrana </div><br />
+                        <div class=movename>Apron Falcon Arrow </div><br />
+                        <div class=movename>Apron Gorilla Press Slam to floor </div><br />
+                        <div class=movename>Apron Moonsault Satellite DDT </div><br />
+                        <div class=movename>Apron Poisonrana </div><br />
+                        <div class=movename>Apron Release German Suplex </div><br />
+                        <div class=movename>Avalanche Brainbuster </div><br />
+                        <div class=movename>Avalanche Hurricanrana </div><br />
+                        <div class=movename>Avalanche Poisonrana </div><br />
+                        <div class=movename>Barricade Elbow Drop </div><br />
+                        <div class=movename>Brainbuster onto chair </div><br />
+                        <div class=movename>Brainbuster onto pallets </div><br />
+                        <div class=movename>Brainbuster onto road cases </div><br />
+                        <div class=movename>Crucifix Powerbomb to floor </div><br />
+                        <div class=movename>Delayed Vertical Suplex off ramp </div><br />
+                        <div class=movename>Double Poisonrana </div><br />
+                        <div class=movename>Gorilla Press into sandtrap </div><br />
+                        <div class=movename>Gorilla Press Slam off entrance tunnel </div><br />
+                        <div class=movename>Moonsault off risers </div><br />
+                        <div class=movename>Moonsault off stage </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex into barricade </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex into sandtrap </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex onto stairs </div><br />
+                        <div class=movename>Pop-Up Liger Bomb </div><br />
+                        <div class=movename>Powerbomb on stairs </div><br />
+                        <div class=movename>Shooting Star Press to floor </div><br />
+                        <div class=movename>Shove off balcony </div><br />
+                        <div class=movename>Sky Twister Press to floor </div><br />
+                        <div class=movename>Standing Shooting Star Press </div><br />
+                        <div class=movename>Tombstone Piledriver onto stairs </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Black Arrow">
+                                <source data-src="./Finishers/Pac%20-%20Black%20Arrow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lariat">
+                                <source data-src="./Finishers/Pac%20-%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="German Suplex">
+                                <source data-src="./Signature Moves/Pac%20-%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kick Combo">
+                                <source data-src="./Signature Moves/Pac%20-%20Kick%20Combo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Slingshot Cutter">
+                                <source data-src="./Signature Moves/Pac%20-%20Slingshot%20Cutter.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spaceman Plancha">
+                                <source data-src="./Signature Moves/Pac%20-%20Spaceman%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="450 Splash">
+                                <source data-src="./Full Moveset/Pac%20-%20450%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Asai Moonsault">
+                                <source data-src="./Full Moveset/Pac%20-%20Asai%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Falcon Arrow">
+                                <source data-src="./Full Moveset/Pac%20-%20Avalanche%20Falcon%20Arrow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Neckbreaker">
+                                <source data-src="./Full Moveset/Pac%20-%20Avalanche%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Awesome Bomb">
+                                <source data-src="./Full Moveset/Pac%20-%20Awesome%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Body Drop">
+                                <source data-src="./Full Moveset/Pac%20-%20Back%20Body%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Biel">
+                                <source data-src="./Full Moveset/Pac%20-%20Biel.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Blue Thunder Bomb">
+                                <source data-src="./Full Moveset/Pac%20-%20Blue%20Thunder%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brainbuster">
+                                <source data-src="./Full Moveset/Pac%20-%20Brainbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bridging German Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Bridging%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Busaiku Knee">
+                                <source data-src="./Full Moveset/Pac%20-%20Busaiku%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Armdrag">
+                                <source data-src="./Full Moveset/Pac%20-%20Cazadora%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Dropkick">
+                                <source data-src="./Full Moveset/Pac%20-%20Corner%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Pump Kick">
+                                <source data-src="./Full Moveset/Pac%20-%20Corner%20Pump%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Stomps">
+                                <source data-src="./Full Moveset/Pac%20-%20Corner%20Stomps.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crucifix Powerbomb Toss">
+                                <source data-src="./Full Moveset/Pac%20-%20Crucifix%20Powerbomb%20Toss.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Deadlift German Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Deadlift%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Decapitator">
+                                <source data-src="./Full Moveset/Pac%20-%20Decapitator.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Delayed Vertical Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Delayed%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Double Stomp">
+                                <source data-src="./Full Moveset/Pac%20-%20Diving%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Elbow Drop">
+                                <source data-src="./Full Moveset/Pac%20-%20Diving%20Elbow%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Hurricanrana">
+                                <source data-src="./Full Moveset/Pac%20-%20Diving%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Leg Drop">
+                                <source data-src="./Full Moveset/Pac%20-%20Diving%20Leg%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Poisonrana">
+                                <source data-src="./Full Moveset/Pac%20-%20Diving%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Pac%20-%20Diving%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Enzuigiri">
+                                <source data-src="./Full Moveset/Pac%20-%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Face Scrape">
+                                <source data-src="./Full Moveset/Pac%20-%20Face%20Scrape.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Falcon Arrow">
+                                <source data-src="./Full Moveset/Pac%20-%20Falcon%20Arrow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gourdbuster">
+                                <source data-src="./Full Moveset/Pac%20-%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Satellite DDT">
+                                <source data-src="./Full Moveset/Pac%20-%20Hanging%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hurricanrana">
+                                <source data-src="./Full Moveset/Pac%20-%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Knee Drop">
+                                <source data-src="./Full Moveset/Pac%20-%20Knee%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg Drop">
+                                <source data-src="./Full Moveset/Pac%20-%20Leg%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Liger Bomb">
+                                <source data-src="./Full Moveset/Pac%20-%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Moonsault Satellite DDT">
+                                <source data-src="./Full Moveset/Pac%20-%20Moonsault%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Northern Lights Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Northern%20Lights%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Orihara Moonsault">
+                                <source data-src="./Full Moveset/Pac%20-%20Orihara%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Superplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Overhead%20Belly%20to%20Belly%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex into corner">
+                                <source data-src="./Full Moveset/Pac%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pescado">
+                                <source data-src="./Full Moveset/Pac%20-%20Pescado.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Release German Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Release%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Russian Legsweep">
+                                <source data-src="./Full Moveset/Pac%20-%20Russian%20Legsweep.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Satellite DDT">
+                                <source data-src="./Full Moveset/Pac%20-%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shooting Star Press">
+                                <source data-src="./Full Moveset/Pac%20-%20Shooting%20Star%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Pac%20-%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snap Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Snap%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard 450">
+                                <source data-src="./Full Moveset/Pac%20-%20Springboard%20450.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Elbow Drop">
+                                <source data-src="./Full Moveset/Pac%20-%20Springboard%20Elbow%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Pac%20-%20Springboard%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Moonsault">
+                                <source data-src="./Full Moveset/Pac%20-%20Standing%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superkick + Poisonrana">
+                                <source data-src="./Full Moveset/Pac%20-%20Superkick%20%2B%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tiger Suplex">
+                                <source data-src="./Full Moveset/Pac%20-%20Tiger%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras">
+                                <source data-src="./Full Moveset/Pac%20-%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Backbreaker">
+                                <source data-src="./Full Moveset/Pac%20-%20Tilt-a-Whirl%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tombstone Piledriver">
+                                <source data-src="./Full Moveset/Pac%20-%20Tombstone%20Piledriver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spike Neutralizer">
+                                <source data-src="./Tag Team Moves/Claudio%20Castagnoli%2C%20Pac%20-%20Spike%20Neutralizer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Butthole Lanza to trashcan">
+                                <source data-src="./Tag Team Moves/Death%20Triangle%20-%20Butthole%20Lanza%20to%20trashcan.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Moonsault + Cazadora Splash">
+                                <source data-src="./Tag Team Moves/Death%20Triangle%20-%20Standing%20Moonsault%20%2B%20Cazadora%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Triple Shotgun Dropkicks">
+                                <source data-src="./Tag Team Moves/Death%20Triangle%20-%20Triple%20Shotgun%20Dropkicks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Triple Tombstone Piledrivers">
+                                <source data-src="./Tag Team Moves/Death%20Tringle%20-%20Triple%20Tombstone%20Piledrivers.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Senton">
+                                <source data-src="./Tag Team Moves/Pac%2C%20Rey%20Fenix%20-%20Cazadora%20Senton.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kick Combo">
+                                <source data-src="./Tag Team Moves/Pac%2C%20Rey%20Fenix%20-%20Kick%20Combo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brutalizer in sandtrap">
+                                <source data-src="./Submissions/Pac%20-%20Brutalizer%20in%20sandtrap.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brutalizer">
+                                <source data-src="./Submissions/Pac%20-%20Brutalizer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bulldog Choke">
+                                <source data-src="./Submissions/Pac%20-%20Bulldog%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Indian Burn">
+                                <source data-src="./Submissions/Pac%20-%20Indian%20Burn.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rope Choke">
+                                <source data-src="./Submissions/Pac%20-%20Rope%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron 450 Splash">
+                                <source data-src="./Variants/Pac%20-%20Apron%20450%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Diving Hurricanrana">
+                                <source data-src="./Variants/Pac%20-%20Apron%20Diving%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Falcon Arrow">
+                                <source data-src="./Variants/Pac%20-%20Apron%20Falcon%20Arrow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Gorilla Press Slam to floor">
+                                <source data-src="./Variants/Pac%20-%20Apron%20Gorilla%20Press%20Slam%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Moonsault Satellite DDT">
+                                <source data-src="./Variants/Pac%20-%20Apron%20Moonsault%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Poisonrana">
+                                <source data-src="./Variants/Pac%20-%20Apron%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Release German Suplex">
+                                <source data-src="./Variants/Pac%20-%20Apron%20Release%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Brainbuster">
+                                <source data-src="./Variants/Pac%20-%20Avalanche%20Brainbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Hurricanrana">
+                                <source data-src="./Variants/Pac%20-%20Avalanche%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Poisonrana">
+                                <source data-src="./Variants/Pac%20-%20Avalanche%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Barricade Elbow Drop">
+                                <source data-src="./Variants/Pac%20-%20Barricade%20Elbow%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brainbuster onto chair">
+                                <source data-src="./Variants/Pac%20-%20Brainbuster%20onto%20chair.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brainbuster onto pallets">
+                                <source data-src="./Variants/Pac%20-%20Brainbuster%20onto%20pallets.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brainbuster onto road cases">
+                                <source data-src="./Variants/Pac%20-%20Brainbuster%20onto%20road%20cases.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crucifix Powerbomb to floor">
+                                <source data-src="./Variants/Pac%20-%20Crucifix%20Powerbomb%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Delayed Vertical Suplex off ramp">
+                                <source data-src="./Variants/Pac%20-%20Delayed%20Vertical%20Suplex%20off%20ramp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Poisonrana">
+                                <source data-src="./Variants/Pac%20-%20Double%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press into sandtrap">
+                                <source data-src="./Variants/Pac%20-%20Gorilla%20Press%20into%20sandtrap.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press Slam off entrance tunnel">
+                                <source data-src="./Variants/Pac%20-%20Gorilla%20Press%20Slam%20off%20entrance%20tunnel.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Moonsault off risers">
+                                <source data-src="./Variants/Pac%20-%20Moonsault%20off%20risers.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Moonsault off stage">
+                                <source data-src="./Variants/Pac%20-%20Moonsault%20off%20stage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex into barricade">
+                                <source data-src="./Variants/Pac%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20into%20barricade.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex into sandtrap">
+                                <source data-src="./Variants/Pac%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20into%20sandtrap.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex onto stairs">
+                                <source data-src="./Variants/Pac%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20onto%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pop-Up Liger Bomb">
+                                <source data-src="./Variants/Pac%20-%20Pop-Up%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerbomb on stairs">
+                                <source data-src="./Variants/Pac%20-%20Powerbomb%20on%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shooting Star Press to floor">
+                                <source data-src="./Variants/Pac%20-%20Shooting%20Star%20Press%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shove off balcony">
+                                <source data-src="./Variants/Pac%20-%20Shove%20off%20balcony.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sky Twister Press to floor">
+                                <source data-src="./Variants/Pac%20-%20Sky%20Twister%20Press%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Shooting Star Press">
+                                <source data-src="./Variants/Pac%20-%20Standing%20Shooting%20Star%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tombstone Piledriver onto stairs">
+                                <source data-src="./Variants/Pac%20-%20Tombstone%20Piledriver%20onto%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            
