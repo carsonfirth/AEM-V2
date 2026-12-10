@@ -1,0 +1,371 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Magnus of All Elite Wrestling. Video catalogue of Magnus finishers, Magnus signature moves, Magnus submissions, and tag team moves featuring Magnus."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Magnus Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<!-- <a class="navitem" href="#variants">Variants</a> -->
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Running Meteora </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Angel&#x27;s Wings </div><br />
+                        <div class=movename>Basement Dropkicks </div><br />
+                        <div class=movename>Butterfly Backbreaker </div><br />
+                        <div class=movename>Delayed Vertical Suplex </div><br />
+                        <div class=movename>Enzuigiri </div><br />
+                        <div class=movename>Fireman&#x27;s Carry Front Slam </div><br />
+                        <div class=movename>Leg Drop </div><br />
+                        <div class=movename>Lionsault </div><br />
+                        <div class=movename>Rolling Cutter </div><br />
+                        <div class=movename>Senton Atomico </div><br />
+                        <div class=movename>Tiger Feint Kick </div><br />
+                        <div class=movename>Tijeras </div><br />
+                        <div class=movename>Topé Suicida </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Double Elbow Drop </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Half Crab </div><br />
+                        <div class=movename>Rear Triangle Choke </div><br />
+                        <div class=movename>STF </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Meteora">
+                                <source data-src="./Finishers/Magnus%20-%20Running%20Meteora.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Angel&#x27;s Wings">
+                                <source data-src="./Full Moveset/Magnus%20-%20Angel%27s%20Wings.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Basement Dropkicks">
+                                <source data-src="./Full Moveset/Magnus%20-%20Basement%20Dropkicks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Butterfly Backbreaker">
+                                <source data-src="./Full Moveset/Magnus%20-%20Butterfly%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Delayed Vertical Suplex">
+                                <source data-src="./Full Moveset/Magnus%20-%20Delayed%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Enzuigiri">
+                                <source data-src="./Full Moveset/Magnus%20-%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fireman&#x27;s Carry Front Slam">
+                                <source data-src="./Full Moveset/Magnus%20-%20Fireman%27s%20Carry%20Front%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg Drop">
+                                <source data-src="./Full Moveset/Magnus%20-%20Leg%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lionsault">
+                                <source data-src="./Full Moveset/Magnus%20-%20Lionsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rolling Cutter">
+                                <source data-src="./Full Moveset/Magnus%20-%20Rolling%20Cutter.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Senton Atomico">
+                                <source data-src="./Full Moveset/Magnus%20-%20Senton%20Atomico.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tiger Feint Kick">
+                                <source data-src="./Full Moveset/Magnus%20-%20Tiger%20Feint%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras">
+                                <source data-src="./Full Moveset/Magnus%20-%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Topé Suicida">
+                                <source data-src="./Full Moveset/Magnus%20-%20Top%C3%A9%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Elbow Drop">
+                                <source data-src="./Tag Team Moves/Magnus%2C%20Rugido%20-%20Double%20Elbow%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Half Crab">
+                                <source data-src="./Submissions/Magnus%20-%20Half%20Crab.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rear Triangle Choke">
+                                <source data-src="./Submissions/Magnus%20-%20Rear%20Triangle%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="STF">
+                                <source data-src="./Submissions/Magnus%20-%20STF.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div></div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

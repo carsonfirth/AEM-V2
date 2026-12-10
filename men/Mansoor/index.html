@@ -1,0 +1,405 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Mansoor of All Elite Wrestling. Video catalogue of Mansoor finishers, Mansoor signature moves, Mansoor submissions, and tag team moves featuring Mansoor."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Mansoor Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <!-- <a class="navitem" href="#finishers">Finishers</a> -->
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<!-- <a class="navitem" href="#variants">Variants</a> -->
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Death Valley Driver into corner </div><br />
+                        <div class=movename>Enzuigiri </div><br />
+                        <div class=movename>Frog Splash </div><br />
+                        <div class=movename>Hangman&#x27;s Neckbreaker </div><br />
+                        <div class=movename>Manhattan Drop Spinebuster </div><br />
+                        <div class=movename>Springboard Liger Bomb </div><br />
+                        <div class=movename>Thrust Kick </div><br />
+                        <div class=movename>Triangle Enzuigiri </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Basement Dropkick + Running Hip Attack </div><br />
+                        <div class=movename>Cake Catapult </div><br />
+                        <div class=movename>Chokelsam + German Suplex </div><br />
+                        <div class=movename>Double Elbow Drop </div><br />
+                        <div class=movename>Double Hip Attack </div><br />
+                        <div class=movename>Hart Attack </div><br />
+                        <div class=movename>Leg Lariat + Liger Bomb </div><br />
+                        <div class=movename>Leg Lariat German Suplex </div><br />
+                        <div class=movename>Neckbreakbomb </div><br />
+                        <div class=movename>Perineum Punt </div><br />
+                        <div class=movename>Pop-Up Spinning Side Slam </div><br />
+                        <div class=movename>Sidewalk Slam + Leg Drop </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Rope Choke </div><br />
+                        
+            </div>
+            </details>
+            </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Death Valley Driver into corner">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Death%20Valley%20Driver%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Enzuigiri">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Frog Splash">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Frog%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hangman&#x27;s Neckbreaker">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Hangman%27s%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Manhattan Drop Spinebuster">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Manhattan%20Drop%20Spinebuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Liger Bomb">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Springboard%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Thrust Kick">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Thrust%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Triangle Enzuigiri">
+                                <source data-src="./Full Moveset/Mansoor%20-%20Triangle%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Basement Dropkick + Running Hip Attack">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Basement%20Dropkick%20%2B%20Running%20Hip%20Attack.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cake Catapult">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Cake%20Catapult.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chokelsam + German Suplex">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Chokelsam%20%2B%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Elbow Drop">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Double%20Elbow%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Hip Attack">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Double%20Hip%20Attack.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hart Attack">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Hart%20Attack.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg Lariat + Liger Bomb">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Leg%20Lariat%20%2B%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg Lariat German Suplex">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Leg%20Lariat%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Neckbreakbomb">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Neckbreakbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Perineum Punt">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Perineum%20Punt.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pop-Up Spinning Side Slam">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Pop-Up%20Spinning%20Side%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sidewalk Slam + Leg Drop">
+                                <source data-src="./Tag Team Moves/MxM%20Collection%20-%20Sidewalk%20Slam%20%2B%20Leg%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rope Choke">
+                                <source data-src="./Submissions/Mansoor%20-%20Rope%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div></div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

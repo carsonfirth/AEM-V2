@@ -1,0 +1,2279 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Komander of All Elite Wrestling. Video catalogue of Komander finishers, Komander signature moves, Komander submissions, and tag team moves featuring Komander."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Komander Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Cielito Lindo </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Moonsault </div><br />
+                        <div class=movename>Step-Up Asai Moonsault </div><br />
+                        <div class=movename>Tightrope Spaceman Plancha </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>450 Splash </div><br />
+                        <div class=movename>Apron Backstabber </div><br />
+                        <div class=movename>Apron Destino </div><br />
+                        <div class=movename>Apron Monkey Flip </div><br />
+                        <div class=movename>Apron Shotgun Dropkick </div><br />
+                        <div class=movename>Apron Tope con Giro </div><br />
+                        <div class=movename>Argentine Lungblower </div><br />
+                        <div class=movename>Asai Moonsault </div><br />
+                        <div class=movename>Assisted Hurricanrana </div><br />
+                        <div class=movename>Assisted Tope con Hilo </div><br />
+                        <div class=movename>Assisted Tornillo </div><br />
+                        <div class=movename>Avalanche Hurricanrana </div><br />
+                        <div class=movename>Avalanche Poisonrana </div><br />
+                        <div class=movename>Avalanche Sliced Bread </div><br />
+                        <div class=movename>Cazadora Armdrag + Dropsault </div><br />
+                        <div class=movename>Cazadora Inside Cradle </div><br />
+                        <div class=movename>Cazadora Kneedrop </div><br />
+                        <div class=movename>Corner Tiger Feint Kick </div><br />
+                        <div class=movename>Diving Crossbody </div><br />
+                        <div class=movename>Diving Guillotine Leg Drop </div><br />
+                        <div class=movename>Diving Shotgun Dropkick version 2 </div><br />
+                        <div class=movename>Diving Shotgun Dropkick </div><br />
+                        <div class=movename>Diving Tijeras </div><br />
+                        <div class=movename>Diving Tornado DDT </div><br />
+                        <div class=movename>Diving Tornillo Hurricanrana </div><br />
+                        <div class=movename>Diving Tornillo </div><br />
+                        <div class=movename>Double Jump Asai Moonsault </div><br />
+                        <div class=movename>Double Jump Hurricanrana </div><br />
+                        <div class=movename>Double Jump Mexican Destroyer </div><br />
+                        <div class=movename>Double Jump Phoneix Splash </div><br />
+                        <div class=movename>Double Jump Plancha </div><br />
+                        <div class=movename>Double Jump Shotgun Dropkick </div><br />
+                        <div class=movename>Double Springboard Dragonrana </div><br />
+                        <div class=movename>Double Springboard Wristlock Armdrag </div><br />
+                        <div class=movename>Dropkick </div><br />
+                        <div class=movename>Escalera Hurricanrana </div><br />
+                        <div class=movename>Escalera Plancha </div><br />
+                        <div class=movename>Escalera Senton Bomb </div><br />
+                        <div class=movename>Escalera Tornillo </div><br />
+                        <div class=movename>Flip-Over Facebuster </div><br />
+                        <div class=movename>Flip-Over Hurricanrana </div><br />
+                        <div class=movename>Frankensteiner </div><br />
+                        <div class=movename>Frog Splash </div><br />
+                        <div class=movename>Grounded Tijeras </div><br />
+                        <div class=movename>Hanging Tijeras Spike </div><br />
+                        <div class=movename>Hotshot </div><br />
+                        <div class=movename>Implosion Phoenix Splash </div><br />
+                        <div class=movename>Inside-Out Poisonrana </div><br />
+                        <div class=movename>Jumping DDT </div><br />
+                        <div class=movename>Launched Springboard Crossbody </div><br />
+                        <div class=movename>Monkey Flip </div><br />
+                        <div class=movename>Orihara Moonsault </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex into corner </div><br />
+                        <div class=movename>Phoenix Splash </div><br />
+                        <div class=movename>Plancha version 2 </div><br />
+                        <div class=movename>Plancha </div><br />
+                        <div class=movename>Poisonrana </div><br />
+                        <div class=movename>Pop-Up Poisonrana </div><br />
+                        <div class=movename>Pop-Up Tijeras </div><br />
+                        <div class=movename>Quebrada Satellite DDT </div><br />
+                        <div class=movename>Quebrada </div><br />
+                        <div class=movename>Rebound Tijeras </div><br />
+                        <div class=movename>Rolling Inside-Out Tijeras </div><br />
+                        <div class=movename>Rolling Moonsault </div><br />
+                        <div class=movename>Rolling Tijeras </div><br />
+                        <div class=movename>Rope-Step Tope con Hilo </div><br />
+                        <div class=movename>Running Powerslam into corner </div><br />
+                        <div class=movename>Satellite DDT </div><br />
+                        <div class=movename>Shooting Star Press </div><br />
+                        <div class=movename>Shoulder Diving DDT </div><br />
+                        <div class=movename>Shoulder Diving Mexican Destroyer </div><br />
+                        <div class=movename>Shoulder Superplex </div><br />
+                        <div class=movename>Spanish Fly </div><br />
+                        <div class=movename>Spinning Back Heel Kick + Running Shooting Star Press </div><br />
+                        <div class=movename>Springboard 450 version 2 </div><br />
+                        <div class=movename>Springboard 450 </div><br />
+                        <div class=movename>Springboard Armdrag version 2 </div><br />
+                        <div class=movename>Springboard Armdrag version 3 </div><br />
+                        <div class=movename>Springboard Armdrag </div><br />
+                        <div class=movename>Springboard Crossbody version 2 </div><br />
+                        <div class=movename>Springboard Crossbody version 3 </div><br />
+                        <div class=movename>Springboard Crossbody </div><br />
+                        <div class=movename>Springboard Crucifix Driver </div><br />
+                        <div class=movename>Springboard Double Hurricanrana </div><br />
+                        <div class=movename>Springboard Dropkick </div><br />
+                        <div class=movename>Springboard Enzuigiri version 2 </div><br />
+                        <div class=movename>Springboard Enzuigiri </div><br />
+                        <div class=movename>Springboard Hurricanrana in corner </div><br />
+                        <div class=movename>Springboard Hurricanrana to apron version 2 </div><br />
+                        <div class=movename>Springboard Hurricanrana to apron </div><br />
+                        <div class=movename>Springboard Hurricanrana version 3 </div><br />
+                        <div class=movename>Springboard Hurricanrana version 4 </div><br />
+                        <div class=movename>Springboard Hurricanrana </div><br />
+                        <div class=movename>Springboard Liger Bomb </div><br />
+                        <div class=movename>Springboard Mexican Destroyer </div><br />
+                        <div class=movename>Springboard Missile Dropkick </div><br />
+                        <div class=movename>Springboard Phoenix Splash </div><br />
+                        <div class=movename>Springboard Poisonrana </div><br />
+                        <div class=movename>Springboard Reverse Hurricanrana </div><br />
+                        <div class=movename>Springboard Senton Atomico </div><br />
+                        <div class=movename>Springboard Senton Bomb </div><br />
+                        <div class=movename>Springboard Shotgun Dropkick </div><br />
+                        <div class=movename>Springboard Sky Twister Press </div><br />
+                        <div class=movename>Springboard Splash version 2 </div><br />
+                        <div class=movename>Springboard Splash </div><br />
+                        <div class=movename>Springboard Tijeras version 2 </div><br />
+                        <div class=movename>Springboard Tijeras </div><br />
+                        <div class=movename>Springboard Tornillo Poisonrana </div><br />
+                        <div class=movename>Springboard Tornillo </div><br />
+                        <div class=movename>Springboard Wristlock Armdrag version 2 </div><br />
+                        <div class=movename>Springboard Wristlock Armdrag version 3 </div><br />
+                        <div class=movename>Springboard Wristlock Armdrag version 4 </div><br />
+                        <div class=movename>Springboard Wristlock Armdrag version 5 </div><br />
+                        <div class=movename>Springboard Wristlock Armdrag </div><br />
+                        <div class=movename>Springboard Wristlock Hurricanrana </div><br />
+                        <div class=movename>Standing Moonsault </div><br />
+                        <div class=movename>Standing Spanish Fly </div><br />
+                        <div class=movename>Step-Up Hurricanrana </div><br />
+                        <div class=movename>Step-Up Sky Twister Press </div><br />
+                        <div class=movename>Step-Up Springboard Armdrag </div><br />
+                        <div class=movename>Super Mexican Destroyer </div><br />
+                        <div class=movename>Superkick </div><br />
+                        <div class=movename>Tiger Feint Kick </div><br />
+                        <div class=movename>Tightrope 450 </div><br />
+                        <div class=movename>Tightrope Asai Moonsault </div><br />
+                        <div class=movename>Tightrope Hurricanrana </div><br />
+                        <div class=movename>Tightrope Missile Dropkick </div><br />
+                        <div class=movename>Tightrope Shotgun Dropkick </div><br />
+                        <div class=movename>Tightrope Sky Twister Press </div><br />
+                        <div class=movename>Tightrope Splash </div><br />
+                        <div class=movename>Tightrope Springboard Armdrag </div><br />
+                        <div class=movename>Tightrope Springboard Hotshot </div><br />
+                        <div class=movename>Tijeras Mexican Destroyer </div><br />
+                        <div class=movename>Tijeras version 2 </div><br />
+                        <div class=movename>Tijeras version 3 </div><br />
+                        <div class=movename>Tijeras version 4 </div><br />
+                        <div class=movename>Tijeras </div><br />
+                        <div class=movename>Tilt-a-Whirl Backbreaker </div><br />
+                        <div class=movename>Tilt-a-Whirl Gourdbuster </div><br />
+                        <div class=movename>Tilt-a-Whirl Poisonrana </div><br />
+                        <div class=movename>Tilt-a-Whirl Satellite DDT </div><br />
+                        <div class=movename>Tilt-a-Whirl Tijeras </div><br />
+                        <div class=movename>Tope Suicida </div><br />
+                        <div class=movename>Topé con Hilo </div><br />
+                        <div class=movename>Tornado DDT </div><br />
+                        <div class=movename>Triangle Dropkick </div><br />
+                        <div class=movename>Wristlock Springboard Dragonrana </div><br />
+                        <div class=movename>Wristlock Springboard Dropkick </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Dual Springboard Dropkicks </div><br />
+                        <div class=movename>Dual Tightrope Asai Moonsaults </div><br />
+                        <div class=movename>Dual 450s </div><br />
+                        <div class=movename>Dual Moonsaults </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>La Tapatia </div><br />
+                        <div class=movename>Manji-Gatame </div><br />
+                        <div class=movename>Walls of Jericho </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron Flip-Over Tijeras </div><br />
+                        <div class=movename>Diving Tornillo off ladder </div><br />
+                        <div class=movename>Springboard Splash onto ladder </div><br />
+                        <div class=movename>Tightrope Shotgun Dropkick to ladder </div><br />
+                        <div class=movename>Tightrope Spaceman Plancha through table </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cielito Lindo">
+                                <source data-src="./Finishers/Komander%20-%20Cielito%20Lindo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Moonsault">
+                                <source data-src="./Signature Moves/Komander%20-%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Asai Moonsault">
+                                <source data-src="./Signature Moves/Komander%20-%20Step-Up%20Asai%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Spaceman Plancha">
+                                <source data-src="./Signature Moves/Komander%20-%20Tightrope%20Spaceman%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="450 Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20450%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Backstabber">
+                                <source data-src="./Full Moveset/Komander%20-%20Apron%20Backstabber.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Destino">
+                                <source data-src="./Full Moveset/Komander%20-%20Apron%20Destino.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Monkey Flip">
+                                <source data-src="./Full Moveset/Komander%20-%20Apron%20Monkey%20Flip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Apron%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Tope con Giro">
+                                <source data-src="./Full Moveset/Komander%20-%20Apron%20Tope%20con%20Giro.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Argentine Lungblower">
+                                <source data-src="./Full Moveset/Komander%20-%20Argentine%20Lungblower.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Asai Moonsault">
+                                <source data-src="./Full Moveset/Komander%20-%20Asai%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Assisted Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Assisted%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Assisted Tope con Hilo">
+                                <source data-src="./Full Moveset/Komander%20-%20Assisted%20Tope%20con%20Hilo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Assisted Tornillo">
+                                <source data-src="./Full Moveset/Komander%20-%20Assisted%20Tornillo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Avalanche%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Poisonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Avalanche%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Sliced Bread">
+                                <source data-src="./Full Moveset/Komander%20-%20Avalanche%20Sliced%20Bread.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Armdrag + Dropsault">
+                                <source data-src="./Full Moveset/Komander%20-%20Cazadora%20Armdrag%20%2B%20Dropsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Inside Cradle">
+                                <source data-src="./Full Moveset/Komander%20-%20Cazadora%20Inside%20Cradle.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Kneedrop">
+                                <source data-src="./Full Moveset/Komander%20-%20Cazadora%20Kneedrop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Tiger Feint Kick">
+                                <source data-src="./Full Moveset/Komander%20-%20Corner%20Tiger%20Feint%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Crossbody">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Guillotine Leg Drop">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Guillotine%20Leg%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Shotgun Dropkick version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Shotgun%20Dropkick%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Tornado DDT">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Tornado%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Tornillo Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Tornillo%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Tornillo">
+                                <source data-src="./Full Moveset/Komander%20-%20Diving%20Tornillo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Jump Asai Moonsault">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Jump%20Asai%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Jump Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Jump%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Jump Mexican Destroyer">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Jump%20Mexican%20Destroyer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Jump Phoneix Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Jump%20Phoneix%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Jump Plancha">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Jump%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Jump Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Jump%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Springboard Dragonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Springboard%20Dragonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Springboard Wristlock Armdrag">
+                                <source data-src="./Full Moveset/Komander%20-%20Double%20Springboard%20Wristlock%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Escalera Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Escalera%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Escalera Plancha">
+                                <source data-src="./Full Moveset/Komander%20-%20Escalera%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Escalera Senton Bomb">
+                                <source data-src="./Full Moveset/Komander%20-%20Escalera%20Senton%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Escalera Tornillo">
+                                <source data-src="./Full Moveset/Komander%20-%20Escalera%20Tornillo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flip-Over Facebuster">
+                                <source data-src="./Full Moveset/Komander%20-%20Flip-Over%20Facebuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flip-Over Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Flip-Over%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Frankensteiner">
+                                <source data-src="./Full Moveset/Komander%20-%20Frankensteiner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Frog Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20Frog%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Grounded Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Grounded%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Tijeras Spike">
+                                <source data-src="./Full Moveset/Komander%20-%20Hanging%20Tijeras%20Spike.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hotshot">
+                                <source data-src="./Full Moveset/Komander%20-%20Hotshot.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Implosion Phoenix Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20Implosion%20Phoenix%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Inside-Out Poisonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Inside-Out%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Jumping DDT">
+                                <source data-src="./Full Moveset/Komander%20-%20Jumping%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Launched Springboard Crossbody">
+                                <source data-src="./Full Moveset/Komander%20-%20Launched%20Springboard%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Monkey Flip">
+                                <source data-src="./Full Moveset/Komander%20-%20Monkey%20Flip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Orihara Moonsault">
+                                <source data-src="./Full Moveset/Komander%20-%20Orihara%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex into corner">
+                                <source data-src="./Full Moveset/Komander%20-%20Overhead%20Belly%20to%20Belly%20Suplex%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Phoenix Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20Phoenix%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Plancha version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Plancha%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Plancha">
+                                <source data-src="./Full Moveset/Komander%20-%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Poisonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pop-Up Poisonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Pop-Up%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pop-Up Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Pop-Up%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Quebrada Satellite DDT">
+                                <source data-src="./Full Moveset/Komander%20-%20Quebrada%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Quebrada">
+                                <source data-src="./Full Moveset/Komander%20-%20Quebrada.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rebound Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Rebound%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rolling Inside-Out Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Rolling%20Inside-Out%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rolling Moonsault">
+                                <source data-src="./Full Moveset/Komander%20-%20Rolling%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rolling Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Rolling%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rope-Step Tope con Hilo">
+                                <source data-src="./Full Moveset/Komander%20-%20Rope-Step%20Tope%20con%20Hilo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Powerslam into corner">
+                                <source data-src="./Full Moveset/Komander%20-%20Running%20Powerslam%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Satellite DDT">
+                                <source data-src="./Full Moveset/Komander%20-%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shooting Star Press">
+                                <source data-src="./Full Moveset/Komander%20-%20Shooting%20Star%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shoulder Diving DDT">
+                                <source data-src="./Full Moveset/Komander%20-%20Shoulder%20Diving%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shoulder Diving Mexican Destroyer">
+                                <source data-src="./Full Moveset/Komander%20-%20Shoulder%20Diving%20Mexican%20Destroyer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shoulder Superplex">
+                                <source data-src="./Full Moveset/Komander%20-%20Shoulder%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spanish Fly">
+                                <source data-src="./Full Moveset/Komander%20-%20Spanish%20Fly.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spinning Back Heel Kick + Running Shooting Star Press">
+                                <source data-src="./Full Moveset/Komander%20-%20Spinning%20Back%20Heel%20Kick%20%2B%20Running%20Shooting%20Star%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard 450 version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20450%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard 450">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20450.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Armdrag version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Armdrag%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Armdrag version 3">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Armdrag%20version%203.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Armdrag">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crossbody version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Crossbody%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crossbody version 3">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Crossbody%20version%203.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crossbody">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crucifix Driver">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Crucifix%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Double Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Double%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Enzuigiri version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Enzuigiri%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Enzuigiri">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Hurricanrana in corner">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Hurricanrana%20in%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Hurricanrana to apron version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Hurricanrana%20to%20apron%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Hurricanrana to apron">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Hurricanrana%20to%20apron.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Hurricanrana version 3">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Hurricanrana%20version%203.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Hurricanrana version 4">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Hurricanrana%20version%204.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Liger Bomb">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Mexican Destroyer">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Mexican%20Destroyer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Missile Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Missile%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Phoenix Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Phoenix%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Poisonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Reverse Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Reverse%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Senton Atomico">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Senton%20Atomico.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Senton Bomb">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Senton%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Sky Twister Press">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Sky%20Twister%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Splash version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Splash%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Tijeras version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Tijeras%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Tornillo Poisonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Tornillo%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Tornillo">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Tornillo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Wristlock Armdrag version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Wristlock%20Armdrag%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Wristlock Armdrag version 3">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Wristlock%20Armdrag%20version%203.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Wristlock Armdrag version 4">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Wristlock%20Armdrag%20version%204.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Wristlock Armdrag version 5">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Wristlock%20Armdrag%20version%205.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Wristlock Armdrag">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Wristlock%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Wristlock Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Springboard%20Wristlock%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Moonsault">
+                                <source data-src="./Full Moveset/Komander%20-%20Standing%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Spanish Fly">
+                                <source data-src="./Full Moveset/Komander%20-%20Standing%20Spanish%20Fly.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Step-Up%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Sky Twister Press">
+                                <source data-src="./Full Moveset/Komander%20-%20Step-Up%20Sky%20Twister%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Springboard Armdrag">
+                                <source data-src="./Full Moveset/Komander%20-%20Step-Up%20Springboard%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Super Mexican Destroyer">
+                                <source data-src="./Full Moveset/Komander%20-%20Super%20Mexican%20Destroyer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Superkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tiger Feint Kick">
+                                <source data-src="./Full Moveset/Komander%20-%20Tiger%20Feint%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope 450">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20450.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Asai Moonsault">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Asai%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Hurricanrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Missile Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Missile%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Sky Twister Press">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Sky%20Twister%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Splash">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Springboard Armdrag">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Springboard%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Springboard Hotshot">
+                                <source data-src="./Full Moveset/Komander%20-%20Tightrope%20Springboard%20Hotshot.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras Mexican Destroyer">
+                                <source data-src="./Full Moveset/Komander%20-%20Tijeras%20Mexican%20Destroyer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras version 2">
+                                <source data-src="./Full Moveset/Komander%20-%20Tijeras%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras version 3">
+                                <source data-src="./Full Moveset/Komander%20-%20Tijeras%20version%203.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras version 4">
+                                <source data-src="./Full Moveset/Komander%20-%20Tijeras%20version%204.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Backbreaker">
+                                <source data-src="./Full Moveset/Komander%20-%20Tilt-a-Whirl%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Gourdbuster">
+                                <source data-src="./Full Moveset/Komander%20-%20Tilt-a-Whirl%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Poisonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Tilt-a-Whirl%20Poisonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Satellite DDT">
+                                <source data-src="./Full Moveset/Komander%20-%20Tilt-a-Whirl%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Tijeras">
+                                <source data-src="./Full Moveset/Komander%20-%20Tilt-a-Whirl%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tope Suicida">
+                                <source data-src="./Full Moveset/Komander%20-%20Tope%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Topé con Hilo">
+                                <source data-src="./Full Moveset/Komander%20-%20Top%C3%A9%20con%20Hilo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tornado DDT">
+                                <source data-src="./Full Moveset/Komander%20-%20Tornado%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Triangle Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Triangle%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Wristlock Springboard Dragonrana">
+                                <source data-src="./Full Moveset/Komander%20-%20Wristlock%20Springboard%20Dragonrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Wristlock Springboard Dropkick">
+                                <source data-src="./Full Moveset/Komander%20-%20Wristlock%20Springboard%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual Springboard Dropkicks">
+                                <source data-src="./Tag Team Moves/Komander%2C%20Mascara%20Dorada%20-%20Dual%20Springboard%20Dropkicks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual Tightrope Asai Moonsaults">
+                                <source data-src="./Tag Team Moves/Komander%2C%20Mascara%20Dorada%20-%20Dual%20Tightrope%20Asai%20Moonsaults.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual 450s">
+                                <source data-src="./Tag Team Moves/Komander%2C%20Vikingo%20-%20Dual%20450s.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual Moonsaults">
+                                <source data-src="./Tag Team Moves/Komander%2C%20Vikingo%20-%20Dual%20Moonsaults.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="La Tapatia">
+                                <source data-src="./Submissions/Komander%20-%20La%20Tapatia.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Manji-Gatame">
+                                <source data-src="./Submissions/Komander%20-%20Manji-Gatame.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Walls of Jericho">
+                                <source data-src="./Submissions/Komander%20-%20Walls%20of%20Jericho.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Flip-Over Tijeras">
+                                <source data-src="./Variants/Komander%20-%20Apron%20Flip-Over%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Tornillo off ladder">
+                                <source data-src="./Variants/Komander%20-%20Diving%20Tornillo%20off%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Splash onto ladder">
+                                <source data-src="./Variants/Komander%20-%20Springboard%20Splash%20onto%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Shotgun Dropkick to ladder">
+                                <source data-src="./Variants/Komander%20-%20Tightrope%20Shotgun%20Dropkick%20to%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tightrope Spaceman Plancha through table">
+                                <source data-src="./Variants/Komander%20-%20Tightrope%20Spaceman%20Plancha%20through%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

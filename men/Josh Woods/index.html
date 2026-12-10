@@ -1,0 +1,485 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Josh Woods of All Elite Wrestling. Video catalogue of Josh Woods finishers, Josh Woods signature moves, Josh Woods submissions, and tag team moves featuring Josh Woods."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Josh Woods Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<a class="navitem" href="#super finishers">Super Finishers</a>
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Pure Chaos </div><br />
+                        <div class=movename>West Palm Beach Oil Rigger </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Apron Corkscrew Brainbuster </div><br />
+                        <div class=movename>Bicycle Knee </div><br />
+                        <div class=movename>Butterfly Suplex </div><br />
+                        <div class=movename>Decapitator </div><br />
+                        <div class=movename>German Suplex </div><br />
+                        <div class=movename>Gutwrench Powerbomb </div><br />
+                        <div class=movename>Gutwrench Suplex </div><br />
+                        <div class=movename>Hanging Backbreaker + Hanging German Suplex </div><br />
+                        <div class=movename>Jawbreaker + Exploder Suplex </div><br />
+                        <div class=movename>Kitchen Sink </div><br />
+                        <div class=movename>Leg Capture Saito Suplex </div><br />
+                        <div class=movename>Neckbreaker </div><br />
+                        <div class=movename>Overhead Belly to Belly Suplex </div><br />
+                        <div class=movename>Pendulum Hip Attack </div><br />
+                        <div class=movename>Shining Wizard </div><br />
+                        <div class=movename>Sidewinder Suplex </div><br />
+                        <div class=movename>Swinging GTS </div><br />
+                        <div class=movename>Tombstone Suplex </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>1RM </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Ankle Lock </div><br />
+                        <div class=movename>Kimura </div><br />
+                        <div class=movelistheader>Super Finishers</div><br />
+                        <div class=movename>West Palm Beach Oil Rigger into stairs </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron German Suplex to floor </div><br />
+                        <div class=movename>Northern Lights Suplex onto trashcan lid </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pure Chaos">
+                                <source data-src="./Finishers/Josh%20Woods%20-%20Pure%20Chaos.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="West Palm Beach Oil Rigger">
+                                <source data-src="./Finishers/Josh%20Woods%20-%20West%20Palm%20Beach%20Oil%20Rigger.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Corkscrew Brainbuster">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Apron%20Corkscrew%20Brainbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bicycle Knee">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Bicycle%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Butterfly Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Butterfly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Decapitator">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Decapitator.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="German Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gutwrench Powerbomb">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Gutwrench%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gutwrench Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Gutwrench%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Backbreaker + Hanging German Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Hanging%20Backbreaker%20%2B%20Hanging%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Jawbreaker + Exploder Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Jawbreaker%20%2B%20Exploder%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kitchen Sink">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Kitchen%20Sink.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg Capture Saito Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Leg%20Capture%20Saito%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Neckbreaker">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Overhead Belly to Belly Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Overhead%20Belly%20to%20Belly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pendulum Hip Attack">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Pendulum%20Hip%20Attack.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shining Wizard">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Shining%20Wizard.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sidewinder Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Sidewinder%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swinging GTS">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Swinging%20GTS.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tombstone Suplex">
+                                <source data-src="./Full Moveset/Josh%20Woods%20-%20Tombstone%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="1RM">
+                                <source data-src="./Tag Team Moves/Josh%20Woods%2C%20Tony%20Nese%20-%201RM.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Ankle Lock">
+                                <source data-src="./Submissions/Josh%20Woods%20-%20Ankle%20Lock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kimura">
+                                <source data-src="./Submissions/Josh%20Woods%20-%20Kimura.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="super finishers" class="textheading">Super Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="West Palm Beach Oil Rigger into stairs">
+                                <source data-src="./Super Finishers/Josh%20Woods%20-%20West%20Palm%20Beach%20Oil%20Rigger%20into%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron German Suplex to floor">
+                                <source data-src="./Variants/Josh%20Woods%20-%20Apron%20German%20Suplex%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Northern Lights Suplex onto trashcan lid">
+                                <source data-src="./Variants/Josh%20Woods%20-%20Northern%20Lights%20Suplex%20onto%20trashcan%20lid.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            
