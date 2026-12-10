@@ -138,6 +138,23 @@ class LocalStore:
                        "application/json", "no-store")
 
 
+def regional_s3_client():
+    """An S3 client that addresses the bucket at its own Region's endpoint
+    (bucket.s3.<region>.amazonaws.com). Browser uploads go to the presigned
+    POST URL this produces: the global s3.amazonaws.com address answers a new
+    bucket outside us-east-1 with a redirect that has no CORS headers, which
+    the browser reports as a network error."""
+    import boto3
+    from botocore.config import Config
+
+    region = (os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION")
+              or boto3.session.Session().region_name or "us-east-1")
+    return boto3.client("s3", region_name=region,
+                        endpoint_url=f"https://s3.{region}.amazonaws.com",
+                        config=Config(signature_version="s3v4",
+                                      s3={"addressing_style": "virtual"}))
+
+
 class S3Store:
     """The production bucket. All calls go through one boto3 client."""
 
@@ -147,7 +164,7 @@ class S3Store:
 
         self.ClientError = ClientError
         self.bucket = bucket
-        self.s3 = client or boto3.client("s3")
+        self.s3 = client or regional_s3_client()
 
     def _error_code(self, exc) -> str:
         return getattr(exc, "response", {}).get("Error", {}).get("Code", "")

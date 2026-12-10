@@ -133,3 +133,14 @@ def test_local_store_refuses_path_escape(tmp_path):
 def test_site_bytes_are_compact_utf8(site):
     body = _site_bytes(site)
     assert "Topé".encode("utf-8") in body and b"\n" not in body
+
+
+def test_upload_form_uses_the_buckets_regional_address(monkeypatch):
+    """The global s3.amazonaws.com address redirects for new buckets outside
+    us-east-1, without CORS headers, so browser uploads fail."""
+    monkeypatch.setenv("AWS_REGION", "us-east-2")
+    with mock_aws():
+        boto3.client("s3", region_name="us-east-2").create_bucket(
+            Bucket="aem-test", CreateBucketConfiguration={"LocationConstraint": "us-east-2"})
+        form = S3Store("aem-test").presign_upload("staging/" + "a" * 32 + ".mp4", "video/mp4", 100)
+    assert form["url"] == "https://aem-test.s3.us-east-2.amazonaws.com/"
