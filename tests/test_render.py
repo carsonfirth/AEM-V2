@@ -258,3 +258,54 @@ def test_v2_label_markup_with_bracket_line(site, cats):
     assert ('<div class="move-label has-sub" aria-hidden="true"><span class="move-main">Spear</span>'
             '<span class="move-sub">(to floor)</span></div>') in html
     assert 'aria-label="Spear (to floor)"' in html  # screen readers and search get the full name
+
+
+# ---- tag-team groups: who does each move, order, search ----------------------------
+
+def _team(site, tid, name, members, n, cat):
+    from aem.model import Move, Team
+    site.teams.append(Team(id=tid, name=name, member_ids=members, moves=[
+        Move(f"{tid}_{i}", f"{name} move {i}", cat, 1, f"media/{i:064x}.mp4") for i in range(n)]))
+
+
+def _team_order(html):
+    import re
+    return re.findall(r'<h3 class="teamheading"[^>]*>([^<]+)</h3>', html)
+
+
+def test_team_groups_sorted_by_move_count_then_name(site, cats):
+    tag = cats["Tag Team Moves"]
+    _team(site, "t_b", "Bravo", ["w_isiah", "w_aaron"], 3, tag)
+    _team(site, "t_a", "Alpha", ["w_isiah", "w_willow"], 3, tag)
+    # Private Party has 1 move: it comes last; Alpha and Bravo tie, so A before B.
+    html = render_wrestler_page(site, site.wrestler("w_isiah"), CFG)
+    assert _team_order(html) == ["Alpha", "Bravo", "Private Party"]
+    movelist = html.split('<div class="movelist">')[1].split("</details>")[0]
+    assert movelist.index("Alpha") < movelist.index("Bravo") < movelist.index("Private Party")
+
+
+def test_team_move_only_on_pages_of_who_does_it(site):
+    site.team("t_pp").member_ids.append("w_aaron")
+    site.team("t_pp").moves[0].performer_ids = ["w_isiah", "w_aaron"]
+    assert 'aria-label="Silly String"' not in render_wrestler_page(site, site.wrestler("w_marq"), CFG)
+    html = render_wrestler_page(site, site.wrestler("w_isiah"), CFG, admin=True)
+    assert 'aria-label="Silly String"' in html
+    assert 'data-shared-with="Aaron Solo"' in html  # Marq doesn't do it, so isn't listed
+
+
+def test_roster_tiles_carry_real_team_names_for_search(site):
+    from aem.model import Team
+    site.teams.append(Team(id="t_pair", name="Aaron Solo & Isiah Kassidy",
+                           member_ids=["w_aaron", "w_isiah"]))
+    html = render_roster_page(site, CFG, "active")
+    # A real team name is searchable; a made-up "A & B" pairing name isn't, so
+    # searching "Aaron" doesn't bring up Isiah.
+    assert 'class="pfp" data-teams="Private Party"' in html
+    assert "Aaron Solo &amp; Isiah Kassidy" not in html
+
+
+def test_team_videos_carry_the_team_name_for_search(site):
+    html = render_wrestler_page(site, site.wrestler("w_isiah"), CFG)
+    assert 'class="video" data-team="Private Party"' in html
+    solo = html.split('aria-label="Gin &amp; Juice"')[0].rsplit('<div class="video', 1)[1]
+    assert "data-team" not in solo

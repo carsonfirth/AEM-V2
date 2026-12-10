@@ -747,11 +747,37 @@
 		var newName = h("input", { type: "text", placeholder: "e.g. Private Party" });
 		var picker = wrestlerPicker([wid]);
 		var newBox = h("div", { class: "aem-subform" }, field("Team name", newName), field("Members", picker.el));
-		function sync() { newBox.hidden = sel.value !== "__new"; }
+		// Who does the move: every member by default; untick anyone who doesn't.
+		var whoList = h("div", { class: "aem-checks aem-performers" });
+		var whoBox = h("div", null, field("Who does this move?", whoList,
+			"The move only shows on the pages of the members ticked here."));
+		function sync() {
+			newBox.hidden = sel.value !== "__new";
+			clear(whoList);
+			var t = sel.value === "__new" ? null : teamById(sel.value);
+			whoBox.hidden = !t || t.memberIds.length < 2;
+			if (!t) return;
+			t.memberIds.forEach(function (id) {
+				var m = wrestlerById(id);
+				whoList.appendChild(h("label", null, h("input", { type: "checkbox", checked: true, value: id }),
+					" " + (m ? m.name : id)));
+			});
+		}
 		sel.addEventListener("change", sync);
 		sync();
 		return {
-			el: h("div", null, field("Team", sel, "The move is shown on every member's page."), newBox),
+			el: h("div", null, field("Team", sel, "The move is shown on the page of every member who does it."), whoBox, newBox),
+			/** The members ticked as doing the move, or null for everyone (incl. a new team). */
+			performers: function () {
+				if (sel.value === "__new" || whoBox.hidden) return null;
+				var boxes = whoList.querySelectorAll("input[type=checkbox]");
+				var ids = [];
+				boxes.forEach(function (b) { if (b.checked) ids.push(b.value); });
+				if (!ids.length) throw new ApiError(400, "no_performers", "Tick at least one member who does this move.");
+				return ids.length === boxes.length ? null : ids;
+			},
+			/** Re-select a team (after its list changed) and refresh the checkboxes. */
+			choose: function (teamId) { sel.value = teamId; sync(); },
 			/** The team id to use, creating the team first if needed. */
 			resolve: async function (d) {
 				if (sel.value !== "__new") return sel.value;
@@ -800,7 +826,7 @@
 				if (categoryById(cat.value).kind === "team") {
 					chooser = teamChooser(wid);
 					teamBox.appendChild(chooser.el);
-					if (presetTeam) chooser.el.querySelector("select").value = presetTeam;
+					if (presetTeam && teamById(presetTeam)) chooser.choose(presetTeam);
 				}
 			}
 			cat.addEventListener("change", syncCat);
@@ -822,6 +848,7 @@
 			async function save(ifDuplicate) {
 				if (!file.files[0]) throw new ApiError(400, "no_file", "Choose the MP4 video to upload.");
 				if (!name.value.trim()) throw new ApiError(400, "name_required", "Type the move's name.");
+				var performers = chooser ? chooser.performers() : null;
 				var owner = chooser ? "/teams/" + (await chooser.resolve(d)) : "/wrestlers/" + wid;
 				if (!uploaded || uploaded.file !== file.files[0]) {
 					uploaded = { file: file.files[0], key: await upload(file.files[0], "video", d.status) };
@@ -830,6 +857,7 @@
 				var body = { version: Number(radioValue(version)), name: name.value.trim(),
 					categoryId: cat.value, uploadKey: uploaded.key };
 				if (ifDuplicate) body.ifDuplicate = ifDuplicate;
+				if (performers) body.performerIds = performers;
 				var resp;
 				try {
 					resp = await api("POST", owner + "/moves", body);
@@ -939,10 +967,25 @@
 	}
 
 	function dialogRemoveMove(m) {
+		var here = document.body.dataset.wrestlerId;
+		var hereName = document.body.dataset.wrestlerName;
+		var url = ownerPath(m.ownerKind, m.ownerId) + "/moves/" + m.id;
 		openDialog("Remove move", function (d) {
+			if (m.ownerKind === "team" && m.sharedWith && here) {
+				// A tag-team move: take this wrestler off it, or remove it from the team.
+				append(d.content, [h("p", null, "'" + m.name + "' is a tag-team move, also on " + m.sharedWith + "'s pages."),
+					h("p", { class: "aem-hint" }, "“Only " + hereName + "” keeps it on the others' pages. “All members” removes it from every page.")]);
+				d.button("Remove for only " + hereName, async function () {
+					done(d, await api("DELETE", url, { onlyWrestlerId: here }));
+				}, { danger: true });
+				d.button("Remove for all members of the tag team", async function () {
+					done(d, await api("DELETE", url, {}));
+				}, { danger: true });
+				return;
+			}
 			append(d.content, [sharedNote(m), h("p", null, "Remove '" + m.name + "'?")]);
 			d.button("Remove", async function () {
-				done(d, await api("DELETE", ownerPath(m.ownerKind, m.ownerId) + "/moves/" + m.id, {}));
+				done(d, await api("DELETE", url, {}));
 			}, { danger: true });
 		});
 	}
@@ -1011,9 +1054,25 @@
 	function dialogRenameCategory(c) {
 		openDialog("Rename category", function (d) {
 			var name = h("input", { type: "text", value: c.name });
-			append(d.content, [field("Name", name, "Every page is rebuilt in the background (about a minute).")]);
-			d.button("Rename", async function () {
+			var confirmBox = h("div");
+			name.addEventListener("input", function () { clear(confirmBox); });
+			append(d.content, [field("Name", name, "Every page is rebuilt in the background (about a minute)."), confirmBox]);
+			async function rename() {
 				done(d, await api("PATCH", "/categories/" + c.id, { name: name.value.trim() }));
+			}
+			// First click asks "are you sure"; the rename only happens from there.
+			d.button("Rename", async function () {
+				var to = name.value.trim();
+				if (!to) throw new ApiError(400, "name_required", "Type the new name.");
+				if (to === c.name) throw new ApiError(400, "unchanged", "That's already the category's name.");
+				clear(confirmBox);
+				append(confirmBox, h("div", { class: "aem-note aem-confirm", role: "alert" },
+					h("p", null, "Are you sure? This renames '" + c.name + "' to '" + to + "' for ALL wrestlers, on every page of the site, not just this one."),
+					h("div", { class: "aem-row" },
+						h("button", { type: "button", class: "aem-danger", onclick: function () { d.run(rename); } },
+							"Yes, rename for all wrestlers"),
+						h("button", { type: "button", onclick: function () { clear(confirmBox); name.focus(); } }, "No, go back"))));
+				confirmBox.querySelector("button").focus();
 			}, { primary: true });
 		});
 	}

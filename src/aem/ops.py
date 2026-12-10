@@ -353,9 +353,28 @@ def _same_move_name(a: str, b: str) -> bool:
     return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
 
 
+def _performers(site: Site, owner: Owner, performer_ids: list[str] | None) -> list[str] | None:
+    """Check a team move's performer list; None (everyone) if it's all members."""
+    if performer_ids is None:
+        return None
+    if owner.kind != "team":
+        raise AdminError("bad_field", "Only tag-team moves have a list of who does them.")
+    team = site.team(owner.id)
+    chosen = list(dict.fromkeys(performer_ids))
+    strangers = [i for i in chosen if i not in team.member_ids]
+    if strangers:
+        raise AdminError("not_a_member", f"Only members of '{team.name}' can be chosen as doing "
+                         "this move.", details={"wrestlerIds": strangers})
+    if not chosen:
+        raise AdminError("no_performers", f"Choose at least one member of '{team.name}' who "
+                         "does this move.")
+    return None if set(chosen) == set(team.member_ids) else chosen
+
+
 def add_move(site: Site, owner: Owner, category_id: str, version: int, video: str,
              name: str, source_file: str | None = None,
-             move_id: str | None = None, if_duplicate: str | None = None) -> Effect:
+             move_id: str | None = None, if_duplicate: str | None = None,
+             performer_ids: list[str] | None = None) -> Effect:
     """Add a move. V2 moves need a name (shown over the video); V1 moves need
     one too, because it is what search and the text move list show.
 
@@ -374,6 +393,7 @@ def add_move(site: Site, owner: Owner, category_id: str, version: int, video: st
         raise AdminError("video_required", "A move needs a video. Upload one first.")
     if if_duplicate not in (None, "add", "replace"):
         raise AdminError("bad_field", "'ifDuplicate' must be 'add' or 'replace'.")
+    performers = _performers(site, owner, performer_ids)
     same = [m for m in holder.moves if _same_move_name(m.name, name)]
     if same and if_duplicate is None:
         existing = same[0]
@@ -389,14 +409,15 @@ def add_move(site: Site, owner: Owner, category_id: str, version: int, video: st
         move = same[0]
         old_category = site.category(move.category_id).name
         move.name, move.category_id, move.version = name, category.id, version
-        move.video, move.source_file = video, source_file
+        move.video, move.source_file, move.performer_ids = video, source_file, performers
         moved = f", moved from {old_category} to {category.name}" if old_category != category.name else ""
         return Effect(_affected_by_owner(site, owner),
                       summary=f"Replaced move '{name}' on '{holder.name}' with a new "
                               f"V{version} video{moved}",
                       result={"moveId": move.id, "replaced": True})
     move = Move(id=move_id or new_id("m"), name=name, category_id=category.id,
-                version=version, video=video, source_file=source_file)
+                version=version, video=video, source_file=source_file,
+                performer_ids=performers)
     holder.moves.append(move)
     return Effect(_affected_by_owner(site, owner),
                   summary=f"Added V{version} move '{name}' to '{holder.name}' "
@@ -465,6 +486,7 @@ def change_move_category(site: Site, owner: Owner, move_id: str, category_id: st
         target = _owner_obj(site, target_owner)
         holder.moves.remove(move)
         target.moves.append(move)
+        move.performer_ids = None  # a new owner: every member of the new team (or the keeper)
         affected |= _affected_by_owner(site, target_owner)
     move.category_id = category.id
     return Effect(affected, summary=f"Moved '{move.name}' to '{category.name}'",
@@ -487,6 +509,29 @@ def upgrade_move(site: Site, owner: Owner, move_id: str, video: str, name: str) 
     summary = (f"Changed '{name}' on '{holder.name}' to V2" if was_v1
                else f"Replaced the video of '{name}' on '{holder.name}'")
     return Effect(_affected_by_owner(site, owner), summary=summary)
+
+
+def remove_move_for_wrestler(site: Site, team_id: str, move_id: str, wrestler_id: str) -> Effect:
+    """Take one member off a team move ("Remove for only this wrestler"). The
+    move stays on the other members' pages; if nobody in the team does it any
+    more, it's removed."""
+    team = site.team(team_id)
+    move = _get_move(team, move_id)
+    w = site.wrestler(wrestler_id)
+    if wrestler_id not in team.member_ids or not move.performed_by(wrestler_id):
+        raise AdminError("not_a_performer", f"{w.name} isn't listed as doing '{move.name}'.",
+                         status=409)
+    performers = [i for i in (move.performer_ids or team.member_ids) if i != wrestler_id]
+    affected = _affected_by_owner(site, Owner("team", team_id))
+    if not [i for i in performers if i in team.member_ids]:
+        team.moves.remove(move)
+        return Effect(affected, summary=f"Removed move '{move.name}' from '{team.name}' "
+                                        f"({w.name} was the last member doing it)",
+                      result={"video": move.video, "removed": True})
+    move.performer_ids = performers
+    return Effect(affected, summary=f"Removed '{move.name}' from {w.name}'s page; it stays "
+                                    f"on the other {team.name} members' pages",
+                  result={"removed": False})
 
 
 def remove_move(site: Site, owner: Owner, move_id: str) -> Effect:

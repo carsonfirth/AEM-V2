@@ -214,3 +214,73 @@ def test_duplicate_check_is_per_owner(site, cats):
 def test_bad_if_duplicate_value(site, cats):
     fails(site, "bad_field", ops.add_move, AARON, cats["Finishers"], 2, media(9), "X",
           if_duplicate="maybe")
+
+
+# ---- who does a team move (performers) -----------------------------------------
+
+@pytest.fixture
+def trio(site):
+    """Private Party gets a third member, Aaron, so 'some but not all' is possible."""
+    site.team("t_pp").member_ids.append("w_aaron")
+    return site
+
+
+def test_team_move_for_some_members(trio, cats):
+    eff = ops.add_move(trio, TEAM, cats["Tag Team Moves"], 2, media(9), "Assisted Senton",
+                       performer_ids=["w_isiah", "w_marq"])
+    move = next(m for m in trio.team("t_pp").moves if m.id == eff.result["moveId"])
+    assert move.performer_ids == ["w_isiah", "w_marq"]
+    assert not move.performed_by("w_aaron") and move.performed_by("w_marq")
+    assert move.to_dict()["performerIds"] == ["w_isiah", "w_marq"]
+
+
+def test_all_members_ticked_means_everyone(trio, cats):
+    eff = ops.add_move(trio, TEAM, cats["Tag Team Moves"], 2, media(9), "Assisted Senton",
+                       performer_ids=["w_marq", "w_aaron", "w_isiah"])
+    move = next(m for m in trio.team("t_pp").moves if m.id == eff.result["moveId"])
+    assert move.performer_ids is None and "performerIds" not in move.to_dict()
+
+
+@pytest.mark.parametrize("owner,ids,code", [
+    (TEAM, [], "no_performers"),
+    (TEAM, ["w_willow"], "not_a_member"),
+    (AARON, ["w_aaron"], "bad_field"),
+])
+def test_performer_validation(trio, cats, owner, ids, code):
+    cat = cats["Tag Team Moves"] if owner is TEAM else cats["Finishers"]
+    fails(trio, code, ops.add_move, owner, cat, 2, media(9), "X", performer_ids=ids)
+
+
+def test_remove_team_move_for_one_wrestler(trio):
+    eff = ops.remove_move_for_wrestler(trio, "t_pp", "m_t1", "w_isiah")
+    move = trio.team("t_pp").moves[0]
+    assert move.performer_ids == ["w_marq", "w_aaron"]
+    assert eff.result["removed"] is False
+    assert eff.wrestler_ids == {"w_isiah", "w_marq", "w_aaron"}
+
+
+def test_removing_last_performer_removes_the_move(site):
+    ops.remove_move_for_wrestler(site, "t_pp", "m_t1", "w_isiah")
+    assert site.team("t_pp").moves[0].performer_ids == ["w_marq"]
+    eff = ops.remove_move_for_wrestler(site, "t_pp", "m_t1", "w_marq")
+    assert site.team("t_pp").moves == [] and eff.result["removed"] is True
+
+
+def test_remove_for_wrestler_who_does_not_do_it(site):
+    ops.remove_move_for_wrestler(site, "t_pp", "m_t1", "w_isiah")
+    fails(site, "not_a_performer", ops.remove_move_for_wrestler, "t_pp", "m_t1", "w_isiah")
+    fails(site, "not_a_performer", ops.remove_move_for_wrestler, "t_pp", "m_t1", "w_aaron")
+
+
+def test_replacing_a_duplicate_updates_performers(trio, cats):
+    ops.add_move(trio, TEAM, cats["Tag Team Moves"], 2, media(9), "Silly String",
+                 if_duplicate="replace", performer_ids=["w_marq"])
+    assert trio.team("t_pp").moves[0].performer_ids == ["w_marq"]
+
+
+def test_moving_team_move_to_another_team_resets_performers(trio, cats):
+    ops.remove_move_for_wrestler(trio, "t_pp", "m_t1", "w_aaron")
+    ops.change_move_category(trio, TEAM, "m_t1", cats["Finishers"],
+                             new_owner=Owner("wrestler", "w_isiah"))
+    move = next(m for m in trio.wrestler("w_isiah").moves if m.id == "m_t1")
+    assert move.performer_ids is None

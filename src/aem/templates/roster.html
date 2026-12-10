@@ -18,7 +18,7 @@
 {% endblock %}
 {% macro tiles(people) %}
 {% for w in people %}
-		<div class="pfp"{% if admin %} data-wrestler-id="{{ w.id }}"{% endif %}>
+		<div class="pfp"{% if w.teams %} data-teams="{{ w.teams }}"{% endif %}{% if admin %} data-wrestler-id="{{ w.id }}"{% endif %}>
 			<a href="{{ root }}{{ w.path|urlpath }}/"><img src="{{ w.picture }}" width="190" height="190" loading="lazy" alt="{{ w.alt }}" /></a>
 			<div class="nameplate">{{ w.name }}</div>
 		</div>

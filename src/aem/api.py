@@ -15,7 +15,7 @@ Request flow for every change ("mutation"):
 Every failure becomes a JSON ``{"error": {"code", "message", "details"}}``
 response with a matching HTTP status, which the admin UI shows verbatim.
 
-Environment variables (set by infra/template.yaml):
+Environment variables (set by the deployment template, kept in a private repo):
     BUCKET, ADMIN_PREFIX, SITE_URL, GA_ID, USER_POOL_ID, SUPERUSER_GROUP,
     COGNITO_DOMAIN, COGNITO_CLIENT_ID, GITHUB_REPO, GITHUB_TOKEN_PARAM,
     ROSTER_WORKFLOW
@@ -538,12 +538,17 @@ class App:
         if_duplicate = b.get("ifDuplicate")  # set once the editor has asked (see ops.add_move)
         # Checked before the upload is used, so a duplicate question (409) leaves
         # it staged: the editor re-sends with ifDuplicate and the same uploadKey.
+        performers = b.get("performerIds")  # team moves: who does it (default: everyone)
+        if performers is not None and (not isinstance(performers, list)
+                                       or not all(isinstance(x, str) for x in performers)):
+            raise AdminError("bad_field", "'performerIds' must be a list of wrestler ids.")
         self.dry_run(req, lambda s: ops.add_move(s, owner, category_id, version, "media/check",
-                                                 name, if_duplicate=if_duplicate))
+                                                 name, if_duplicate=if_duplicate,
+                                                 performer_ids=performers))
         key, _ = self.take_upload(_str(b, "uploadKey"), "video")
         return self.mutate(req, lambda s: ops.add_move(
             s, self._owner(okind, oid), category_id, version, key, name,
-            if_duplicate=if_duplicate), (b["uploadKey"],))
+            if_duplicate=if_duplicate, performer_ids=performers), (b["uploadKey"],))
 
     def edit_move(self, req: Request, okind: str, oid: str, mid: str):
         b = req.body
@@ -570,6 +575,11 @@ class App:
                                                            key, name), (req.body["uploadKey"],))
 
     def remove_move(self, req: Request, okind: str, oid: str, mid: str):
+        only = (req.body or {}).get("onlyWrestlerId")  # team moves: just this member
+        if only:
+            if okind != "teams":
+                raise AdminError("bad_field", "'onlyWrestlerId' is only for tag-team moves.")
+            return self.mutate(req, lambda s: ops.remove_move_for_wrestler(s, oid, mid, only))
         return self.mutate(req, lambda s: ops.remove_move(s, self._owner(okind, oid), mid))
 
     # ---- categories --------------------------------------------------------------

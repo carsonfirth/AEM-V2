@@ -535,3 +535,110 @@ def test_an_open_heading_menu_is_above_the_video_buttons(admin):
     top = page.evaluate("([x, y]) => document.elementFromPoint(x, y).closest('button').textContent",
                         [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2])
     assert top.endswith("Manage categories")
+
+
+# ---- tag-team moves: who does them; rename-category confirmation; team search ----
+
+def _make_trio(app):
+    """Aaron joins Private Party, so the team has three members."""
+    site, version = app.store.load_site()
+    site.team("t_pp").member_ids.append("w_aaron")
+    app.store.save_site(site, version)
+
+
+def test_team_move_upload_lets_you_untick_members(admin):
+    page, base, app = admin
+    _make_trio(app)
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.get_by_label("Category").select_option(label="Tag Team Moves (tag team)")
+    boxes = d.locator(".aem-performers input[type=checkbox]")
+    expect(boxes).to_have_count(3)
+    for i in range(3):
+        expect(boxes.nth(i)).to_be_checked()  # everyone by default
+    d.locator(".aem-performers label", has_text="Aaron Solo").locator("input").uncheck()
+    d.locator("input[type=file]").set_input_files(
+        files=[{"name": "Assisted Senton.mp4", "mimeType": "video/mp4", "buffer": mp4()}])
+    d.get_by_role("button", name="Add move").click()
+    expect(d.locator(".aem-added")).to_contain_text("Added 'Assisted Senton'")
+    site, _ = app.store.load_site()
+    move = next(m for m in site.team("t_pp").moves if m.name == "Assisted Senton")
+    assert sorted(move.performer_ids) == ["w_isiah", "w_marq"]
+
+
+def test_unticking_everyone_is_explained(admin):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.get_by_label("Category").select_option(label="Tag Team Moves (tag team)")
+    for box in d.locator(".aem-performers input").all():
+        box.uncheck()
+    d.locator("input[type=file]").set_input_files(
+        files=[{"name": "X.mp4", "mimeType": "video/mp4", "buffer": mp4()}])
+    d.get_by_role("button", name="Add move").click()
+    expect(d.locator(".aem-error")).to_contain_text("at least one member")
+
+
+def _open_move_menu(page, name):
+    page.click("#aem-edit-toggle")
+    video = page.locator(".video", has=page.locator(f'video[aria-label="{name}"]'))
+    video.locator(".aem-menu-btn").click()
+    video.locator(".aem-menu >> text=Remove…").click()
+
+
+@pytest.mark.parametrize("choice", ["only", "all"])
+def test_removing_a_team_move_offers_this_wrestler_or_everyone(admin, choice):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    _open_move_menu(page, "Silly String")
+    d = dialog(page)
+    expect(d).to_contain_text("also on Marq Quen's pages")
+    name = ("Remove for only Isiah Kassidy" if choice == "only"
+            else "Remove for all members of the tag team")
+    d.get_by_role("button", name=name).click()
+    expect(page.locator('video[aria-label="Silly String"]')).to_have_count(0, timeout=10000)
+    site, _ = app.store.load_site()
+    moves = site.team("t_pp").moves
+    if choice == "only":
+        assert moves[0].performer_ids == ["w_marq"]
+    else:
+        assert moves == []
+
+
+def test_rename_category_asks_are_you_sure_first(admin):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("#aem-edit-toggle")
+    heading = page.locator("h2.textheading", has_text="Finishers")
+    heading.locator(".aem-menu-btn").click()
+    heading.get_by_role("button", name="Rename category").click()
+    d = dialog(page)
+    d.get_by_label("Name").fill("Finishing Moves")
+    d.get_by_role("button", name="Rename", exact=True).click()
+    expect(d.locator(".aem-confirm")).to_contain_text("for ALL wrestlers")
+    site, _ = app.store.load_site()
+    assert any(c.name == "Finishers" for c in site.categories)  # nothing renamed yet
+    d.get_by_role("button", name="No, go back").click()
+    expect(d.locator(".aem-confirm")).to_have_count(0)
+    d.get_by_role("button", name="Rename", exact=True).click()
+    d.get_by_role("button", name="Yes, rename for all wrestlers").click()
+    expect(d).to_be_hidden(timeout=10000)
+    site, _ = app.store.load_site()
+    assert any(c.name == "Finishing Moves" for c in site.categories)
+
+
+def test_home_search_matches_tag_team(server, page):
+    base, _ = server
+    page.goto(base + "/")
+    page.fill("#searchInput", "private")
+    expect(page.locator(".pfp:visible .nameplate")).to_have_text(["Isiah Kassidy", "Marq Quen"])
+
+
+def test_wrestler_page_search_matches_tag_team(server, page):
+    base, _ = server
+    page.goto(base + "/men/Isiah%20Kassidy/")
+    page.fill("#searchInput", "private party")
+    expect(page.locator(".video:visible video")).to_have_attribute("aria-label", "Silly String")
+    expect(page.locator(".moveset", has_text="Finishers")).to_be_hidden()

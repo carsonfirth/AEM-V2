@@ -206,6 +206,7 @@ body.aem-editing .teamheading.aem-editable > .aem-hover {
 
 .aem-picker { max-height: 180px; overflow-y: auto; border: 1px solid var(--aem-line); padding: 4px 8px; margin-top: 4px; }
 .aem-picker label { display: block; }
+.aem-checks label { display: block; padding: 2px 0; }
 
 .aem-list { padding-left: 20px; }
 .aem-list li { display: flex; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid #333; }

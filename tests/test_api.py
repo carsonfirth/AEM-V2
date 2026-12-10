@@ -600,3 +600,39 @@ def test_duplicate_move_can_be_added_anyway(app, cats):
     assert status == 200
     site, _ = app.store.load_site()
     assert [m.name for m in site.wrestler("w_aaron").moves].count("Corkscrew Kick") == 2
+
+
+# ---- tag-team moves: who does them --------------------------------------------------
+
+def test_add_team_move_for_some_members_and_remove_for_one(app, cats):
+    call(app, "PATCH", "/api/teams/t_pp", {"memberIds": ["w_isiah", "w_marq", "w_aaron"]})
+    key = stage(app, mp4_bytes())
+    status, body = call(app, "POST", "/api/teams/t_pp/moves", {
+        "version": 2, "name": "Assisted Senton", "categoryId": cats["Tag Team Moves"],
+        "uploadKey": key, "performerIds": ["w_isiah", "w_marq"]})
+    assert status == 200, body
+    mid = body["result"]["moveId"]
+    assert "Assisted Senton" in page(app, "men/Marq Quen/index.html")
+    assert "Assisted Senton" not in page(app, "men/Aaron Solo/index.html")
+
+    status, body = call(app, "DELETE", f"/api/teams/t_pp/moves/{mid}", {"onlyWrestlerId": "w_marq"})
+    assert status == 200, body
+    assert "Assisted Senton" not in page(app, "men/Marq Quen/index.html")
+    assert "Assisted Senton" in page(app, "men/Isiah Kassidy/index.html")
+
+
+def test_bad_performer_ids_keep_the_upload(app, cats):
+    key = stage(app, mp4_bytes())
+    for bad, code in (("w_isiah", "bad_field"), ([], "no_performers"), (["w_willow"], "not_a_member")):
+        status, body = call(app, "POST", "/api/teams/t_pp/moves", {
+            "version": 2, "name": "X", "categoryId": cats["Tag Team Moves"],
+            "uploadKey": key, "performerIds": bad})
+        assert body["error"]["code"] == code
+    status, _ = call(app, "POST", "/api/teams/t_pp/moves", {
+        "version": 2, "name": "X", "categoryId": cats["Tag Team Moves"], "uploadKey": key})
+    assert status == 200
+
+
+def test_remove_for_one_wrestler_is_only_for_team_moves(app):
+    status, body = call(app, "DELETE", "/api/wrestlers/w_aaron/moves/m_a1", {"onlyWrestlerId": "w_aaron"})
+    assert status == 400 and body["error"]["code"] == "bad_field"

@@ -54,6 +54,12 @@ class Move:
     ``version`` 1: the move name is burned into the video; ``name`` comes
     from the V1 filename and is only used for search and the text move list.
     ``version`` 2: the video has no text; ``name`` is overlaid with HTML/CSS.
+
+    ``performer_ids`` (team moves only): the members who actually do this
+    move, when not all of them do. None means every member, including anyone
+    who joins the team later. It may keep the id of someone who has left the
+    team (harmless: only current members are shown), so that restoring a
+    removed wrestler puts their team moves back too.
     """
 
     id: str
@@ -62,6 +68,11 @@ class Move:
     version: int
     video: str  # media key, e.g. "media/<sha256>.mp4"
     source_file: str | None = None  # original V1 filename, kept for reference
+    performer_ids: list[str] | None = None
+
+    def performed_by(self, wrestler_id: str) -> bool:
+        """For a team move: does this member do it?"""
+        return self.performer_ids is None or wrestler_id in self.performer_ids
 
     def to_dict(self) -> dict[str, Any]:
         data: dict[str, Any] = {
@@ -73,6 +84,8 @@ class Move:
         }
         if self.source_file:
             data["sourceFile"] = self.source_file
+        if self.performer_ids is not None:
+            data["performerIds"] = list(self.performer_ids)
         return data
 
     @classmethod
@@ -84,6 +97,7 @@ class Move:
             version=int(data["version"]),
             video=data["video"],
             source_file=data.get("sourceFile"),
+            performer_ids=list(data["performerIds"]) if data.get("performerIds") is not None else None,
         )
         if move.version not in MOVE_VERSIONS:
             raise ValueError(f"move {move.id}: version must be 1 or 2")

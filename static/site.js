@@ -46,7 +46,8 @@
 
 	// ---- 2. Search -------------------------------------------------------
 	// Home / alumni: wrestler tiles, matched on the picture's alt text (name
-	// plus other names). Wrestler page: videos, matched on the move name.
+	// plus aliases) or a tag team they're in (data-teams). Wrestler page:
+	// videos, matched on the move name or, for team moves, the team (data-team).
 	// Sections left with nothing to show are hidden, and a message appears
 	// when nothing matches at all.
 	function anyVisible(container, selector) {
@@ -62,14 +63,17 @@
 		var tiles = document.getElementsByClassName("pfp");
 		for (var i = 0; i < tiles.length; i++) {
 			var img = tiles[i].getElementsByTagName("img")[0];
-			var hit = (img ? img.alt.toLowerCase() : "").indexOf(term) !== -1;
+			var text = (img ? img.alt : "") + " | " + (tiles[i].getAttribute("data-teams") || "");
+			var hit = text.toLowerCase().indexOf(term) !== -1;
 			tiles[i].style.display = hit ? "" : "none";
 			if (hit) shown++;
 		}
 		var videos = document.getElementsByClassName("video");
 		for (var j = 0; j < videos.length; j++) {
 			var video = videos[j].querySelector("video");
-			var label = video ? (video.getAttribute("aria-label") || "").toLowerCase() : "";
+			var label = (video ? (video.getAttribute("aria-label") || "") : "") + " | " +
+				(videos[j].getAttribute("data-team") || "");
+			label = label.toLowerCase();
 			var match = label.indexOf(term) !== -1;
 			videos[j].style.display = match ? "" : "none";
 			if (match) shown++;

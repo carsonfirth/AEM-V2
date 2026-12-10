@@ -11,12 +11,7 @@
 
 	<!-- Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag() { dataLayer.push(arguments); }
-		gtag("js", new Date());
-		gtag("config", "G-45DZXZZWFM");
-	</script>
+	<script src="/ga.js" data-ga-id="G-45DZXZZWFM"></script>
 </head>
 <body data-page="wrestler">
 	<header>
@@ -60,7 +55,7 @@
 	<div class="movegroup">
 	<h3 class="teamheading">Private Party</h3>
 	<div class="videoset">
-		<div class="video">
+		<div class="video" data-team="Private Party">
 			<video class="lazy" height="400" muted autoplay loop playsinline preload="none" poster="/Black_square.jpg" aria-label="Silly String">
 				<source data-src="/media/0000000000000000000000000000000000000000000000000000000000000005.mp4" type="video/mp4" />
 			</video>

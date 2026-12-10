@@ -17,6 +17,7 @@ tests in tests/test_render.py rely on.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import quote
@@ -108,9 +109,11 @@ def split_move_label(name: str) -> tuple[str, str | None]:
     return name, None  # unbalanced brackets: show as typed
 
 
-def _move_view(move: Move, owner_kind: str, owner_id: str, shared_with: list[str]) -> dict:
+def _move_view(move: Move, owner_kind: str, owner_id: str, shared_with: list[str],
+               team_name: str | None = None) -> dict:
     main, sub = split_move_label(move.name)
     return {
+        "team_name": team_name,  # page search matches the team too
         "id": move.id,
         "name": move.name,
         "label_main": main,
@@ -127,10 +130,12 @@ def wrestler_sections(site: Site, w: Wrestler) -> list[dict]:
     """The category sections shown on a wrestler page, in category order.
 
     Solo categories have one group (the wrestler's own moves). Team categories
-    have one group per team the wrestler belongs to. Empty groups and empty
+    have one group per team the wrestler belongs to, holding only the team
+    moves this wrestler does (a move's performerIds), with the teams that have
+    the most moves first (ties alphabetical). Empty groups and empty
     categories are left out, so they never show an empty heading.
     """
-    teams = sorted(site.teams_of(w.id), key=lambda t: sort_key(t.name))
+    teams = site.teams_of(w.id)
     sections = []
     for cat in site.sorted_categories():
         groups = []
@@ -140,12 +145,18 @@ def wrestler_sections(site: Site, w: Wrestler) -> list[dict]:
                 groups.append({"team": None, "title": None, "moves": [
                     _move_view(m, "wrestler", w.id, []) for m in _sorted_moves(moves)]})
         else:
+            found = []
             for t in teams:
-                moves = [m for m in t.moves if m.category_id == cat.id]
+                moves = [m for m in t.moves if m.category_id == cat.id and m.performed_by(w.id)]
                 if moves:
-                    others = [x.name for x in site.team_members(t) if x.id != w.id]
-                    groups.append({"team": t, "title": t.name, "moves": [
-                        _move_view(m, "team", t.id, others) for m in _sorted_moves(moves)]})
+                    found.append((t, moves))
+            found.sort(key=lambda tm: (-len(tm[1]), sort_key(tm[0].name), tm[0].id))
+            for t, moves in found:
+                members = [x for x in site.team_members(t) if x.id != w.id]
+                groups.append({"team": t, "title": t.name, "moves": [
+                    _move_view(m, "team", t.id,
+                               [x.name for x in members if m.performed_by(x.id)], t.name)
+                    for m in _sorted_moves(moves)]})
         if groups:
             sections.append({"category": cat, "anchor": anchor_id(cat.name), "groups": groups})
     return sections
@@ -155,12 +166,29 @@ def _sorted_moves(moves: list[Move]) -> list[Move]:
     return sorted(moves, key=lambda m: (sort_key(m.name), m.id))
 
 
+def _is_pairing_name(site: Site, team: Team) -> bool:
+    """True for made-up team names that are just the members' names joined,
+    like "Kenny Omega & Nick Jackson": searching one partner's name shouldn't
+    bring up the other on the roster pages."""
+    parts = [p.strip() for p in re.split(r"\s*(?:&|,|\band\b)\s*", team.name) if p.strip()]
+    names = {sort_key(x.name) for x in site.team_members(team)}
+    return bool(parts) and all(sort_key(p) in names for p in parts)
+
+
+def _search_teams(site: Site, w: Wrestler) -> str:
+    """The real tag-team names a roster tile also matches in search."""
+    names = sorted({t.name for t in site.teams_of(w.id) if not _is_pairing_name(site, t)},
+                   key=sort_key)
+    return " | ".join(names)
+
+
 def _roster(site: Site, status: str, gender: str) -> list[dict]:
     people = [w for w in site.wrestlers if w.status == status and w.gender == gender]
     return [{
         "id": w.id,
         "name": w.name,
         "alt": w.alt,
+        "teams": _search_teams(site, w),
         "path": w.path,
         "picture": _media_url(w.picture),
     } for w in sorted(people, key=lambda w: sort_key(w.name))]
