@@ -1,0 +1,654 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Hook of All Elite Wrestling. Video catalogue of Hook finishers, Hook signature moves, Hook submissions, and tag team moves featuring Hook."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Hook Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>REDRUM </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>El Camino </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Belly to Belly Suplex </div><br />
+                        <div class=movename>Body Hooks + Headbutt </div><br />
+                        <div class=movename>Crossface Forearms </div><br />
+                        <div class=movename>Fisherman&#x27;s Suplex </div><br />
+                        <div class=movename>German Suplex </div><br />
+                        <div class=movename>Gutwrench Suplex </div><br />
+                        <div class=movename>Head and Arm Suplex </div><br />
+                        <div class=movename>Judas Effect </div><br />
+                        <div class=movename>Koshi-Guruma </div><br />
+                        <div class=movename>Lariat </div><br />
+                        <div class=movename>Northern lights Suplex </div><br />
+                        <div class=movename>Osoto Gari </div><br />
+                        <div class=movename>Ridgehand Chop </div><br />
+                        <div class=movename>Seoi-Nage </div><br />
+                        <div class=movename>Shoulder Capture Suplex </div><br />
+                        <div class=movename>Side Head and Arm Suplex </div><br />
+                        <div class=movename>Sliding Lariat </div><br />
+                        <div class=movename>T-Bone Suplex </div><br />
+                        <div class=movename>Triple German Suplex </div><br />
+                        <div class=movename>Uchi-Mata </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Double Back Suplex </div><br />
+                        <div class=movename>Double Exploder Suplex </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Boston Crab </div><br />
+                        <div class=movename>Freestyle Bow and Arrow </div><br />
+                        <div class=movename>Knee Bar </div><br />
+                        <div class=movename>Modified Sugar Hold </div><br />
+                        <div class=movename>Side Russian Leg Sweep into Ground Octopus </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron German Suplex </div><br />
+                        <div class=movename>Apron Shoulder Capture Suplex </div><br />
+                        <div class=movename>Apron T-Bone Suplex </div><br />
+                        <div class=movename>Avalanche Overhead Belly to Belly Suplex </div><br />
+                        <div class=movename>Diving Axe Handle to floor </div><br />
+                        <div class=movename>Russian Legsweep into barricade </div><br />
+                        <div class=movename>T-Bone Suplex into crowd </div><br />
+                        <div class=movename>T-Bone Suplex onto table </div><br />
+                        <div class=movename>T-Bone Suplex with cricket bat </div><br />
+                        <div class=movename>Trashcan T-Bone Suplex </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="REDRUM">
+                                <source data-src="./Finishers/Hook%20-%20REDRUM.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="El Camino">
+                                <source data-src="./Signature Moves/Hook%20-%20El%20Camino.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Belly to Belly Suplex">
+                                <source data-src="./Full Moveset/HOOK%20-%20Belly%20to%20Belly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Body Hooks + Headbutt">
+                                <source data-src="./Full Moveset/Hook%20-%20Body%20Hooks%20%2B%20Headbutt.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crossface Forearms">
+                                <source data-src="./Full Moveset/Hook%20-%20Crossface%20Forearms.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fisherman&#x27;s Suplex">
+                                <source data-src="./Full Moveset/Hook%20-%20Fisherman%27s%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="German Suplex">
+                                <source data-src="./Full Moveset/Hook%20-%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gutwrench Suplex">
+                                <source data-src="./Full Moveset/HOOK%20-%20Gutwrench%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Head and Arm Suplex">
+                                <source data-src="./Full Moveset/Hook%20-%20Head%20and%20Arm%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Judas Effect">
+                                <source data-src="./Full Moveset/HOOK%20-%20Judas%20Effect.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Koshi-Guruma">
+                                <source data-src="./Full Moveset/Hook%20-%20Koshi-Guruma.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lariat">
+                                <source data-src="./Full Moveset/Hook%20-%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Northern lights Suplex">
+                                <source data-src="./Full Moveset/Hook%20-%20Northern%20lights%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Osoto Gari">
+                                <source data-src="./Full Moveset/Hook%20-%20Osoto%20Gari.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Ridgehand Chop">
+                                <source data-src="./Full Moveset/Hook%20-%20Ridgehand%20Chop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Seoi-Nage">
+                                <source data-src="./Full Moveset/Hook%20-%20Seoi-Nage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shoulder Capture Suplex">
+                                <source data-src="./Full Moveset/Hook%20-%20Shoulder%20Capture%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Side Head and Arm Suplex">
+                                <source data-src="./Full Moveset/Hook%20-%20Side%20Head%20and%20Arm%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sliding Lariat">
+                                <source data-src="./Full Moveset/Hook%20-%20Sliding%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="T-Bone Suplex">
+                                <source data-src="./Full Moveset/Hook%20-%20T-Bone%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Triple German Suplex">
+                                <source data-src="./Full Moveset/HOOK%20-%20Triple%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Uchi-Mata">
+                                <source data-src="./Full Moveset/Hook%20-%20Uchi-Mata.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Back Suplex">
+                                <source data-src="./Tag Team Moves/Eddie%20Kingston%2C%20HOOK%20-%20Double%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Exploder Suplex">
+                                <source data-src="./Tag Team Moves/Eddie%20Kingston%2C%20HOOK%20-%20Double%20Exploder%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Boston Crab">
+                                <source data-src="./Submissions/HOOK%20-%20Boston%20Crab.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Freestyle Bow and Arrow">
+                                <source data-src="./Submissions/Hook%20-%20Freestyle%20Bow%20and%20Arrow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Knee Bar">
+                                <source data-src="./Submissions/HOOK%20-%20Knee%20Bar.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Modified Sugar Hold">
+                                <source data-src="./Submissions/Hook%20-%20Modified%20Sugar%20Hold.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Side Russian Leg Sweep into Ground Octopus">
+                                <source data-src="./Submissions/Hook%20-%20Side%20Russian%20Leg%20Sweep%20into%20Ground%20Octopus.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron German Suplex">
+                                <source data-src="./Variants/HOOK%20-%20Apron%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Shoulder Capture Suplex">
+                                <source data-src="./Variants/HOOK%20-%20Apron%20Shoulder%20Capture%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron T-Bone Suplex">
+                                <source data-src="./Variants/HOOK%20-%20Apron%20T-Bone%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Overhead Belly to Belly Suplex">
+                                <source data-src="./Variants/HOOK%20-%20Avalanche%20Overhead%20Belly%20to%20Belly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Axe Handle to floor">
+                                <source data-src="./Variants/HOOK%20-%20Diving%20Axe%20Handle%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Russian Legsweep into barricade">
+                                <source data-src="./Variants/HOOK%20-%20Russian%20Legsweep%20into%20barricade.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="T-Bone Suplex into crowd">
+                                <source data-src="./Variants/HOOK%20-%20T-Bone%20Suplex%20into%20crowd.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="T-Bone Suplex onto table">
+                                <source data-src="./Variants/HOOK%20-%20T-Bone%20Suplex%20onto%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="T-Bone Suplex with cricket bat">
+                                <source data-src="./Variants/HOOK%20-%20T-Bone%20Suplex%20with%20cricket%20bat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Trashcan T-Bone Suplex">
+                                <source data-src="./Variants/HOOK%20-%20Trashcan%20T-Bone%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

@@ -1,0 +1,412 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Jeff Jarrett of All Elite Wrestling. Video catalogue of Jeff Jarrett finishers, Jeff Jarrett signature moves, Jeff Jarrett submissions, and tag team moves featuring Jeff Jarrett."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Jeff Jarrett Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<a class="navitem" href="#super finishers">Super Finishers</a>
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>El Kabong </div><br />
+                        <div class=movename>The Stroke </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Leapfrog Body Guillotine </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Back Body Drop </div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>DDT </div><br />
+                        <div class=movename>Dick Kick </div><br />
+                        <div class=movename>Enzuigiri </div><br />
+                        <div class=movename>Kneebreaker </div><br />
+                        <div class=movename>Lariat </div><br />
+                        <div class=movename>Russian Legsweep </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>The Stroke + Lethal Injection </div><br />
+                        <div class=movename>Dual Leapfrog Body Guillotines </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Figure-Four Leglock </div><br />
+                        <div class=movename>Sharpshooter </div><br />
+                        <div class=movename>Strut </div><br />
+                        <div class=movelistheader>Super Finishers</div><br />
+                        <div class=movename>The Stroke on apron </div><br />
+                        <div class=movename>The Stroke onto chair </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Diving Crossbody to floor </div><br />
+                        <div class=movename>Vertical Suplex onto trash barrel </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="El Kabong">
+                                <source data-src="./Finishers/Jeff%20Jarrett%20-%20El%20Kabong.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Stroke">
+                                <source data-src="./Finishers/Jeff%20Jarrett%20-%20The%20Stroke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leapfrog Body Guillotine">
+                                <source data-src="./Signature Moves/Jeff%20Jarrett%20-%20Leapfrog%20Body%20Guillotine.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Body Drop">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20Back%20Body%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="DDT">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dick Kick">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20Dick%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Enzuigiri">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kneebreaker">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20Kneebreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lariat">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Russian Legsweep">
+                                <source data-src="./Full Moveset/Jeff%20Jarrett%20-%20Russian%20Legsweep.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Stroke + Lethal Injection">
+                                <source data-src="./Tag Team Moves/Jeff%20Jarrett%2C%20Jay%20Lethal%20%20-%20The%20Stroke%20%2B%20Lethal%20Injection.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual Leapfrog Body Guillotines">
+                                <source data-src="./Tag Team Moves/Jeff%20Jarrett%2C%20Jay%20Lethal%20-%20Dual%20Leapfrog%20Body%20Guillotines.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Figure-Four Leglock">
+                                <source data-src="./Submissions/Jeff%20Jarrett%20-%20Figure-Four%20Leglock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sharpshooter">
+                                <source data-src="./Submissions/Jeff%20Jarrett%20-%20Sharpshooter.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Strut">
+                                <source data-src="./Submissions/Jeff%20Jarrett%20-%20Strut.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="super finishers" class="textheading">Super Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Stroke on apron">
+                                <source data-src="./Super Finishers/Jeff%20Jarrett%20-%20The%20Stroke%20on%20apron.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Stroke onto chair">
+                                <source data-src="./Super Finishers/Jeff%20Jarrett%20-%20The%20Stroke%20onto%20chair.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Crossbody to floor">
+                                <source data-src="./Variants/Jeff%20Jarrett%20-%20Diving%20Crossbody%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex onto trash barrel">
+                                <source data-src="./Variants/Jeff%20Jarrett%20-%20Vertical%20Suplex%20onto%20trash%20barrel.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

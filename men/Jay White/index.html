@@ -1,0 +1,828 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Jay White of All Elite Wrestling. Video catalogue of Jay White finishers, Jay White signature moves, Jay White submissions, and tag team moves featuring Jay White."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Jay White Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<a class="navitem" href="#super finishers">Super Finishers</a>
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Blade Runner </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Flatliner </div><br />
+                        <div class=movename>Hatch Suplex into corner </div><br />
+                        <div class=movename>Kiwi Krusher </div><br />
+                        <div class=movename>Sleeper Suplex </div><br />
+                        <div class=movename>Uranage </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Brainbuster </div><br />
+                        <div class=movename>Chop Block </div><br />
+                        <div class=movename>DDT </div><br />
+                        <div class=movename>Deadlift German Suplex </div><br />
+                        <div class=movename>Death Valley Driver </div><br />
+                        <div class=movename>Decapitator </div><br />
+                        <div class=movename>Diving Hurricanrana </div><br />
+                        <div class=movename>Dragon Screw Leg Whip </div><br />
+                        <div class=movename>Fireman&#x27;s Carry Hotshot </div><br />
+                        <div class=movename>Knee Jammer </div><br />
+                        <div class=movename>Neckbreaker </div><br />
+                        <div class=movename>Pendulum Backbreaker </div><br />
+                        <div class=movename>Pescado </div><br />
+                        <div class=movename>Release Sleeper Suplex </div><br />
+                        <div class=movename>Rochambeau </div><br />
+                        <div class=movename>Saito Suplex </div><br />
+                        <div class=movename>Shoulder Tackles </div><br />
+                        <div class=movename>Snap Suplex </div><br />
+                        <div class=movename>Straitjacket Brainbuster </div><br />
+                        <div class=movename>Superplex </div><br />
+                        <div class=movename>Vertical Suplex </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Chain Clothesline </div><br />
+                        <div class=movename>Dual Pescados </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Bridging Front Arm Triangle </div><br />
+                        <div class=movename>Half Crab </div><br />
+                        <div class=movename>Inverted Figure-Four </div><br />
+                        <div class=movename>Muta Lock </div><br />
+                        <div class=movename>Nagata Lock III </div><br />
+                        <div class=movelistheader>Super Finishers</div><br />
+                        <div class=movename>Blade Runner into barricade </div><br />
+                        <div class=movename>Blade Runner onto glass </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron Sleeper Suplex </div><br />
+                        <div class=movename>Avalanche Uranage </div><br />
+                        <div class=movename>Back Body Drop onto cornhole board </div><br />
+                        <div class=movename>Dragon Screw in ropes </div><br />
+                        <div class=movename>Exploder Suplex to outside </div><br />
+                        <div class=movename>Gourdbuster onto apron </div><br />
+                        <div class=movename>Gourdbuster onto ropes </div><br />
+                        <div class=movename>Gourdbuster onto stairs </div><br />
+                        <div class=movename>Grounded Dragon Screw </div><br />
+                        <div class=movename>Hatch Suplex into barricade </div><br />
+                        <div class=movename>Kneebreaker onto ramp </div><br />
+                        <div class=movename>Saito Suplex to floor </div><br />
+                        <div class=movename>Senton Bomb to floor </div><br />
+                        <div class=movename>Snap Back Suplex </div><br />
+                        <div class=movename>Spear through table </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Blade Runner">
+                                <source data-src="./Finishers/Jay%20White%20-%20Blade%20Runner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flatliner">
+                                <source data-src="./Signature Moves/Jay%20White%20-%20Flatliner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hatch Suplex into corner">
+                                <source data-src="./Signature Moves/Jay%20White%20-%20Hatch%20Suplex%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kiwi Krusher">
+                                <source data-src="./Signature Moves/Jay%20White%20-%20Kiwi%20Krusher.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sleeper Suplex">
+                                <source data-src="./Signature Moves/Jay%20White%20-%20Sleeper%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Uranage">
+                                <source data-src="./Signature Moves/Jay%20White%20-%20Uranage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brainbuster">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Brainbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chop Block">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Chop%20Block.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="DDT">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Deadlift German Suplex">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Deadlift%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Death Valley Driver">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Death%20Valley%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Decapitator">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Decapitator.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Hurricanrana">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Diving%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dragon Screw Leg Whip">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Dragon%20Screw%20Leg%20Whip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fireman&#x27;s Carry Hotshot">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Fireman%27s%20Carry%20Hotshot.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Knee Jammer">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Knee%20Jammer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Neckbreaker">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pendulum Backbreaker">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Pendulum%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pescado">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Pescado.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Release Sleeper Suplex">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Release%20Sleeper%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rochambeau">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Rochambeau.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Saito Suplex">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Saito%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shoulder Tackles">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Shoulder%20Tackles.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snap Suplex">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Snap%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Straitjacket Brainbuster">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Straitjacket%20Brainbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superplex">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Superplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex">
+                                <source data-src="./Full Moveset/Jay%20White%20-%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chain Clothesline">
+                                <source data-src="./Tag Team Moves/Jay%20White%2C%20Juice%20Robinson%20-%20Chain%20Clothesline.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual Pescados">
+                                <source data-src="./Tag Team Moves/Jay%20White%2C%20Juice%20Robinson%20-%20Dual%20Pescados.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Bridging Front Arm Triangle">
+                                <source data-src="./Submissions/Jay%20White%20-%20Bridging%20Front%20Arm%20Triangle.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Half Crab">
+                                <source data-src="./Submissions/Jay%20White%20-%20Half%20Crab.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Inverted Figure-Four">
+                                <source data-src="./Submissions/Jay%20White%20-%20Inverted%20Figure-Four.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Muta Lock">
+                                <source data-src="./Submissions/Jay%20White%20-%20Muta%20Lock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Nagata Lock III">
+                                <source data-src="./Submissions/Jay%20White%20-%20Nagata%20Lock%20III.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="super finishers" class="textheading">Super Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Blade Runner into barricade">
+                                <source data-src="./Super Finishers/Jay%20White%20-%20Blade%20Runner%20into%20barricade.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Blade Runner onto glass">
+                                <source data-src="./Super Finishers/Jay%20White%20-%20Blade%20Runner%20onto%20glass.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Sleeper Suplex">
+                                <source data-src="./Variants/Jay%20White%20-%20Apron%20Sleeper%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Uranage">
+                                <source data-src="./Variants/Jay%20White%20-%20Avalanche%20Uranage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Body Drop onto cornhole board">
+                                <source data-src="./Variants/Jay%20White%20-%20Back%20Body%20Drop%20onto%20cornhole%20board.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dragon Screw in ropes">
+                                <source data-src="./Variants/Jay%20White%20-%20Dragon%20Screw%20in%20ropes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Exploder Suplex to outside">
+                                <source data-src="./Variants/Jay%20White%20-%20Exploder%20Suplex%20to%20outside.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gourdbuster onto apron">
+                                <source data-src="./Variants/Jay%20White%20-%20Gourdbuster%20onto%20apron.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gourdbuster onto ropes">
+                                <source data-src="./Variants/Jay%20White%20-%20Gourdbuster%20onto%20ropes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gourdbuster onto stairs">
+                                <source data-src="./Variants/Jay%20White%20-%20Gourdbuster%20onto%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Grounded Dragon Screw">
+                                <source data-src="./Variants/Jay%20White%20-%20Grounded%20Dragon%20Screw.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hatch Suplex into barricade">
+                                <source data-src="./Variants/Jay%20White%20-%20Hatch%20Suplex%20into%20barricade.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kneebreaker onto ramp">
+                                <source data-src="./Variants/Jay%20White%20-%20Kneebreaker%20onto%20ramp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Saito Suplex to floor">
+                                <source data-src="./Variants/Jay%20White%20-%20Saito%20Suplex%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Senton Bomb to floor">
+                                <source data-src="./Variants/Jay%20White%20-%20Senton%20Bomb%20to%20floor.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snap Back Suplex">
+                                <source data-src="./Variants/Jay%20White%20-%20Snap%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spear through table">
+                                <source data-src="./Variants/Jay%20White%20-%20Spear%20through%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

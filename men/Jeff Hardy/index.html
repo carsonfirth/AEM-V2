@@ -1,0 +1,571 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Jeff Hardy of All Elite Wrestling. Video catalogue of Jeff Hardy finishers, Jeff Hardy signature moves, Jeff Hardy submissions, and tag team moves featuring Jeff Hardy."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Jeff Hardy Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<!-- <a class="navitem" href="#submissions">Submissions</a> -->
+<a class="navitem" href="#super finishers">Super Finishers</a>
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Swanton Bomb </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Atomic Drop + Double Legdrop + Basement Dropkick </div><br />
+                        <div class=movename>Basement Dropkick </div><br />
+                        <div class=movename>Diving Lariat </div><br />
+                        <div class=movename>Flipping Neckbreakers </div><br />
+                        <div class=movename>Hanging Neckbreaker </div><br />
+                        <div class=movename>Hardyac Arrest </div><br />
+                        <div class=movename>Mule Kick </div><br />
+                        <div class=movename>Reverse of Fate </div><br />
+                        <div class=movename>Russian Leg Sweep + Split Leg Pin </div><br />
+                        <div class=movename>Sitout Gourdbuster </div><br />
+                        <div class=movename>Sitout Jawbreaker </div><br />
+                        <div class=movename>Splash </div><br />
+                        <div class=movename>Step-Up Crossbody </div><br />
+                        <div class=movename>Step-Up Lariat </div><br />
+                        <div class=movename>Twist of Fate </div><br />
+                        <div class=movename>Whisper in the Wind </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Double DDT </div><br />
+                        <div class=movename>Double Gourdbuster </div><br />
+                        <div class=movename>Double Suplex </div><br />
+                        <div class=movename>Double Wheelbarrow Suplex </div><br />
+                        <div class=movename>Dual Legdrops </div><br />
+                        <div class=movename>Extreme Combination </div><br />
+                        <div class=movename>Poetry in Motion version 2 </div><br />
+                        <div class=movename>Poetry in Motion </div><br />
+                        <div class=movename>Spin Cycle </div><br />
+                        <div class=movelistheader>Super Finishers</div><br />
+                        <div class=movename>Swanton Bomb off ladder </div><br />
+                        <div class=movename>Swanton Bomb off ledge </div><br />
+                        <div class=movename>Swanton Bomb onto stairs </div><br />
+                        <div class=movename>Swanton Bomb through table </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Flapjack onto stairs </div><br />
+                        <div class=movename>Hanging Twist of Fate </div><br />
+                        <div class=movename>Twist of Fate off ladder </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swanton Bomb">
+                                <source data-src="./Finishers/Jeff%20Hardy%20-%20Swanton%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Atomic Drop + Double Legdrop + Basement Dropkick">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Atomic%20Drop%20%2B%20Double%20Legdrop%20%2B%20Basement%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Basement Dropkick">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Basement%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Lariat">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Diving%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flipping Neckbreakers">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Flipping%20Neckbreakers.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Neckbreaker">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Hanging%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hardyac Arrest">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Hardyac%20Arrest.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Mule Kick">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Mule%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Reverse of Fate">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Reverse%20of%20Fate.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Russian Leg Sweep + Split Leg Pin">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Russian%20Leg%20Sweep%20%2B%20Split%20Leg%20Pin.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sitout Gourdbuster">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Sitout%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sitout Jawbreaker">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Sitout%20Jawbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Splash">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Crossbody">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Step-Up%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Lariat">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Step-Up%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Twist of Fate">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Twist%20of%20Fate.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Whisper in the Wind">
+                                <source data-src="./Full Moveset/Jeff%20Hardy%20-%20Whisper%20in%20the%20Wind.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double DDT">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Double%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Gourdbuster">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Double%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Suplex">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Double%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Wheelbarrow Suplex">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Double%20Wheelbarrow%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual Legdrops">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Dual%20Legdrops.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Extreme Combination">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Extreme%20Combination.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Poetry in Motion version 2">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Poetry%20in%20Motion%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Poetry in Motion">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Poetry%20in%20Motion.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spin Cycle">
+                                <source data-src="./Tag Team Moves/Hardy%20Boyz%20-%20Spin%20Cycle.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="super finishers" class="textheading">Super Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swanton Bomb off ladder">
+                                <source data-src="./Super Finishers/Jeff%20Hardy%20-%20Swanton%20Bomb%20off%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swanton Bomb off ledge">
+                                <source data-src="./Super Finishers/Jeff%20Hardy%20-%20Swanton%20Bomb%20off%20ledge.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swanton Bomb onto stairs">
+                                <source data-src="./Super Finishers/Jeff%20Hardy%20-%20Swanton%20Bomb%20onto%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swanton Bomb through table">
+                                <source data-src="./Super Finishers/Jeff%20Hardy%20-%20Swanton%20Bomb%20through%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flapjack onto stairs">
+                                <source data-src="./Variants/Jeff%20Hardy%20-%20Flapjack%20onto%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Twist of Fate">
+                                <source data-src="./Variants/Jeff%20Hardy%20-%20Hanging%20Twist%20of%20Fate.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Twist of Fate off ladder">
+                                <source data-src="./Variants/Jeff%20Hardy%20-%20Twist%20of%20Fate%20off%20ladder.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            
