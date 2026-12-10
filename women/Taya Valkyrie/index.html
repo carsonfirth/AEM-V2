@@ -1,0 +1,446 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Taya Valkyrie of All Elite Wrestling. Video catalogue of Taya Valkyrie finishers, Taya Valkyrie signature moves, Taya Valkyrie submissions, and tag team moves featuring Taya Valkyrie."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Taya Valkyrie Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Road to Valhalla </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Blue Thunder Bomb </div><br />
+                        <div class=movename>Running Meteora </div><br />
+                        <div class=movename>Shania Pain </div><br />
+                        <div class=movename>Sliding German Suplex </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Butterfly Cradle Drop </div><br />
+                        <div class=movename>Corner Stomps </div><br />
+                        <div class=movename>Diving Hurricanrana </div><br />
+                        <div class=movename>Double Leg Drop </div><br />
+                        <div class=movename>Electric Chair Facebuster to apron </div><br />
+                        <div class=movename>Hanging Side Slam </div><br />
+                        <div class=movename>Northern Lights Suplex </div><br />
+                        <div class=movename>Running Hip Attack </div><br />
+                        <div class=movename>Running Liger Bomb </div><br />
+                        <div class=movename>Sliding Lariat </div><br />
+                        <div class=movename>Snap Suplex </div><br />
+                        <div class=movename>Spear </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Powerbomb Toss </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Guera Lock </div><br />
+                        <div class=movename>Half Crab </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron Diving Hurricanrana </div><br />
+                        <div class=movename>Running Meteora in ropes </div><br />
+                        <div class=movename>Running Meteora into stairs </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Road to Valhalla">
+                                <source data-src="./Finishers/Taya%20Valkyrie%20-%20Road%20to%20Valhalla.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Blue Thunder Bomb">
+                                <source data-src="./Signature Moves/Taya%20Valkyrie%20-%20Blue%20Thunder%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Meteora">
+                                <source data-src="./Signature Moves/Taya%20Valkyrie%20-%20Running%20Meteora.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shania Pain">
+                                <source data-src="./Signature Moves/Taya%20Valkyrie%20-%20Shania%20Pain.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sliding German Suplex">
+                                <source data-src="./Signature Moves/Taya%20Valkyrie%20-%20Sliding%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Butterfly Cradle Drop">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Butterfly%20Cradle%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Stomps">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Corner%20Stomps.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Hurricanrana">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Diving%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Leg Drop">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Double%20Leg%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Electric Chair Facebuster to apron">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Electric%20Chair%20Facebuster%20to%20apron.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Side Slam">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Hanging%20Side%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Northern Lights Suplex">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Northern%20Lights%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Hip Attack">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Running%20Hip%20Attack.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Liger Bomb">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Running%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Sliding Lariat">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Sliding%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snap Suplex">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Snap%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spear">
+                                <source data-src="./Full Moveset/Taya%20Valkyrie%20-%20Spear.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerbomb Toss">
+                                <source data-src="./Tag Team Moves/Johnny%20TV%2C%20Taya%20Valkyrie%20-%20Powerbomb%20Toss.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Guera Lock">
+                                <source data-src="./Submissions/Taya%20Valkyrie%20-%20Guera%20Lock.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Half Crab">
+                                <source data-src="./Submissions/Taya%20Valkyrie%20-%20Half%20Crab.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Diving Hurricanrana">
+                                <source data-src="./Variants/Taya%20Valkyrie%20-%20Apron%20Diving%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Meteora in ropes">
+                                <source data-src="./Variants/Taya%20Valkyrie%20-%20Running%20Meteora%20in%20ropes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Meteora into stairs">
+                                <source data-src="./Variants/Taya%20Valkyrie%20-%20Running%20Meteora%20into%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

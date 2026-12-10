@@ -1,0 +1,345 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Olympia of All Elite Wrestling. Video catalogue of Olympia finishers, Olympia signature moves, Olympia submissions, and tag team moves featuring Olympia."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Olympia Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<!-- <a class="navitem" href="#submissions">Submissions</a> -->
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Fireman&#x27;s Carry Facebuster </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Corner Stomps </div><br />
+                        <div class=movename>Deadlift Liger Bomb </div><br />
+                        <div class=movename>Fireman&#x27;s Carry Front Slam </div><br />
+                        <div class=movename>Gorilla Press Slam </div><br />
+                        <div class=movename>Military Press </div><br />
+                        <div class=movename>Moonsault </div><br />
+                        <div class=movename>Pendulum Bronco Buster </div><br />
+                        <div class=movename>Plancha </div><br />
+                        <div class=movename>Samoan Drop </div><br />
+                        <div class=movename>Shotgun Dropkick </div><br />
+                        <div class=movename>Springboard Plancha </div><br />
+                        <div class=movename>Springboard Splash </div><br />
+                        <div class=movename>Swinging Side Slam </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Step-Up Dropkick </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Skinned Cat Bronco Buster </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fireman&#x27;s Carry Facebuster">
+                                <source data-src="./Finishers/Olympia%20-%20Fireman%27s%20Carry%20Facebuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Stomps">
+                                <source data-src="./Full Moveset/Olympia%20-%20Corner%20Stomps.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Deadlift Liger Bomb">
+                                <source data-src="./Full Moveset/Olympia%20-%20Deadlift%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fireman&#x27;s Carry Front Slam">
+                                <source data-src="./Full Moveset/Olympia%20-%20Fireman%27s%20Carry%20Front%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gorilla Press Slam">
+                                <source data-src="./Full Moveset/Olympia%20-%20Gorilla%20Press%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Military Press">
+                                <source data-src="./Full Moveset/Olympia%20-%20Military%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Moonsault">
+                                <source data-src="./Full Moveset/Olympia%20-%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pendulum Bronco Buster">
+                                <source data-src="./Full Moveset/Olympia%20-%20Pendulum%20Bronco%20Buster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Plancha">
+                                <source data-src="./Full Moveset/Olympia%20-%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Samoan Drop">
+                                <source data-src="./Full Moveset/Olympia%20-%20Samoan%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Olympia%20-%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Plancha">
+                                <source data-src="./Full Moveset/Olympia%20-%20Springboard%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Splash">
+                                <source data-src="./Full Moveset/Olympia%20-%20Springboard%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swinging Side Slam">
+                                <source data-src="./Full Moveset/Olympia%20-%20Swinging%20Side%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Dropkick">
+                                <source data-src="./Tag Team Moves/Olympia%2C%20Thunder%20Rosa%20-%20Step-Up%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Skinned Cat Bronco Buster">
+                                <source data-src="./Variants/Olympia%20-%20Skinned%20Cat%20Bronco%20Buster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

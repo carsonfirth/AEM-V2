@@ -1,0 +1,823 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Red Velvet of All Elite Wrestling. Video catalogue of Red Velvet finishers, Red Velvet signature moves, Red Velvet submissions, and tag team moves featuring Red Velvet."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Red Velvet Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>The Final Slice </div><br />
+                        <div class=movename>The Mix </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Cazadora Bulldog </div><br />
+                        <div class=movename>Double Knee Guillotine </div><br />
+                        <div class=movename>Standing Moonsault </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Avalanche Victory Roll </div><br />
+                        <div class=movename>Backstabber </div><br />
+                        <div class=movename>Calf Kick </div><br />
+                        <div class=movename>Cazadora Facebuster </div><br />
+                        <div class=movename>Cazadora Splash </div><br />
+                        <div class=movename>Corner Stomps </div><br />
+                        <div class=movename>DDT </div><br />
+                        <div class=movename>Destino </div><br />
+                        <div class=movename>Diving Crossbody </div><br />
+                        <div class=movename>Diving Cutter </div><br />
+                        <div class=movename>Diving Stunner </div><br />
+                        <div class=movename>Double Knee Armbreaker </div><br />
+                        <div class=movename>Flatliner </div><br />
+                        <div class=movename>Flying Heel Kick </div><br />
+                        <div class=movename>Forward Russian Legsweep </div><br />
+                        <div class=movename>German Suplex </div><br />
+                        <div class=movename>Grounded Dragon Screw </div><br />
+                        <div class=movename>Guillotine Axe Kick + Split Kick </div><br />
+                        <div class=movename>Hanging Split Stunner </div><br />
+                        <div class=movename>Iconoclasm </div><br />
+                        <div class=movename>Just Desserts </div><br />
+                        <div class=movename>Lou Thesz Press </div><br />
+                        <div class=movename>Moonsault </div><br />
+                        <div class=movename>Northern Lights Suplex </div><br />
+                        <div class=movename>Orihara Moonsault </div><br />
+                        <div class=movename>Roundhouse Kick </div><br />
+                        <div class=movename>Running Stunner </div><br />
+                        <div class=movename>Satellite DDT </div><br />
+                        <div class=movename>Short Bulldog </div><br />
+                        <div class=movename>Shotgun Dropkick </div><br />
+                        <div class=movename>Spear </div><br />
+                        <div class=movename>Springboard Crossbody </div><br />
+                        <div class=movename>Springboard Wristlock Armdrag </div><br />
+                        <div class=movename>Step-Up Elbow Drop </div><br />
+                        <div class=movename>Step-Up Hurricanrana </div><br />
+                        <div class=movename>The Chef&#x27;s Kiss </div><br />
+                        <div class=movename>Thrust Kick </div><br />
+                        <div class=movename>Topé Suicida </div><br />
+                        <div class=movename>Turnbuckle STO </div><br />
+                        <div class=movename>Uranage </div><br />
+                        <div class=movename>Vertical Suplex </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Tilt-a-Whirl Splash </div><br />
+                        <div class=movename>Double Flatliner </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Corner Split Choke </div><br />
+                        <div class=movename>Octopus Hold </div><br />
+                        <div class=movename>Reverse Short Arm Scissors </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron Moonsault </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Final Slice">
+                                <source data-src="./Finishers/Red%20Velvet%20-%20The%20Final%20Slice.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Mix">
+                                <source data-src="./Finishers/Red%20Velvet%20-%20The%20Mix.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Bulldog">
+                                <source data-src="./Signature Moves/Red%20Velvet%20-%20Cazadora%20Bulldog.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Knee Guillotine">
+                                <source data-src="./Signature Moves/Red%20Velvet%20-%20Double%20Knee%20Guillotine.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Moonsault">
+                                <source data-src="./Signature Moves/Red%20Velvet%20-%20Standing%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Victory Roll">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Avalanche%20Victory%20Roll.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backstabber">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Backstabber.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Calf Kick">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Calf%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Facebuster">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Cazadora%20Facebuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cazadora Splash">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Cazadora%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Stomps">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Corner%20Stomps.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="DDT">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Destino">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Destino.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Crossbody">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Diving%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Cutter">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Diving%20Cutter.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Stunner">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Diving%20Stunner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Knee Armbreaker">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Double%20Knee%20Armbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flatliner">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Flatliner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flying Heel Kick">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Flying%20Heel%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Forward Russian Legsweep">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Forward%20Russian%20Legsweep.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="German Suplex">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Grounded Dragon Screw">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Grounded%20Dragon%20Screw.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Guillotine Axe Kick + Split Kick">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Guillotine%20Axe%20Kick%20%2B%20Split%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Split Stunner">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Hanging%20Split%20Stunner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Iconoclasm">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Iconoclasm.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Just Desserts">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Just%20Desserts.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lou Thesz Press">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Lou%20Thesz%20Press.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Moonsault">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Northern Lights Suplex">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Northern%20Lights%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Orihara Moonsault">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Orihara%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Roundhouse Kick">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Roundhouse%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Stunner">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Running%20Stunner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Satellite DDT">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Satellite%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Short Bulldog">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Short%20Bulldog.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spear">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Spear.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crossbody">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Springboard%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Wristlock Armdrag">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Springboard%20Wristlock%20Armdrag.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Elbow Drop">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Step-Up%20Elbow%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Hurricanrana">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Step-Up%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="The Chef&#x27;s Kiss">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20The%20Chef%27s%20Kiss.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Thrust Kick">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Thrust%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Topé Suicida">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Top%C3%A9%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Turnbuckle STO">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Turnbuckle%20STO.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Uranage">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Uranage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex">
+                                <source data-src="./Full Moveset/Red%20Velvet%20-%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Splash">
+                                <source data-src="./Tag Team Moves/Kris%20Statlander%2C%20Red%20Velvet%20-%20Tilt-a-Whirl%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Flatliner">
+                                <source data-src="./Tag Team Moves/Red%20Velvet%2C%20Big%20Swole%20-%20Double%20Flatliner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Split Choke">
+                                <source data-src="./Submissions/Red%20Velvet%20-%20Corner%20Split%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Octopus Hold">
+                                <source data-src="./Submissions/Red%20Velvet%20-%20Octopus%20Hold.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Reverse Short Arm Scissors">
+                                <source data-src="./Submissions/Red%20Velvet%20-%20Reverse%20Short%20Arm%20Scissors.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Moonsault">
+                                <source data-src="./Variants/Red%20Velvet%20-%20Apron%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            
