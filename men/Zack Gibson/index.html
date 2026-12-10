@@ -1,0 +1,322 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Zack Gibson of All Elite Wrestling. Video catalogue of Zack Gibson finishers, Zack Gibson signature moves, Zack Gibson submissions, and tag team moves featuring Zack Gibson."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Zack Gibson Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <!-- <a class="navitem" href="#finishers">Finishers</a> -->
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<!-- <a class="navitem" href="#submissions">Submissions</a> -->
+<!-- <a class="navitem" href="#super finishers">Super Finishers</a> -->
+<!-- <a class="navitem" href="#variants">Variants</a> -->
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Diving Lungblower </div><br />
+                        <div class=movename>Hammerlock DDT </div><br />
+                        <div class=movename>Hanging Lungblower </div><br />
+                        <div class=movename>Pendulum Backbreaker </div><br />
+                        <div class=movename>Pumphandle Suplex </div><br />
+                        <div class=movename>Teardrop Suplex </div><br />
+                        <div class=movename>Topé Suicida </div><br />
+                        <div class=movename>Vertical Suplex </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Basement Dropkicks </div><br />
+                        <div class=movename>Doomsday Device off car </div><br />
+                        <div class=movename>Doomsday Device </div><br />
+                        <div class=movename>Double Stun Gun </div><br />
+                        <div class=movename>Grit Your Teeth </div><br />
+                        <div class=movename>Shotgun Dropkick + Michinoku Driver </div><br />
+                        <div class=movename>Step-Up Leg Lariat </div><br />
+                        
+            </div>
+            </details>
+            </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Diving Lungblower">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Diving%20Lungblower.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hammerlock DDT">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Hammerlock%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Lungblower">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Hanging%20Lungblower.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pendulum Backbreaker">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Pendulum%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pumphandle Suplex">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Pumphandle%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Teardrop Suplex">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Teardrop%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Topé Suicida">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Top%C3%A9%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex">
+                                <source data-src="./Full Moveset/Zack%20Gibson%20-%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Basement Dropkicks">
+                                <source data-src="./Tag Team Moves/Grizzled%20Young%20Vets%20-%20Basement%20Dropkicks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Doomsday Device off car">
+                                <source data-src="./Tag Team Moves/Grizzled%20Young%20Vets%20-%20Doomsday%20Device%20off%20car.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Doomsday Device">
+                                <source data-src="./Tag Team Moves/Grizzled%20Young%20Vets%20-%20Doomsday%20Device.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Stun Gun">
+                                <source data-src="./Tag Team Moves/Grizzled%20Young%20Vets%20-%20Double%20Stun%20Gun.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Grit Your Teeth">
+                                <source data-src="./Tag Team Moves/Grizzled%20Young%20Vets%20-%20Grit%20Your%20Teeth.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick + Michinoku Driver">
+                                <source data-src="./Tag Team Moves/Grizzled%20Young%20Vets%20-%20Shotgun%20Dropkick%20%2B%20Michinoku%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Step-Up Leg Lariat">
+                                <source data-src="./Tag Team Moves/Grizzled%20Young%20Vets%20-%20Step-Up%20Leg%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div></div></div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

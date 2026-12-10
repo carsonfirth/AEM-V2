@@ -1,0 +1,167 @@
+.profile {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-left: 10%;
+	margin-right: 10%;
+}
+
+.pfp {
+	margin: 1%;
+	width: 190px;
+	height: 230px;
+	font-family: sans-serif;
+	font-weight: bold;
+	color: #b19534;
+	text-align: center;
+	border-color: #b19534;
+	border-width: 3px;
+	border-style: solid;
+}
+
+.nameplate {
+	font-size: 14px;
+	padding: 5%;
+}
+
+.videoset {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-left: 10%;
+	margin-right: 10%;
+}
+
+@media (max-width: 410px) {
+	.videoset {
+		margin: 0;
+	}
+}
+
+.video {
+	margin: 2%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+video {
+	width: 100%;
+}
+
+.textheading {
+	color: white;
+	font-size: x-large;
+	font-weight: bold;
+	text-align: center;
+	font-family: sans-serif;
+}
+
+html,
+body {
+	background-color: black;
+	height: 100%;
+}
+
+header {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.logo {
+	display: block;
+	max-height: 16vw;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+nav {
+	color: white;
+	font-size: x-large;
+	font-family: sans-serif;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-bottom: 2%;
+	width: 80%;
+	margin-left: 9%;
+	flex-wrap: wrap;
+	background-color: black;
+}
+
+.sticky {
+	position: fixed;
+	top: 0;
+}
+
+.navitem {
+	color: #b19534;
+	text-decoration: none;
+	font-family: sans-serif;
+	font-size: clamp(16px, 4vw, 22px);
+	margin-left: 5%;
+	margin-right: 5%;
+	border-color: #b19534;
+	border-width: 3px;
+	border-style: solid;
+	padding: 5px;
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+
+a.navitem:hover {
+	text-decoration: underline;
+}
+
+.searchfield {
+	color: #121212;
+	max-width: 40%;
+	border-color: #b19534;
+	border-width: 3px;
+	border-style: solid;
+	padding: 5px;
+}
+
+footer {
+	padding-top: 5%;
+	color: white;
+	text-align: center;
+	font-family: sans-serif;
+}
+
+.cf {
+	width: 3%;
+}
+
+hr {
+	width: 60%;
+	color: #303030;
+}
+
+summary {
+	margin-top: 40px;
+	margin-bottom: 40px;
+	text-align: center;
+}
+
+.movelistheader {
+	font-size: x-large;
+	color: #b19534;
+	font-family: sans-serif;
+	text-align: center;
+	text-decoration: underline;
+}
+
+.movename {
+	color: white;
+	font-family: sans-serif;
+	text-align: center;
+}
+
+details {
+	margin-left: 10%;
+	margin-right: 10%;
+	text-align: center;
+}

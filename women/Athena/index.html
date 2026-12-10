@@ -1,0 +1,1135 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from Athena of All Elite Wrestling. Video catalogue of Athena finishers, Athena signature moves, Athena submissions, and tag team moves featuring Athena."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>Athena Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<!-- <a class="navitem" href="#signature moves">Signature Moves</a> -->
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<a class="navitem" href="#super finishers">Super Finishers</a>
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Despicable Knee </div><br />
+                        <div class=movename>O-Face </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Apron Back Suplex Side Slam </div><br />
+                        <div class=movename>Avalanche Hurricanrana </div><br />
+                        <div class=movename>Avalanche Liger Bomb </div><br />
+                        <div class=movename>Axe Kick </div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Backpack Stunner </div><br />
+                        <div class=movename>Baseball Slide Dropkick </div><br />
+                        <div class=movename>Big Boot </div><br />
+                        <div class=movename>Capture Powerbomb </div><br />
+                        <div class=movename>Corner Stomp </div><br />
+                        <div class=movename>Cravat Knee Strikes </div><br />
+                        <div class=movename>Curb Stomp </div><br />
+                        <div class=movename>Deadlift Liger Bomb </div><br />
+                        <div class=movename>Deadlift Powerbomb </div><br />
+                        <div class=movename>Dropkick </div><br />
+                        <div class=movename>Enzuigiri </div><br />
+                        <div class=movename>Fallaway Slam + Samoan Drop </div><br />
+                        <div class=movename>Fireman&#x27;s Carry Front Slam </div><br />
+                        <div class=movename>Flatliner </div><br />
+                        <div class=movename>German Suplex </div><br />
+                        <div class=movename>Gourdbuster </div><br />
+                        <div class=movename>Hair Whip </div><br />
+                        <div class=movename>Handspring Elbow </div><br />
+                        <div class=movename>Hanging Apron Powerslam </div><br />
+                        <div class=movename>John Woo Dropkick </div><br />
+                        <div class=movename>Kip-Up Tijeras </div><br />
+                        <div class=movename>Leg Sweep </div><br />
+                        <div class=movename>Neckbreaker + Butterfly Suplex </div><br />
+                        <div class=movename>Pop-up Powerbomb + Thrust Kick </div><br />
+                        <div class=movename>Powerslam </div><br />
+                        <div class=movename>Pump Kick </div><br />
+                        <div class=movename>Ripcord Knee </div><br />
+                        <div class=movename>Rolling Elbow </div><br />
+                        <div class=movename>Running Meteora </div><br />
+                        <div class=movename>Saito Suplex </div><br />
+                        <div class=movename>Shotgun Dropkick </div><br />
+                        <div class=movename>Slingshot Splash </div><br />
+                        <div class=movename>Snap Suplex </div><br />
+                        <div class=movename>Somersault Stunner </div><br />
+                        <div class=movename>Spinebuster </div><br />
+                        <div class=movename>Springboard Crossbody </div><br />
+                        <div class=movename>Standing Moonsault </div><br />
+                        <div class=movename>Superkick </div><br />
+                        <div class=movename>Swinging Backbreaker + Back Heel Trip </div><br />
+                        <div class=movename>Swinging Uranage </div><br />
+                        <div class=movename>Tijeras </div><br />
+                        <div class=movename>Tombstone Piledriver </div><br />
+                        <div class=movename>Tope Suicida </div><br />
+                        <div class=movename>Triangle Plancha </div><br />
+                        <div class=movename>Vertical Suplex Stunner </div><br />
+                        <div class=movename>Victory Roll into corner </div><br />
+                        <div class=movename>Wheelbarrow Suplex </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Hanging Double Stomp </div><br />
+                        <div class=movename>Double Vertical Suplex </div><br />
+                        <div class=movename>Dual Split Chokes </div><br />
+                        <div class=movename>Gory Bomb </div><br />
+                        <div class=movename>Lungblower + Backstabber </div><br />
+                        <div class=movename>Assisted Sliced Bread </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Cravat Neck Crank </div><br />
+                        <div class=movename>Crossface </div><br />
+                        <div class=movename>Dragon Sleeper </div><br />
+                        <div class=movename>Fujiwara Armbar </div><br />
+                        <div class=movename>Koji Clutch </div><br />
+                        <div class=movename>Ripcord Flatliner + Koji Clutch </div><br />
+                        <div class=movelistheader>Super Finishers</div><br />
+                        <div class=movename>Guillotine O-Face </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Apron Capture Powerbomb </div><br />
+                        <div class=movename>Apron Gourdbuster </div><br />
+                        <div class=movename>Apron PK </div><br />
+                        <div class=movename>Barricade Uranage </div><br />
+                        <div class=movename>Deadlift German Suplex </div><br />
+                        <div class=movename>Delayed Gourdbuster </div><br />
+                        <div class=movename>Piledriver onto stairs </div><br />
+                        <div class=movename>Snap Suplex off stairs </div><br />
+                        <div class=movename>Triple German Suplex </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Despicable Knee">
+                                <source data-src="./Finishers/Athena%20-%20Despicable%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="O-Face">
+                                <source data-src="./Finishers/Athena%20-%20O-Face.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div></div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Back Suplex Side Slam">
+                                <source data-src="./Full Moveset/Athena%20-%20Apron%20Back%20Suplex%20Side%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Hurricanrana">
+                                <source data-src="./Full Moveset/Athena%20-%20Avalanche%20Hurricanrana.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Liger Bomb">
+                                <source data-src="./Full Moveset/Athena%20-%20Avalanche%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Axe Kick">
+                                <source data-src="./Full Moveset/Athena%20-%20Axe%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/Athena%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backpack Stunner">
+                                <source data-src="./Full Moveset/Athena%20-%20Backpack%20Stunner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Baseball Slide Dropkick">
+                                <source data-src="./Full Moveset/Athena%20-%20Baseball%20Slide%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Big Boot">
+                                <source data-src="./Full Moveset/Athena%20-%20Big%20Boot.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Capture Powerbomb">
+                                <source data-src="./Full Moveset/Athena%20-%20Capture%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Stomp">
+                                <source data-src="./Full Moveset/Athena%20-%20Corner%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cravat Knee Strikes">
+                                <source data-src="./Full Moveset/Athena%20-%20Cravat%20Knee%20Strikes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Curb Stomp">
+                                <source data-src="./Full Moveset/Athena%20-%20Curb%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Deadlift Liger Bomb">
+                                <source data-src="./Full Moveset/Athena%20-%20Deadlift%20Liger%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Deadlift Powerbomb">
+                                <source data-src="./Full Moveset/Athena%20-%20Deadlift%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dropkick">
+                                <source data-src="./Full Moveset/Athena%20-%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Enzuigiri">
+                                <source data-src="./Full Moveset/Athena%20-%20Enzuigiri.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fallaway Slam + Samoan Drop">
+                                <source data-src="./Full Moveset/Athena%20-%20Fallaway%20Slam%20%2B%20Samoan%20Drop.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fireman&#x27;s Carry Front Slam">
+                                <source data-src="./Full Moveset/Athena%20-%20Fireman%27s%20Carry%20Front%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Flatliner">
+                                <source data-src="./Full Moveset/Athena%20-%20Flatliner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="German Suplex">
+                                <source data-src="./Full Moveset/Athena%20-%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gourdbuster">
+                                <source data-src="./Full Moveset/Athena%20-%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hair Whip">
+                                <source data-src="./Full Moveset/Athena%20-%20Hair%20Whip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Handspring Elbow">
+                                <source data-src="./Full Moveset/Athena%20-%20Handspring%20Elbow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Apron Powerslam">
+                                <source data-src="./Full Moveset/Athena%20-%20Hanging%20Apron%20Powerslam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="John Woo Dropkick">
+                                <source data-src="./Full Moveset/Athena%20-%20John%20Woo%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kip-Up Tijeras">
+                                <source data-src="./Full Moveset/Athena%20-%20Kip-Up%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Leg Sweep">
+                                <source data-src="./Full Moveset/Athena%20-%20Leg%20Sweep.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Neckbreaker + Butterfly Suplex">
+                                <source data-src="./Full Moveset/Athena%20-%20Neckbreaker%20%2B%20Butterfly%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pop-up Powerbomb + Thrust Kick">
+                                <source data-src="./Full Moveset/Athena%20-%20Pop-up%20Powerbomb%20%2B%20Thrust%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerslam">
+                                <source data-src="./Full Moveset/Athena%20-%20Powerslam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pump Kick">
+                                <source data-src="./Full Moveset/Athena%20-%20Pump%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Ripcord Knee">
+                                <source data-src="./Full Moveset/Athena%20-%20Ripcord%20Knee.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rolling Elbow">
+                                <source data-src="./Full Moveset/Athena%20-%20Rolling%20Elbow.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Running Meteora">
+                                <source data-src="./Full Moveset/Athena%20-%20Running%20Meteora.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Saito Suplex">
+                                <source data-src="./Full Moveset/Athena%20-%20Saito%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick">
+                                <source data-src="./Full Moveset/Athena%20-%20Shotgun%20Dropkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Slingshot Splash">
+                                <source data-src="./Full Moveset/Athena%20-%20Slingshot%20Splash.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snap Suplex">
+                                <source data-src="./Full Moveset/Athena%20-%20Snap%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Somersault Stunner">
+                                <source data-src="./Full Moveset/Athena%20-%20Somersault%20Stunner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spinebuster">
+                                <source data-src="./Full Moveset/Athena%20-%20Spinebuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Springboard Crossbody">
+                                <source data-src="./Full Moveset/Athena%20-%20Springboard%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Standing Moonsault">
+                                <source data-src="./Full Moveset/Athena%20-%20Standing%20Moonsault.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Superkick">
+                                <source data-src="./Full Moveset/Athena%20-%20Superkick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swinging Backbreaker + Back Heel Trip">
+                                <source data-src="./Full Moveset/Athena%20-%20Swinging%20Backbreaker%20%2B%20Back%20Heel%20Trip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swinging Uranage">
+                                <source data-src="./Full Moveset/Athena%20-%20Swinging%20Uranage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tijeras">
+                                <source data-src="./Full Moveset/Athena%20-%20Tijeras.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tombstone Piledriver">
+                                <source data-src="./Full Moveset/Athena%20-%20Tombstone%20Piledriver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tope Suicida">
+                                <source data-src="./Full Moveset/Athena%20-%20Tope%20Suicida.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Triangle Plancha">
+                                <source data-src="./Full Moveset/Athena%20-%20Triangle%20Plancha.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex Stunner">
+                                <source data-src="./Full Moveset/Athena%20-%20Vertical%20Suplex%20Stunner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Victory Roll into corner">
+                                <source data-src="./Full Moveset/Athena%20-%20Victory%20Roll%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Wheelbarrow Suplex">
+                                <source data-src="./Full Moveset/Athena%20-%20Wheelbarrow%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Hanging Double Stomp">
+                                <source data-src="./Tag Team Moves/Athena%2C%20Billie%20Starkz%20-%20Hanging%20Double%20Stomp.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Vertical Suplex">
+                                <source data-src="./Tag Team Moves/Athena%2C%20Mercedes%20Mon%C3%A9%20-%20Double%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dual Split Chokes">
+                                <source data-src="./Tag Team Moves/Athena%2C%20Mercedes%20Mon%C3%A9%20-%20Dual%20Split%20Chokes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gory Bomb">
+                                <source data-src="./Tag Team Moves/Athena%2C%20Mercedes%20Mon%C3%A9%20-%20Gory%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lungblower + Backstabber">
+                                <source data-src="./Tag Team Moves/Athena%2C%20Mercedes%20Mon%C3%A9%20-%20Lungblower%20%2B%20Backstabber.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Assisted Sliced Bread">
+                                <source data-src="./Tag Team Moves/Diamante%2C%20Athena%20-%20Assisted%20Sliced%20Bread.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Cravat Neck Crank">
+                                <source data-src="./Submissions/Athena%20-%20Cravat%20Neck%20Crank.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crossface">
+                                <source data-src="./Submissions/Athena%20-%20Crossface.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Dragon Sleeper">
+                                <source data-src="./Submissions/Athena%20-%20Dragon%20Sleeper.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fujiwara Armbar">
+                                <source data-src="./Submissions/Athena%20-%20Fujiwara%20Armbar.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Koji Clutch">
+                                <source data-src="./Submissions/Athena%20-%20Koji%20Clutch.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Ripcord Flatliner + Koji Clutch">
+                                <source data-src="./Submissions/Athena%20-%20Ripcord%20Flatliner%20%2B%20Koji%20Clutch.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="super finishers" class="textheading">Super Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Guillotine O-Face">
+                                <source data-src="./Super Finishers/Athena%20-%20Guillotine%20O-Face.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Capture Powerbomb">
+                                <source data-src="./Variants/Athena%20%20-%20Apron%20Capture%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron Gourdbuster">
+                                <source data-src="./Variants/Athena%20-%20Apron%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Apron PK">
+                                <source data-src="./Variants/Athena%20-%20Apron%20PK.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Barricade Uranage">
+                                <source data-src="./Variants/Athena%20-%20Barricade%20Uranage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Deadlift German Suplex">
+                                <source data-src="./Variants/Athena%20-%20Deadlift%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Delayed Gourdbuster">
+                                <source data-src="./Variants/Athena%20-%20Delayed%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Piledriver onto stairs">
+                                <source data-src="./Variants/Athena%20-%20Piledriver%20onto%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snap Suplex off stairs">
+                                <source data-src="./Variants/Athena%20-%20Snap%20Suplex%20off%20stairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Triple German Suplex">
+                                <source data-src="./Variants/Athena%20-%20Triple%20German%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            

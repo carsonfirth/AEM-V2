@@ -1,0 +1,763 @@
+
+            <!DOCTYPE html>
+            <html lang="en">
+                <head>
+                    <meta charset="UTF-8" />
+                    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <meta
+                        name="description"
+                        content="A compendium of wrestling moves from The Blade of All Elite Wrestling. Video catalogue of The Blade finishers, The Blade signature moves, The Blade submissions, and tag team moves featuring The Blade."
+                    />
+                    <link rel="stylesheet" href="../../style.css" />
+                    <title>The Blade Moves</title>
+
+                    <!-- Global site tag (gtag.js) - Google Analytics -->
+                    <script
+                        async
+                        src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"
+                    ></script>
+                    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag() {
+                            dataLayer.push(arguments);
+                        }
+                        gtag("js", new Date());
+
+                        gtag("config", "G-45DZXZZWFM");
+                    </script>
+                </head>
+                <body>
+                    <header>
+                        <a href="../../index.html">
+                            <img class="logo" src="../../Graphics/allelitemoves.png" alt="Home"/>
+                        </a>
+                    </header>
+
+                    <nav>
+                        <a class="navitem" href="../../index.html">Home</a>
+            <a class="navitem" href="#finishers">Finishers</a>
+<a class="navitem" href="#signature moves">Signature Moves</a>
+<a class="navitem" href="#full moveset">Full Moveset</a>
+<a class="navitem" href="#tag team moves">Tag Team Moves</a>
+<a class="navitem" href="#submissions">Submissions</a>
+<a class="navitem" href="#super finishers">Super Finishers</a>
+<a class="navitem" href="#variants">Variants</a>
+
+                        <input
+                            class="searchfield"
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search"
+                        />
+                        <script>
+                            document
+                                .getElementById("searchInput")
+                                .addEventListener("input", function () {
+                                    var searchTerm = this.value.toLowerCase();
+                                    var videos = document.getElementsByClassName("video");
+
+                                    for (var i = 0; i < videos.length; i++) {
+                                        var title = videos[i]
+                                            .querySelector("video")
+                                            .getAttribute("aria-label")
+                                            .toLowerCase();
+
+                                        if (title.includes(searchTerm)) {
+                                            videos[i].style.display = "";
+                                        } else {
+                                            videos[i].style.display = "none";
+                                        }
+                                    }
+                                });
+                        </script>
+                    </nav>
+                    <details><summary class="textheading">Text Move List</summary>
+            <script>document.addEventListener("DOMContentLoaded", function() {
+                let lazyVideos = [...document.querySelectorAll("video.lazy")]
+                    if ("IntersectionObserver" in window) {
+                    let lazyVideoObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(video) {
+                        if (video.isIntersecting) {
+                            for (let source in video.target.children) {
+                            let videoSource = video.target.children[source];
+                            if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+                                videoSource.src = videoSource.dataset.src;
+                            }
+                            }
+
+                            video.target.load();
+                            video.target.classList.remove("lazy");
+                            lazyVideoObserver.unobserve(video.target);
+                        }
+                        });
+                    });
+
+                    lazyVideos.forEach(function(lazyVideo) {
+                        lazyVideoObserver.observe(lazyVideo);
+                    });
+                    }
+                    });</script> <div class=movelist>
+            <div class=movelistheader>Finishers</div><br />
+                        <div class=movename>Doctor Bomb </div><br />
+                        <div class=movelistheader>Signature Moves</div><br />
+                        <div class=movename>Fisherman&#x27;s Neckbreaker </div><br />
+                        <div class=movename>Tombstone Piledriver </div><br />
+                        <div class=movelistheader>Full Moveset</div><br />
+                        <div class=movename>Avalanche Buckle Doctor Bomb </div><br />
+                        <div class=movename>Back Suplex </div><br />
+                        <div class=movename>Backdrop Driver </div><br />
+                        <div class=movename>Brass Knuckle Punch </div><br />
+                        <div class=movename>Chop Block </div><br />
+                        <div class=movename>Corner Stomps </div><br />
+                        <div class=movename>Crossbody </div><br />
+                        <div class=movename>DDT </div><br />
+                        <div class=movename>El Kabong </div><br />
+                        <div class=movename>Front Chop Block </div><br />
+                        <div class=movename>Gourdbuster </div><br />
+                        <div class=movename>Kitchen Sink </div><br />
+                        <div class=movename>Lariat </div><br />
+                        <div class=movename>Neckbreaker </div><br />
+                        <div class=movename>Powerbomb </div><br />
+                        <div class=movename>Powerslam version 2 </div><br />
+                        <div class=movename>Powerslam </div><br />
+                        <div class=movename>Pump Kick </div><br />
+                        <div class=movename>Saito Suplex </div><br />
+                        <div class=movename>Snap Suplex into corner </div><br />
+                        <div class=movename>Spinebuster </div><br />
+                        <div class=movename>Stun Gun </div><br />
+                        <div class=movename>Tilt-a-Whirl Backbreaker </div><br />
+                        <div class=movename>Tope con Hilo </div><br />
+                        <div class=movename>Vertical Suplex </div><br />
+                        <div class=movelistheader>Tag Team Moves</div><br />
+                        <div class=movename>Doomsday Device </div><br />
+                        <div class=movename>Double Biel </div><br />
+                        <div class=movename>Delayed Vertical Suplex + Diving Spear onto table </div><br />
+                        <div class=movename>Delayed Vertical Suplex + Diving Spear </div><br />
+                        <div class=movename>Double Barricade Suplex </div><br />
+                        <div class=movename>Double Falcon Arrow onto steel table </div><br />
+                        <div class=movename>Double Headbutts </div><br />
+                        <div class=movename>Drag the Lake onto chairs </div><br />
+                        <div class=movename>Drag the Lake </div><br />
+                        <div class=movename>Full Death </div><br />
+                        <div class=movename>Legdrop + Sidewalk Slam </div><br />
+                        <div class=movename>Manhattan Drop + Running Crossbody </div><br />
+                        <div class=movename>Powerbomb + Diving Chokeslam </div><br />
+                        <div class=movename>Shotgun Dropkick + Gutwrench Suplex </div><br />
+                        <div class=movename>Stunner + Lariat </div><br />
+                        <div class=movename>Swinging Uranage </div><br />
+                        <div class=movelistheader>Submissions</div><br />
+                        <div class=movename>Rope Choke </div><br />
+                        <div class=movelistheader>Super Finishers</div><br />
+                        <div class=movename>Doctor Bomb onto steel table </div><br />
+                        <div class=movelistheader>Variants</div><br />
+                        <div class=movename>Gourdbuster onto ropes </div><br />
+                        
+            </div>
+            </details>
+            
+                        <div id="finishers" class="textheading">Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Doctor Bomb">
+                                <source data-src="./Finishers/The%20Blade%20-%20Doctor%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="signature moves" class="textheading">Signature Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Fisherman&#x27;s Neckbreaker">
+                                <source data-src="./Signature Moves/The%20Blade%20-%20Fisherman%27s%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tombstone Piledriver">
+                                <source data-src="./Signature Moves/The%20Blade%20-%20Tombstone%20Piledriver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="full moveset" class="textheading">Full Moveset</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Avalanche Buckle Doctor Bomb">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Avalanche%20Buckle%20Doctor%20Bomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Back Suplex">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Back%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Backdrop Driver">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Backdrop%20Driver.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Brass Knuckle Punch">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Brass%20Knuckle%20Punch.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Chop Block">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Chop%20Block.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Corner Stomps">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Corner%20Stomps.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Crossbody">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="DDT">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20DDT.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="El Kabong">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20El%20Kabong.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Front Chop Block">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Front%20Chop%20Block.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gourdbuster">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Gourdbuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Kitchen Sink">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Kitchen%20Sink.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Lariat">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Neckbreaker">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Neckbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerbomb">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Powerbomb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerslam version 2">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Powerslam%20version%202.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerslam">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Powerslam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Pump Kick">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Pump%20Kick.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Saito Suplex">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Saito%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Snap Suplex into corner">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Snap%20Suplex%20into%20corner.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Spinebuster">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Spinebuster.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Stun Gun">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Stun%20Gun.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tilt-a-Whirl Backbreaker">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Tilt-a-Whirl%20Backbreaker.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Tope con Hilo">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Tope%20con%20Hilo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Vertical Suplex">
+                                <source data-src="./Full Moveset/The%20Blade%20-%20Vertical%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="tag team moves" class="textheading">Tag Team Moves</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Doomsday Device">
+                                <source data-src="./Tag Team Moves/The%20Butcher%20%26%20The%20Blade%20-%20Doomsday%20Device.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Biel">
+                                <source data-src="./Tag Team Moves/The%20Butcher%20%26%20The%20Blade%20-%20Double%20Biel.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Delayed Vertical Suplex + Diving Spear onto table">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Delayed%20Vertical%20Suplex%20%2B%20Diving%20Spear%20onto%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Delayed Vertical Suplex + Diving Spear">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Delayed%20Vertical%20Suplex%20%2B%20Diving%20Spear.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Barricade Suplex">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Double%20Barricade%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Falcon Arrow onto steel table">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Double%20Falcon%20Arrow%20onto%20steel%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Double Headbutts">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Double%20Headbutts.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Drag the Lake onto chairs">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Drag%20the%20Lake%20onto%20chairs.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Drag the Lake">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Drag%20the%20Lake.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Full Death">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Full%20Death.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Legdrop + Sidewalk Slam">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Legdrop%20%2B%20Sidewalk%20Slam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Manhattan Drop + Running Crossbody">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Manhattan%20Drop%20%2B%20Running%20Crossbody.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Powerbomb + Diving Chokeslam">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Powerbomb%20%2B%20Diving%20Chokeslam.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Shotgun Dropkick + Gutwrench Suplex">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Shotgun%20Dropkick%20%2B%20Gutwrench%20Suplex.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Stunner + Lariat">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Stunner%20%2B%20Lariat.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Swinging Uranage">
+                                <source data-src="./Tag Team Moves/The%20Butcher%2C%20The%20Blade%20-%20Swinging%20Uranage.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="submissions" class="textheading">Submissions</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Rope Choke">
+                                <source data-src="./Submissions/The%20Blade%20-%20Rope%20Choke.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="super finishers" class="textheading">Super Finishers</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Doctor Bomb onto steel table">
+                                <source data-src="./Super Finishers/The%20Blade%20-%20Doctor%20Bomb%20onto%20steel%20table.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+                        <div id="variants" class="textheading">Variants</div>
+                        <hr />
+                        <div class="videoset">
+                        
+                        <div class="video">
+                            <video class="lazy" height="400px"
+                                muted
+                                autoplay
+                                loop
+                                playsinline
+                                poster="../../Black_square.jpg"
+                                aria-label="Gourdbuster onto ropes">
+                                <source data-src="./Variants/The%20Blade%20-%20Gourdbuster%20onto%20ropes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        </div>
+		        <footer>
+                    All media is owned by All Elite Wrestling. <br />
+                    This page is a noncommercial project for reference and educational
+                    purposes only.<br />
+                    All Elite Moves is created and maintained by Carson Firth and cajunrabbit
+                    <br />
+                    For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+                    <br /><br /><br />
+                    <img class="cf" src="../../Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+		        </footer>
+            </body>
+            </html>
+            
