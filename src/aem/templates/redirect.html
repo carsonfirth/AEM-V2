@@ -1,0 +1,18 @@
+{#
+  Left at a wrestler's old address after a rename or Men/Women change, so old
+  links and search results still land on the right page.
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="robots" content="noindex" />
+	<meta http-equiv="refresh" content="0; url={{ target }}" />
+	<link rel="canonical" href="{{ site_url }}{{ canonical }}" />
+	<title>Moved</title>
+	<script>location.replace({{ target|tojson }});</script>
+</head>
+<body>
+	<p>This page has moved to <a href="{{ target }}">{{ target }}</a>.</p>
+</body>
+</html>

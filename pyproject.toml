@@ -1,0 +1,20 @@
+[project]
+name = "aem"
+version = "2.0.0"
+description = "All Elite Moves V2: static site renderer and admin API"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+# src/ holds the aem package; tools/ and jobs/ hold scripts the tests import.
+pythonpath = ["src", "tools", "jobs", "tests"]
+testpaths = ["tests"]
+addopts = "-q"
+
+# Installable in editable mode (pip install -e .) so `python -m aem` works
+# from the project folder; the code stays in src/.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

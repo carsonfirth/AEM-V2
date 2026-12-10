@@ -1,0 +1,62 @@
+{#
+  Shared page shell: head, logo header, footer and scripts.
+  Child templates fill the blocks: description, nav, content.
+  Admin copies (admin=True) drop Google Analytics, add noindex, and load the
+  admin script/styles plus the settings admin.js needs (API, login).
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="{% block description %}{% endblock %}" />
+{% if admin %}
+	<meta name="robots" content="noindex, nofollow" />
+{% else %}
+	<link rel="canonical" href="{{ site_url }}{{ canonical }}" />
+{% endif %}
+	<link rel="icon" href="/favicon.ico" />
+	<link rel="stylesheet" href="/style.css" />
+{% if admin %}
+	<link rel="stylesheet" href="{{ root }}admin/admin.css" />
+{% endif %}
+	<title>{{ title }}{% if admin %} (admin){% endif %}</title>
+{% if ga_id %}
+
+	<!-- Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag("js", new Date());
+		gtag("config", "{{ ga_id }}");
+	</script>
+{% endif %}
+</head>
+<body data-page="{{ page }}"{% block body_attrs %}{% endblock %}>
+	<header>
+		<a href="{{ root }}"><img class="logo" src="/Graphics/allelitemoves.png" alt="All Elite Moves home" height="171" /></a>
+		<h1 class="visually-hidden">{{ title }}</h1>
+	</header>
+	<nav id="navbar">
+		<div class="navlinks">
+{% block nav %}{% endblock %}
+		</div>
+		<input class="searchfield" type="text" id="searchInput" placeholder="Search" aria-label="Search" />
+	</nav>
+{% block content %}{% endblock %}
+	<footer>
+		All media is owned by All Elite Wrestling. <br />
+		This page is a noncommercial project for reference and educational purposes only.<br />
+		All Elite Moves is created and maintained by Carson Firth and cajunrabbit<br />
+		For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+		<br /><br /><br />
+		<img class="cf" src="/Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+	</footer>
+	<script src="/site.js"></script>
+{% if admin %}
+	<script id="aem-admin-settings" type="application/json">{{ admin_settings_json }}</script>
+	<script src="{{ root }}admin/admin.js"></script>
+{% endif %}
+</body>
+</html>

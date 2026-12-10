@@ -1,0 +1,65 @@
+{#
+  One wrestler's page: nav links to each non-empty category, a collapsible
+  text move list, then one section of videos per category.
+
+  Team categories (e.g. Tag Team Moves) have a subheading per tag team.
+  V1 videos have the move name burned in; V2 videos get it as an overlay
+  (.move-label). Videos lazy-load: site.js copies data-src into src when a
+  video scrolls into view, and preload="none" stops early downloads.
+#}
+{% extends "base.html" %}
+{% block description %}A compendium of wrestling moves from {{ wrestler.name }} of All Elite Wrestling. Video catalogue of {{ wrestler.name }} finishers, signature moves, submissions, and tag team moves.{% endblock %}
+{% block body_attrs %}{% if admin %} data-wrestler-id="{{ wrestler.id }}" data-wrestler-name="{{ wrestler.name }}" data-team-ids="{{ teams|map(attribute='id')|join(',') }}"{% endif %}{% endblock %}
+{% block nav %}
+		<a class="navitem" href="{{ root }}">Home</a>
+{% for s in sections %}
+		<a class="navitem" href="#{{ s.anchor }}">{{ s.category.name }}</a>
+{% endfor %}
+{% endblock %}
+{% block content %}
+	<details>
+		<summary class="textheading">Text Move List</summary>
+		<div class="movelist">
+{% for s in sections %}
+			<div class="movelistheader">{{ s.category.name }}</div>
+{% for g in s.groups %}
+{% if g.title %}
+			<div class="movelistteam">{{ g.title }}</div>
+{% endif %}
+{% for m in g.moves %}
+			<div class="movename">{{ m.name }}</div>
+{% endfor %}
+{% endfor %}
+{% endfor %}
+		</div>
+	</details>
+{% for s in sections %}
+
+	<section class="moveset" aria-labelledby="{{ s.anchor }}">
+	<h2 id="{{ s.anchor }}" class="textheading"{% if admin %} data-category-id="{{ s.category.id }}"{% endif %}>{{ s.category.name }}</h2>
+{% for g in s.groups %}
+	<div class="movegroup">
+{% if g.title %}
+	<h3 class="teamheading"{% if admin %} data-team-id="{{ g.team.id }}"{% endif %}>{{ g.title }}</h3>
+{% endif %}
+	<div class="videoset">
+{% for m in g.moves %}
+		<div class="video{% if m.version == 2 %} v2{% endif %}"{% if admin %} data-move-id="{{ m.id }}" data-owner-kind="{{ m.owner_kind }}" data-owner-id="{{ m.owner_id }}" data-version="{{ m.version }}" data-category-id="{{ s.category.id }}" data-move-name="{{ m.name }}" data-shared-with="{{ m.shared_with|join(', ') }}"{% endif %}>
+			<video class="lazy" height="400" muted autoplay loop playsinline preload="none" poster="/Black_square.jpg" aria-label="{{ m.name }}">
+				<source data-src="{{ m.url }}" type="video/mp4" />
+			</video>
+{% if m.version == 2 %}
+			<div class="move-label{% if m.label_sub %} has-sub{% endif %}" aria-hidden="true"><span class="move-main">{{ m.label_main }}</span>{% if m.label_sub %}<span class="move-sub">{{ m.label_sub }}</span>{% endif %}</div>
+{% endif %}
+		</div>
+{% endfor %}
+	</div>
+	</div>
+{% endfor %}
+	</section>
+{% endfor %}
+	<p class="empty nomatch" hidden>No moves match your search.</p>
+{% if not sections %}
+	<p class="empty">No moves yet.</p>
+{% endif %}
+{% endblock %}

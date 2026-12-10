@@ -1,0 +1,222 @@
+"""Display tests for V2 move-name labels (the text drawn over a video).
+
+A wrestler page full of awkward V2 names is rendered by the real renderer,
+served by the dev server, and measured in headless Chromium at desktop and
+phone widths. Every label must:
+
+- stay inside its video, with a margin at the sides and bottom (measured on
+  the font's full text box, which is taller than any descender);
+- not overflow its own box sideways;
+- be sized within the fit rules in static/site.js: the name between 4.5% and
+  10.5% of the video's width, the bracket line always clearly smaller;
+- keep its lines apart, and cover no more than the bottom third of the video;
+- use the self-hosted Noto Sans Bold.
+
+Needs Playwright (see test_admin_ui.py); skipped when it isn't installed.
+"""
+
+import threading
+
+import pytest
+
+pytest.importorskip("playwright")
+
+from aem.devserver import Server, build_app, make_handler  # noqa: E402
+from aem.model import Move, Site, Wrestler  # noqa: E402
+from aem.storage import _site_bytes  # noqa: E402
+
+LONGEST = "Double Underhook Piledriver from the Top Rope onto the Steel Stairs (Ringside!!)"
+WIDEST = "MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWW"
+
+# name -> what it exercises
+NAMES = {
+    "Spear": "short: one line at full size",
+    "Spear (to floor)": "short with a bracket line",
+    "V-Trigger (to trashcan)": "V1-style bracket line",
+    "Apron One Winged Angel (to floor)": "shrinks to stay on one line",
+    "Avalanche Spanish Fly from the top rope to the outside": "wraps onto two lines",
+    "Avalanche Spanish Fly from the top rope (through two tables)": "two lines plus bracket line",
+    "Canadian Destroyer (on the apron after a springboard from the barricade)": "long bracket line",
+    LONGEST: "the 80-character limit, with brackets",
+    WIDEST: "80 characters of the widest letters",
+    "Superkickpartysuperkickpartysuperkickpartysuperkickparty": "one unbreakable word",
+    "Spear (2x) to floor": "brackets mid-name stay inline",
+    "(2x)": "only brackets: not split",
+    "Doctor Bomb #2 'Topé' (über élite)": "accents and punctuation",
+    "Gogogo Pyjamas Jumping Quickly": "many descenders",
+}
+assert len(LONGEST) == 80 and len(WIDEST) == 80
+
+VIEWPORTS = {
+    "desktop": {"width": 1280, "height": 900},
+    "phone": {"width": 390, "height": 844},
+    "small-phone": {"width": 320, "height": 640},
+}
+
+MARGIN = 2  # px the text box must stay inside the video's sides and bottom
+
+
+@pytest.fixture
+def label_page(tmp_path):
+    """Serve a site whose one wrestler has a V2 move for every name above."""
+    site = Site.empty()
+    finishers = next(c.id for c in site.categories if c.name == "Finishers")
+    moves = [Move(f"m_{i}", name, finishers, 2, f"media/{i:064x}.mp4")
+             for i, name in enumerate(NAMES)]
+    site.wrestlers = [Wrestler(id="w_lt", name="Label Tester", gender="men", moves=moves)]
+    data = tmp_path / "site.json"
+    data.write_bytes(_site_bytes(site))
+    app = build_app(tmp_path / "bucket", data)
+    httpd = Server(("127.0.0.1", 0), make_handler(app, []))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_port}/men/Label%20Tester/"
+    httpd.shutdown()
+
+
+# Measures every label: its box, the text's own rects, line counts and sizes.
+MEASURE = """() => [...document.querySelectorAll('.move-label')].map(label => {
+    const box = label.parentNode.getBoundingClientRect();
+    const textRects = el => { const r = document.createRange(); r.selectNodeContents(el);
+                              return [...r.getClientRects()].filter(x => x.width > 0); };
+    const all = textRects(label);
+    const line = el => {
+        if (!el) return null;
+        const cs = getComputedStyle(el);
+        const lh = parseFloat(cs.lineHeight);
+        const rect = el.getBoundingClientRect();
+        return { size: parseFloat(cs.fontSize), lines: Math.round(rect.height / lh),
+                 top: rect.top, bottom: rect.bottom,
+                 overflowX: el.scrollWidth - el.clientWidth, family: cs.fontFamily };
+    };
+    return {
+        name: label.textContent,
+        fitted: label.hasAttribute('data-fit'),
+        width: box.width,
+        box: { left: box.left, right: box.right, top: box.top, bottom: box.bottom },
+        text: { left: Math.min(...all.map(r => r.left)), right: Math.max(...all.map(r => r.right)),
+                top: Math.min(...all.map(r => r.top)), bottom: Math.max(...all.map(r => r.bottom)) },
+        labelOverflowX: label.scrollWidth - label.clientWidth,
+        main: line(label.querySelector('.move-main')),
+        sub: line(label.querySelector('.move-sub')),
+    };
+})"""
+
+
+def measure(page):
+    page.wait_for_function("document.querySelectorAll('.move-label[data-fit]').length"
+                           " === document.querySelectorAll('.move-label').length")
+    return page.evaluate(MEASURE)
+
+
+def check_label(m):
+    """Every rule a label must meet. Returns a list of problems (empty = fine)."""
+    problems = []
+    name, box, text, w = m["name"], m["box"], m["text"], m["width"]
+    if not m["fitted"]:
+        problems.append("never fitted")
+    if text["left"] < box["left"] + MARGIN:
+        problems.append(f"text sticks out {box['left'] + MARGIN - text['left']:.1f}px on the left")
+    if text["right"] > box["right"] - MARGIN:
+        problems.append(f"text sticks out {text['right'] - box['right'] + MARGIN:.1f}px on the right")
+    if text["bottom"] > box["bottom"] - MARGIN:
+        problems.append(f"text sticks out {text['bottom'] - box['bottom'] + MARGIN:.1f}px at the bottom")
+    if m["labelOverflowX"] > 0 or m["main"]["overflowX"] > 0 or (m["sub"] and m["sub"]["overflowX"] > 0):
+        problems.append("a line is wider than the label")
+    if text["bottom"] - text["top"] > 0.36 * w:
+        problems.append(f"covers {100 * (text['bottom'] - text['top']) / w:.0f}% of the video's height")
+
+    main, sub = m["main"], m["sub"]
+    cq = w / 100
+    if not 4.5 * cq - 0.2 <= main["size"] <= 10.5 * cq + 0.2:
+        problems.append(f"name size {main['size'] / cq:.2f}cqw is outside 4.5-10.5")
+    if main["lines"] > 2 and main["size"] > 4.5 * cq + 0.2:
+        problems.append(f"name is {main['lines']} lines but could still shrink")
+    if main["lines"] > 4:
+        problems.append(f"name is {main['lines']} lines")
+    if "Noto Sans" not in main["family"]:
+        problems.append(f"font is {main['family']}")
+    if sub:
+        if sub["size"] > 0.7 * main["size"] + 0.2:
+            problems.append(f"bracket line ({sub['size']:.1f}px) not smaller than name ({main['size']:.1f}px)")
+        if sub["size"] < 3 * cq - 0.2:
+            problems.append(f"bracket line {sub['size'] / cq:.2f}cqw is below 3")
+        if sub["lines"] > 3:
+            problems.append(f"bracket line is {sub['lines']} lines")
+        if sub["top"] < main["bottom"] - 0.5:
+            problems.append("bracket line overlaps the name")
+    return [f"{name!r}: {p}" for p in problems]
+
+
+@pytest.mark.parametrize("viewport", list(VIEWPORTS))
+def test_labels_fit_inside_their_videos(label_page, browser, viewport):
+    context = browser.new_context(viewport=VIEWPORTS[viewport])
+    page = context.new_page()
+    page.goto(label_page)
+    labels = measure(page)
+    assert len(labels) == len(NAMES)  # every V2 move has a label
+    problems = [p for m in labels for p in check_label(m)]
+    context.close()
+    assert not problems, "\n".join(problems)
+
+
+def test_noto_sans_is_loaded_from_the_site(label_page, page):
+    font_requests = []
+    page.on("request", lambda r: font_requests.append(r.url) if ".woff2" in r.url else None)
+    page.goto(label_page)
+    measure(page)
+    assert page.evaluate("""document.fonts.check('700 20px "Noto Sans"')""")
+    assert font_requests and all("/fonts/noto-sans-700-" in u for u in font_requests)
+    assert all(u.startswith(label_page.split("/men/")[0]) for u in font_requests)  # no font service
+
+
+def by_name(labels):
+    return {m["name"]: m for m in labels}
+
+
+def test_short_names_stay_full_size_on_one_line(label_page, page):
+    page.goto(label_page)
+    labels = by_name(measure(page))
+    spear = labels["Spear"]
+    assert spear["main"]["lines"] == 1
+    assert spear["main"]["size"] == pytest.approx(10.5 * spear["width"] / 100, abs=0.2)
+    assert labels["Apron One Winged Angel(to floor)"]["main"]["lines"] == 1  # shrinks, doesn't wrap
+    assert labels["Avalanche Spanish Fly from the top rope to the outside"]["main"]["lines"] == 2
+
+
+def test_brackets_get_their_own_smaller_line(label_page, page):
+    page.goto(label_page)
+    labels = by_name(measure(page))
+    v = labels["V-Trigger(to trashcan)"]
+    assert v["sub"] is not None and v["sub"]["size"] < v["main"]["size"]
+    assert labels["Spear (2x) to floor"]["sub"] is None  # mid-name brackets stay inline
+    assert labels["(2x)"]["sub"] is None  # nothing before the brackets: not split
+
+
+def test_fit_holds_when_the_window_is_resized(label_page, browser):
+    """Sizes are in cqw, so a label fitted at desktop width still fits on a phone."""
+    context = browser.new_context(viewport=VIEWPORTS["desktop"])
+    page = context.new_page()
+    page.goto(label_page)
+    measure(page)
+    page.set_viewport_size(VIEWPORTS["small-phone"])
+    page.wait_for_timeout(100)
+    problems = [p for m in page.evaluate(MEASURE) for p in check_label(m)]
+    context.close()
+    assert not problems, "\n".join(problems)
+
+
+def test_labels_hidden_by_search_are_fitted_when_shown(label_page, page):
+    """A label hidden when fitting runs has no width to measure; it must be
+    fitted once search shows it again."""
+    page.goto(label_page)
+    measure(page)
+    page.evaluate("""() => document.querySelectorAll('.move-label').forEach(l => {
+        l.removeAttribute('data-fit');
+        l.querySelectorAll('span').forEach(s => s.removeAttribute('style'));
+    })""")
+    page.fill("#searchInput", "spear")  # hides most moves
+    page.evaluate("window.aemFitMoveLabels()")  # fits only the visible ones
+    assert page.locator(".move-label:not([data-fit])").count() > 0
+    page.fill("#searchInput", "")  # shows them all again
+    problems = [p for m in measure(page) for p in check_label(m)]
+    assert not problems, "\n".join(problems)

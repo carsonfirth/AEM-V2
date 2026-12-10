@@ -1,0 +1,39 @@
+{#
+  The home page (active wrestlers) and the Alumni page share this template.
+  Each wrestler is one .pfp card (styled after the AEW roster): picture, link
+  to their page, and the name over the bottom of the picture, with its real
+  capitals ("MJF", "Kyle O'Reilly").
+  site.js filters the tiles by alt text when the search box is used.
+#}
+{% extends "base.html" %}
+{% block description %}{% if page == "home" %}A compendium of wrestling moves from the stars of All Elite Wrestling. Video catalogue of finishers, signature moves, submissions, and tag team moves featuring AEW wrestlers.{% else %}Alumni of All Elite Wrestling: a video catalogue of finishers, signature moves, submissions, and tag team moves.{% endif %}{% endblock %}
+{% block nav %}
+{% if page == "home" %}
+		<a class="navitem" href="{{ root }}alumni.html">Alumni</a>
+{% else %}
+		<a class="navitem" href="{{ root }}">Main</a>
+{% endif %}
+		<a class="navitem" href="#men">Men</a>
+		<a class="navitem" href="#women">Women</a>
+{% endblock %}
+{% macro tiles(people) %}
+{% for w in people %}
+		<div class="pfp"{% if admin %} data-wrestler-id="{{ w.id }}"{% endif %}>
+			<a href="{{ root }}{{ w.path|urlpath }}/"><img src="{{ w.picture }}" width="190" height="190" loading="lazy" alt="{{ w.alt }}" /></a>
+			<div class="nameplate">{{ w.name }}</div>
+		</div>
+{% endfor %}
+{% endmacro %}
+{% block content %}
+	<section class="rosterset" aria-labelledby="men">
+	<h2 id="men" class="textheading">Men</h2>
+	<div class="profile">
+{{ tiles(men) }}	</div>
+	</section>
+	<section class="rosterset" aria-labelledby="women">
+	<h2 id="women" class="textheading">Women</h2>
+	<div class="profile">
+{{ tiles(women) }}	</div>
+	</section>
+	<p class="empty nomatch" hidden>No wrestlers match your search.</p>
+{% endblock %}

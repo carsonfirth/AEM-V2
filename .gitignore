@@ -1,4 +1,3 @@
-tignore
 # Compiled source #
 ###################
 *.com
@@ -44,3 +43,29 @@ pfplanding/
 reactiongifs/
 scripts/
 
+
+# V2 local working files
+.venv/
+migration-out/
+build/
+__pycache__/
+.pytest_cache/
+local-site/
+
+# Private notes, guides and demo videos (kept locally, never published)
+notes/
+CLAUDE.local.md
+
+# Deployment config and secrets: account ids, stack names, the admin URL prefix
+samconfig.toml
+.aws-sam/
+.env
+.env.*
+*.pem
+*.key
+
+# Playwright output
+test-results/
+
+# Editable-install metadata (pip install -e .)
+*.egg-info/

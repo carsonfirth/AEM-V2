@@ -1,0 +1,537 @@
+"""End-to-end tests of the admin editor in a real (headless) browser.
+
+The dev server (src/aem/devserver.py) runs the real API against a temporary
+folder, so these exercise admin.js, the API, rendering and storage together.
+
+Needs Playwright:  pip install -r requirements-dev.txt && playwright install chromium
+Skipped automatically when Playwright isn't installed.
+"""
+
+import json
+import re
+import threading
+
+import pytest
+
+pytest.importorskip("playwright")
+from playwright.sync_api import expect  # noqa: E402
+
+from aem.devserver import ADMIN_PREFIX, Server, build_app, make_handler  # noqa: E402
+from aem.storage import _site_bytes  # noqa: E402
+
+MB = 1024 * 1024
+
+
+def mp4(size=4000, brand=b"isom"):
+    head = b"\x00\x00\x00\x18ftyp" + brand + b"\x00\x00\x02\x00isomiso2"
+    return head + b"\x00" * (size - len(head))
+
+
+@pytest.fixture
+def server(site, tmp_path):
+    data = tmp_path / "site.json"
+    data.write_bytes(_site_bytes(site))
+    app = build_app(tmp_path / "bucket", data)
+    httpd = Server(("127.0.0.1", 0), make_handler(app, []))
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{httpd.server_port}"
+    yield base, app
+    httpd.shutdown()
+
+
+@pytest.fixture
+def admin(server, page):
+    base, app = server
+    page.goto(f"{base}/{ADMIN_PREFIX}/")
+    expect(page.locator(".aem-toolbar")).to_contain_text("local@dev")
+    return page, base, app
+
+
+def dialog(page):
+    return page.locator(".aem-dialog")
+
+
+def test_public_page_has_no_admin_tools(server, page):
+    base, _ = server
+    page.goto(base + "/")
+    expect(page.locator(".pfp")).to_have_count(3)  # Willow is alumni
+    assert page.locator(".aem-toolbar").count() == 0
+    assert "admin.js" not in page.content() and ADMIN_PREFIX not in page.content()
+
+
+def test_edit_toggle_shows_hover_menus(admin):
+    page, _, _ = admin
+    tile = page.locator(".pfp", has_text="AARON SOLO")
+    expect(tile.locator(".aem-menu-btn")).to_be_hidden()
+    page.click("#aem-edit-toggle")
+    tile.hover()
+    tile.locator(".aem-menu-btn").click()
+    menu = tile.locator(".aem-menu")
+    for label in ["Rename", "Change picture", "Move to Women", "Move to Alumni", "Remove…"]:
+        expect(menu.get_by_role("button", name=label, exact=True)).to_be_visible()
+
+
+def test_add_wrestler_with_placeholder(admin):
+    page, base, _ = admin
+    page.click("text=Add wrestler")
+    d = dialog(page)
+    d.locator("input[type=text]").fill("Zed Newman")
+    d.get_by_label("Placeholder for now").check()
+    d.get_by_role("button", name="Add wrestler").click()
+    page.wait_for_url(f"**/{ADMIN_PREFIX}/men/Zed%20Newman/")
+    page.goto(base + "/")
+    expect(page.locator(".pfp", has_text="ZED NEWMAN")).to_be_visible()
+
+
+def test_duplicate_name_error_is_shown_in_full(admin):
+    page, _, _ = admin
+    page.click("text=Add wrestler")
+    d = dialog(page)
+    d.locator("input[type=text]").fill("aaron solo")
+    expect(d.locator(".aem-warn")).to_contain_text("Already on the site: Aaron Solo")
+    d.get_by_label("Placeholder for now").check()
+    d.get_by_role("button", name="Add wrestler").click()
+    expect(d.locator(".aem-error")).to_contain_text("Error code: name_taken (HTTP 409)")
+
+
+def test_remove_needs_typed_name_then_restore(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("text=Aaron Solo ▾")
+    page.click(".aem-menu >> text=Remove…")
+    d = dialog(page)
+    go = d.get_by_role("button", name="Remove wrestler")
+    expect(go).to_be_disabled()
+    d.locator("input").fill("aaron solo")
+    expect(go).to_be_disabled()
+    d.locator("input").fill("Aaron Solo")
+    go.click()
+    page.wait_for_url(f"**/{ADMIN_PREFIX}/")
+    expect(page.locator(".pfp", has_text="AARON SOLO")).to_have_count(0)
+
+    page.click("text=More ▾")
+    page.click(".aem-menu >> text=Restore wrestler")
+    d = dialog(page)
+    expect(d).to_contain_text("30 days left")
+    d.get_by_role("button", name="Restore").click()
+    page.wait_for_url(f"**/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+
+
+def test_add_v2_move_with_upload_shows_overlay(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.locator("input[type=file]").set_input_files(
+        files=[{"name": "Aaron Solo - Rope Choke.mp4", "mimeType": "video/mp4", "buffer": mp4()}])
+    expect(d.get_by_label("Move name")).to_have_value("Rope Choke")  # prefilled from file name
+    d.get_by_role("button", name="Add move").click()
+    expect(d.locator(".aem-added")).to_contain_text("Added 'Rope Choke'")  # opened again
+    d.get_by_role("button", name="Close").click()  # closing reloads to show it
+    expect(page.locator(".move-label", has_text="Rope Choke")).to_be_visible(timeout=10000)
+
+
+def test_add_move_reopens_with_same_type_for_the_next_one(admin):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.get_by_role("button", name="Add move", exact=True).click()
+    d = dialog(page)
+    d.get_by_label("V1: name is already in the video").check()
+    for i, move in enumerate(["Spear", "Lariat", "Suplex"], start=1):
+        d.locator("input[type=file]").set_input_files(
+            files=[{"name": f"Aaron Solo - {move}.mp4", "mimeType": "video/mp4", "buffer": mp4()}])
+        d.get_by_role("button", name="Add move").click()
+        expect(d.locator(".aem-added")).to_contain_text(f"Added '{move}'")
+        if i > 1:
+            expect(d.locator(".aem-added")).to_contain_text(f"({i} moves so far)")
+        # a fresh window: same Type, empty file and name, the default category
+        expect(d.get_by_label("V1: name is already in the video")).to_be_checked()
+        expect(d.get_by_label("Move name")).to_have_value("")
+        expect(d.locator("input[type=file]")).to_have_value("")
+        expect(d.locator("input[type=file]")).to_be_focused()
+    assert page.locator(".video").count() == 2  # no reload yet: the page still shows the old list
+    site, _ = app.store.load_site()
+    added = [m for m in site.wrestler("w_aaron").moves if m.name in ("Spear", "Lariat", "Suplex")]
+    assert [m.version for m in added] == [1, 1, 1]  # each saved straight away
+    d.get_by_role("button", name="Cancel").click()
+    expect(page.locator(".video")).to_have_count(5)  # reloaded once, showing all three
+
+
+def test_closing_add_move_without_adding_does_not_reload(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.evaluate("window.notReloaded = true")
+    page.get_by_role("button", name="Add move", exact=True).click()
+    dialog(page).get_by_role("button", name="Close").click()
+    page.wait_for_timeout(500)
+    assert page.evaluate("window.notReloaded === true")
+
+
+@pytest.mark.parametrize("name,data,expected", [
+    ("big.mp4", mp4(3 * MB), "the limit is 2.00 MB"),
+    ("renamed.mp4", mp4(brand=b"qt  "), "Error code: not_mp4"),
+])
+def test_bad_video_errors_are_explicit(admin, name, data, expected):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.locator("input[type=file]").set_input_files(
+        files=[{"name": name, "mimeType": "video/mp4", "buffer": data}])
+    d.get_by_role("button", name="Add move").click()
+    expect(d.locator(".aem-error")).to_contain_text(expected)
+
+
+def test_team_category_offers_teams_and_new_team(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.get_by_label("Category").select_option(label="Tag Team Moves (tag team)")
+    team = d.get_by_label("Team", exact=True)
+    expect(team.locator("option")).to_have_text(["Private Party", "New team…"])
+    team.select_option(label="New team…")
+    expect(d.get_by_label("Team name")).to_be_visible()
+
+
+def test_v1_move_rename_is_explained(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("#aem-edit-toggle")
+    video = page.locator(".video").first
+    video.hover()
+    video.locator(".aem-menu-btn").click()
+    video.locator(".aem-menu >> text=Rename").click()
+    expect(dialog(page)).to_contain_text("V1 video")
+
+
+def test_change_from_an_older_page_keeps_both_changes(admin):
+    page, _, app = admin
+    site, version = app.store.load_site()  # someone else saves after the page loaded
+    site.wrestler("w_marq").status = "alumni"
+    app.store.save_site(site, version)
+    page.click("#aem-edit-toggle")
+    tile = page.locator(".pfp", has_text="AARON SOLO")
+    tile.hover()
+    tile.locator(".aem-menu-btn").click()
+    tile.locator(".aem-menu >> text=Move to Alumni").click()
+    dialog(page).get_by_role("button", name="Yes").click()
+    expect(page.locator(".pfp", has_text="AARON SOLO")).to_have_count(0)  # reloaded
+    site, _ = app.store.load_site()
+    assert site.wrestler("w_aaron").status == site.wrestler("w_marq").status == "alumni"
+
+
+def test_manage_categories_add_and_refused_remove(admin):
+    page, _, _ = admin
+    page.click("text=More ▾")
+    page.click(".aem-menu >> text=Manage categories")
+    d = dialog(page)
+    page.once("dialog", lambda dlg: dlg.accept())  # the browser confirm()
+    d.locator("li", has_text=re.compile(r"^Finishers")).get_by_role("button", name="Remove").click()
+    expect(d.locator(".aem-error")).to_contain_text("category_in_use")
+    expect(d.locator(".aem-error")).to_contain_text("usedBy: Aaron Solo, Isiah Kassidy")
+
+
+def test_access_dialog_explains_missing_cognito(admin):
+    page, _, _ = admin
+    page.click("text=More ▾")
+    page.click(".aem-menu >> text=Admin access")
+    expect(dialog(page).locator(".aem-error")).to_contain_text("not_configured")
+
+
+def test_admin_settings_include_root(admin):
+    page, _, _ = admin
+    settings = json.loads(page.locator("#aem-admin-settings").text_content())
+    assert settings["root"] == f"/{ADMIN_PREFIX}/"
+
+
+def test_search_hides_empty_sections_and_says_no_match(server, page):
+    base, _ = server
+    page.goto(base + "/men/Aaron%20Solo/")
+    page.fill("#searchInput", "corkscrew")
+    expect(page.locator(".moveset", has_text="Signature Moves")).to_be_visible()
+    expect(page.locator(".moveset", has_text="Finishers")).to_be_hidden()
+    page.fill("#searchInput", "zzz")
+    expect(page.locator(".nomatch")).to_be_visible()
+    page.fill("#searchInput", "")
+    expect(page.locator(".moveset")).to_have_count(2)
+    expect(page.locator(".nomatch")).to_be_hidden()
+
+
+def test_dialog_keeps_keyboard_focus_and_returns_it(admin):
+    page, _, _ = admin
+    opener = page.get_by_role("button", name="Add wrestler", exact=True)
+    opener.focus()
+    page.keyboard.press("Enter")
+    for _ in range(30):
+        page.keyboard.press("Tab")
+        assert page.evaluate("() => !!document.activeElement.closest('.aem-dialog')")
+    page.keyboard.press("Escape")
+    expect(opener).to_be_focused()
+
+
+def test_toolbar_never_covers_the_page_on_phones(server, browser):
+    base, _ = server
+    ctx = browser.new_context(viewport={"width": 390, "height": 700})
+    p = ctx.new_page()
+    p.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    expect(p.locator(".aem-toolbar")).to_be_visible()
+    bar_h = p.evaluate("() => document.querySelector('.aem-toolbar').offsetHeight")
+    pad = p.evaluate("() => parseInt(getComputedStyle(document.body).paddingBottom)")
+    assert pad >= bar_h
+    ctx.close()
+
+
+def test_sticky_nav_stays_above_videos(server, page):
+    base, _ = server
+    page.goto(base + "/men/Aaron%20Solo/")
+    page.mouse.wheel(0, 2000)
+    page.wait_for_timeout(300)
+    nav = page.locator("#navbar")
+    expect(nav).to_have_class(re.compile("sticky"))
+    box = nav.bounding_box()
+    top = page.evaluate("([x, y]) => document.elementFromPoint(x, y).closest('#navbar') !== null",
+                        [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2])
+    assert top
+
+
+def test_reduced_motion_means_no_autoplay_and_tap_to_play(server, browser):
+    base, _ = server
+    ctx = browser.new_context(reduced_motion="reduce")
+    p = ctx.new_page()
+    p.goto(base + "/men/Aaron%20Solo/")
+    box = p.locator(".video").first
+    expect(box).to_have_class(re.compile("tap-to-play"))
+    expect(box).to_have_attribute("role", "button")
+    assert p.evaluate("() => [...document.querySelectorAll('video')].every(v => !v.autoplay)")
+    expect(box).to_have_attribute("aria-label", re.compile("^Play "))
+    ctx.close()
+
+
+def test_videos_autoplay_normally(server, page):
+    base, _ = server
+    page.goto(base + "/men/Aaron%20Solo/")
+    expect(page.locator(".video").first).not_to_have_class(re.compile("tap-to-play"))
+    assert page.evaluate("() => document.querySelector('video').autoplay")
+
+
+def test_roster_suggestion_keeps_capitals(admin):
+    page, _, app = admin
+    app.store.put_bytes("roster/roster.json", json.dumps({"entries": [
+        {"name": "MJF", "section": "men", "image": "roster/img/m.jpg", "hash": "hm"}]}).encode(),
+        "application/json", "no-store")
+    page.get_by_role("button", name="Add wrestler", exact=True).click()
+    d = dialog(page)
+    d.locator("input[type=text]").fill("MFJ")
+    d.locator(".aem-chip", has_text="MJF").click()
+    expect(d.locator("input[type=text]")).to_have_value("MJF")
+    expect(d.locator(".aem-ok")).to_contain_text("On the AEW roster as MJF")
+
+
+# ---- roster download and Picture review -----------------------------------------------
+
+def fake_roster_scrape(fail=False):
+    """Stands in for the AEW download: a short "running" phase, then either a
+    roster with a new photo of Aaron Solo, or a recorded failure."""
+    import io
+    import time
+    from PIL import Image
+    from aem.roster_scrape import _write_status
+
+    def scrape(store):
+        _write_status(store, state="running", startedAt="2026-12-10T12:00:00Z")
+        time.sleep(1)
+        if fail:
+            _write_status(store, state="failed", startedAt="2026-12-10T12:00:00Z",
+                          finishedAt="2026-12-10T12:00:01Z", code="roster_page_changed",
+                          error="The AEW roster page has no __NUXT_DATA__ block any more.")
+            raise RuntimeError("failed")
+        buf = io.BytesIO()
+        Image.new("RGB", (400, 400), (200, 30, 30)).save(buf, "JPEG")
+        store.put_bytes("roster/img/new.jpg", buf.getvalue(), "image/jpeg", "no-store")
+        store.put_bytes("roster/roster.json", json.dumps({
+            "scrapedAt": "2026-12-10T12:00:01Z", "source": "test", "entries": [
+                {"name": "Aaron Solo", "section": "men", "image": "roster/img/new.jpg",
+                 "hash": "h-new", "imageUrl": "x"}]}).encode(), "application/json", "no-store")
+        _write_status(store, state="done", startedAt="2026-12-10T12:00:00Z",
+                      finishedAt="2026-12-10T12:00:01Z", entries=1)
+    return scrape
+
+
+@pytest.fixture(params=[False, True], ids=["works", "fails"])
+def roster_admin(request, site, tmp_path, page):
+    data = tmp_path / "site.json"
+    data.write_bytes(_site_bytes(site))
+    app = build_app(tmp_path / "bucket", data, scrape=fake_roster_scrape(fail=request.param))
+    httpd = Server(("127.0.0.1", 0), make_handler(app, []))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    page.goto(f"http://127.0.0.1:{httpd.server_port}/{ADMIN_PREFIX}/")
+    expect(page.locator(".aem-toolbar")).to_contain_text("local@dev")
+    yield page, request.param
+    httpd.shutdown()
+
+
+def test_download_roster_then_review_pictures(roster_admin):
+    page, fails = roster_admin
+    page.get_by_role("button", name="More").click()
+    page.get_by_role("button", name="Picture review").click()
+    d = dialog(page)
+    expect(d).to_contain_text("hasn't been downloaded yet")
+    d.get_by_role("button", name="Download roster again").click()
+    expect(d).to_contain_text("Downloading the AEW roster")  # the note, then the running state
+    if fails:  # the failure is shown in full once the background run ends
+        expect(d.locator(".aem-error-msg")).to_contain_text(
+            "The last roster download (2026-12-10 12:00 UTC) failed: The AEW roster page has no "
+            "__NUXT_DATA__", timeout=15000)
+        expect(d).to_contain_text("roster_page_changed")
+    else:  # refreshes by itself when done and offers the new photo
+        expect(d).to_contain_text("AEW roster downloaded 2026-12-10 12:00 UTC.", timeout=15000)
+        expect(d).to_contain_text("Aaron Solo (1 of 1)")
+        d.get_by_role("button", name="Use new").click()
+        expect(d).to_contain_text("All done")
+
+
+def test_change_picture_before_the_roster_is_downloaded_says_where_to_go(admin):
+    page, _, _ = admin
+    page.click("#aem-edit-toggle")
+    tile = page.locator(".pfp", has_text="Aaron Solo")
+    tile.hover()
+    tile.locator(".aem-menu-btn").click()
+    tile.get_by_role("button", name="Change picture").click()
+    d = dialog(page)
+    d.get_by_role("button", name="Check AEW site for a new picture").click()
+    expect(d.locator(".aem-error-msg")).to_contain_text("open More → Picture review")
+
+
+@pytest.mark.parametrize("choice", ["Replace the existing move", "Add as a duplicate"])
+def test_adding_a_move_with_an_existing_name_asks_first(admin, choice):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    uploads = []
+    page.on("request", lambda r: uploads.append(r.url) if "/local-upload/" in r.url else None)
+    page.get_by_role("button", name="Add move", exact=True).click()
+    d = dialog(page)
+    d.locator("input[type=file]").set_input_files(
+        files=[{"name": "Aaron Solo - Corkscrew Kick.mp4", "mimeType": "video/mp4", "buffer": mp4()}])
+    d.get_by_role("button", name="Add move").click()
+    question = d.locator(".aem-duplicate")
+    expect(question).to_contain_text(
+        "'Aaron Solo' already has a move called 'Corkscrew Kick' (V1, Signature Moves)")
+    expect(question.get_by_role("button", name="Replace the existing move")).to_be_focused()
+    question.get_by_role("button", name=choice).click()
+    verb = "Replaced" if choice.startswith("Replace") else "Added"
+    expect(d.locator(".aem-added")).to_contain_text(f"{verb} 'Corkscrew Kick'")
+    assert len(uploads) == 1  # the answer reused the upload
+    site, _ = app.store.load_site()
+    names = [m.name for m in site.wrestler("w_aaron").moves]
+    assert names.count("Corkscrew Kick") == (1 if verb == "Replaced" else 2)
+
+
+def test_changing_the_name_clears_the_duplicate_question(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.get_by_role("button", name="Add move", exact=True).click()
+    d = dialog(page)
+    d.locator("input[type=file]").set_input_files(
+        files=[{"name": "Aaron Solo - Corkscrew Kick.mp4", "mimeType": "video/mp4", "buffer": mp4()}])
+    d.get_by_role("button", name="Add move").click()
+    expect(d.locator(".aem-duplicate")).to_be_visible()
+    d.get_by_label("Move name").fill("Corkscrew Kick 2")
+    expect(d.locator(".aem-duplicate")).to_have_count(0)
+    d.get_by_role("button", name="Add move").click()
+    expect(d.locator(".aem-added")).to_contain_text("Added 'Corkscrew Kick 2'")
+
+
+
+# ---- toolbar and edit buttons ---------------------------------------------------------
+
+def test_mode_button_says_which_mode_it_switches_to(admin):
+    page, _, _ = admin
+    toggle = page.locator("#aem-edit-toggle")
+    expect(toggle).to_have_accessible_name("Edit Mode")
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+    toggle.click()
+    expect(toggle).to_have_accessible_name("View Mode")
+    expect(toggle).to_have_attribute("aria-pressed", "true")
+    toggle.click()
+    expect(toggle).to_have_accessible_name("Edit Mode")
+
+
+def test_add_wrestler_only_on_home_and_alumni(admin):
+    page, base, _ = admin
+    for path in ["", "alumni.html"]:
+        page.goto(f"{base}/{ADMIN_PREFIX}/{path}")
+        expect(page.get_by_role("button", name="Add wrestler", exact=True)).to_be_visible()
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    expect(page.get_by_role("button", name="Add move", exact=True)).to_be_visible()
+    expect(page.get_by_role("button", name="Add wrestler", exact=True)).to_have_count(0)
+
+
+@pytest.mark.parametrize("path, width", [("", 1280), ("men/Isiah%20Kassidy/", 1280),
+                                         ("men/Isiah%20Kassidy/", 390)])
+def test_toolbar_buttons_are_all_the_same_height(admin, path, width):
+    page, base, _ = admin
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(f"{base}/{ADMIN_PREFIX}/{path}")
+    expect(page.locator(".aem-toolbar")).to_contain_text("local@dev")
+    heights = page.evaluate("""[...document.querySelectorAll(
+        '.aem-toolbar > button, .aem-toolbar > .aem-hover > button')]
+        .map(b => b.getBoundingClientRect().height)""")
+    assert len(heights) >= 4 and len(set(heights)) == 1, heights
+
+
+def test_buttons_have_emoji_but_plain_names(admin):
+    page, base, _ = admin
+    page.click("#aem-edit-toggle")
+    tile = page.locator(".pfp", has_text="Aaron Solo")
+    tile.locator(".aem-menu-btn").click()
+    picture = tile.get_by_role("button", name="Change picture", exact=True)
+    expect(picture.locator(".aem-ico")).to_have_text("🖼️")
+    expect(picture.locator(".aem-ico")).to_have_attribute("aria-hidden", "true")
+    expect(tile.get_by_role("button", name="Aliases", exact=True)).to_be_visible()
+    expect(page.get_by_role("button", name="Add wrestler", exact=True).locator(".aem-ico")).to_have_text("🤼")
+
+
+def test_edit_mode_shows_every_edit_button_without_hovering(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    buttons = page.locator(".aem-menu-btn")
+    assert buttons.count() >= 4  # headings, team heading, videos
+    for i in range(buttons.count()):
+        expect(buttons.nth(i)).to_be_hidden()  # View Mode: none
+    page.click("#aem-edit-toggle")
+    page.mouse.move(0, 0)  # hovering nothing
+    for i in range(buttons.count()):
+        expect(buttons.nth(i)).to_be_visible()
+        assert buttons.nth(i).evaluate("b => getComputedStyle(b.parentNode).opacity") == "1"
+
+
+def test_heading_edit_button_sits_next_to_the_heading_text(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    page.click("#aem-edit-toggle")
+    for sel in ["h2.textheading", "h3.teamheading"]:
+        heading = page.locator(sel).first
+        text_right = heading.evaluate("""h => { const r = document.createRange();
+            r.selectNodeContents(h.firstChild); return r.getBoundingClientRect().right; }""")
+        box = heading.locator(".aem-menu-btn").bounding_box()
+        assert 0 < box["x"] - text_right < 30, (sel, box["x"], text_right)  # just after the text
+        hbox = heading.bounding_box()
+        mid_text = heading.evaluate("""h => { const r = document.createRange();
+            r.selectNodeContents(h.firstChild); const b = r.getBoundingClientRect();
+            return (b.left + b.right) / 2; }""")
+        assert abs(mid_text - (hbox["x"] + hbox["width"] / 2)) < 2  # text still centred
+
+
+def test_an_open_heading_menu_is_above_the_video_buttons(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    page.click("#aem-edit-toggle")
+    heading = page.locator("h2.textheading").first
+    heading.locator(".aem-menu-btn").click()
+    item = heading.get_by_role("button", name="Manage categories")
+    box = item.bounding_box()
+    top = page.evaluate("([x, y]) => document.elementFromPoint(x, y).closest('button').textContent",
+                        [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2])
+    assert top.endswith("Manage categories")

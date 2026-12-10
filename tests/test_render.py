@@ -1,0 +1,260 @@
+"""Rendering: valid, deterministic HTML that matches the golden snapshots.
+
+Golden files live in tests/golden/. After an intentional template change,
+regenerate them with:  UPDATE_GOLDEN=1 pytest tests/test_render.py
+and review the diff in git before committing.
+"""
+
+import os
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+
+from aem import ops
+from aem.render import (RenderConfig, expected_page_keys, page_keys_for_paths,
+                        render_pages, render_roster_page, render_wrestler_page)
+
+GOLDEN = Path(__file__).parent / "golden"
+CFG = RenderConfig(site_url="https://example.test", admin_prefix="_secret123",
+                   admin_settings={"apiBase": "/api"})
+VOID = {"meta", "link", "img", "br", "hr", "input", "source"}
+
+
+class BalanceChecker(HTMLParser):
+    """Fails on unclosed or stray tags, the V1 bug of extra </div>s."""
+
+    def __init__(self):
+        super().__init__()
+        self.stack, self.errors = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID:
+            self.stack.append(tag)
+        if len(attrs) != len({a for a, _ in attrs}):
+            self.errors.append(f"duplicate attribute on <{tag}>")
+        for name, value in attrs:
+            if name == "id" and value and " " in value:
+                self.errors.append(f"id with a space: {value!r}")
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            self.errors.append(f"unexpected </{tag}> (open: {self.stack[-3:]})")
+        else:
+            self.stack.pop()
+
+
+def assert_balanced(html: str):
+    checker = BalanceChecker()
+    checker.feed(html)
+    assert checker.errors == []
+    assert checker.stack == [], f"unclosed tags: {checker.stack}"
+
+
+def pages_by_key(site, ids=None):
+    return {p.key: p for p in render_pages(site, CFG, ids)}
+
+
+# ---- page set --------------------------------------------------------------------
+
+def test_full_render_produces_public_and_admin_copies(site):
+    keys = set(pages_by_key(site))
+    for prefix in ("", "_secret123/"):
+        assert f"{prefix}index.html" in keys
+        assert f"{prefix}alumni.html" in keys
+        assert f"{prefix}men/Aaron Solo/index.html" in keys
+        assert f"{prefix}women/Willow Nightingale/index.html" in keys
+    assert {"sitemap.xml", "robots.txt"} <= keys
+    assert "_secret123/sitemap.xml" not in keys
+
+
+def test_partial_render_only_named_wrestlers(site):
+    keys = set(pages_by_key(site, {"w_aaron"}))
+    assert "men/Aaron Solo/index.html" in keys
+    assert "men/Marq Quen/index.html" not in keys
+    assert "index.html" in keys  # shared pages always re-render
+
+
+def test_every_page_is_balanced_html(site):
+    ops.rename_wrestler(site, "w_aaron", "Aaron Renamed")  # adds a redirect page
+    for page in render_pages(site, CFG):
+        if page.key.endswith(".html"):
+            assert_balanced(page.body.decode())
+
+
+def test_render_is_deterministic(site):
+    a = [(p.key, p.body) for p in render_pages(site, CFG)]
+    b = [(p.key, p.body) for p in render_pages(site, CFG)]
+    assert a == b
+
+
+def test_cache_headers(site):
+    pages = pages_by_key(site)
+    assert pages["index.html"].cache_control == "public, max-age=60"
+    assert pages["_secret123/index.html"].cache_control == "no-store"
+    assert pages["index.html"].content_type.startswith("text/html")
+
+
+# ---- public vs admin --------------------------------------------------------------
+
+def test_public_pages_have_analytics_and_no_admin_traces(site):
+    html = pages_by_key(site)["men/Aaron Solo/index.html"].body.decode()
+    assert "G-45DZXZZWFM" in html
+    assert "data-move-id" not in html and "admin.js" not in html and "_secret123" not in html
+    assert '<link rel="canonical" href="https://example.test/men/Aaron%20Solo/"' in html
+
+
+def test_admin_pages_are_hidden_and_editable(site):
+    html = pages_by_key(site)["_secret123/men/Aaron Solo/index.html"].body.decode()
+    assert "googletagmanager" not in html
+    assert '<meta name="robots" content="noindex, nofollow" />' in html
+    assert 'data-move-id="m_a1"' in html and 'data-owner-kind="wrestler"' in html
+    assert '<script src="/_secret123/admin/admin.js"></script>' in html
+    assert '<a href="/_secret123/">' in html  # admin links stay inside admin
+
+
+def test_robots_and_sitemap_never_mention_admin(site):
+    pages = pages_by_key(site)
+    for key in ("robots.txt", "sitemap.xml"):
+        assert b"_secret123" not in pages[key].body
+    sitemap = pages["sitemap.xml"].body.decode()
+    assert "<loc>https://example.test/men/Aaron%20Solo/</loc>" in sitemap
+
+
+# ---- content rules ------------------------------------------------------------------
+
+def test_special_characters_are_escaped(site):
+    html = render_wrestler_page(site, site.wrestler("w_isiah"), CFG)
+    assert "Gin &amp; Juice" in html
+    willow = render_wrestler_page(site, site.wrestler("w_willow"), CFG)
+    assert "Doctor Bomb #2 &#39;Topé&#39;" in willow
+
+
+def test_empty_categories_are_hidden(site):
+    html = render_wrestler_page(site, site.wrestler("w_aaron"), CFG)
+    assert 'href="#finishers"' in html and 'href="#signature-moves"' in html
+    assert "Submissions" not in html and "Tag Team Moves" not in html
+
+
+def test_team_moves_show_on_every_member_page(site):
+    for wid in ("w_isiah", "w_marq"):
+        html = render_wrestler_page(site, site.wrestler(wid), CFG)
+        assert '<h3 class="teamheading">Private Party</h3>' in html
+        assert 'aria-label="Silly String"' in html
+    assert "Silly String" not in render_wrestler_page(site, site.wrestler("w_aaron"), CFG)
+
+
+def test_v2_moves_get_a_text_overlay_v1_do_not(site):
+    willow = render_wrestler_page(site, site.wrestler("w_willow"), CFG)
+    assert '<div class="move-label" aria-hidden="true"><span class="move-main">Doctor Bomb #2 &#39;Topé&#39;</span></div>' in willow
+    assert 'class="video v2"' in willow
+    aaron = render_wrestler_page(site, site.wrestler("w_aaron"), CFG)
+    assert "move-label" not in aaron
+
+
+def test_videos_lazy_load(site):
+    html = render_wrestler_page(site, site.wrestler("w_aaron"), CFG)
+    assert 'preload="none"' in html and "data-src=" in html and " src=\"/media" not in html
+
+
+def test_roster_pages_sorted_and_split_by_status(site):
+    ops.add_wrestler(site, "abel", "men")
+    ops.add_wrestler(site, "Ángel", "men")
+    home = render_roster_page(site, CFG, "active")
+    plate = '<div class="nameplate">{}</div>'.format
+    assert home.index(plate("Aaron Solo")) < home.index(plate("abel")) < home.index(plate("Ángel"))
+    assert "abel" in home and "ABEL" not in home  # capitals exactly as typed
+    assert plate("Willow Nightingale") not in home
+    alumni = render_roster_page(site, CFG, "alumni")
+    assert plate("Willow Nightingale") in alumni and plate("Aaron Solo") not in alumni
+    assert 'alt="Willow Nightingale (Willow)"' in alumni  # alias is searchable
+
+
+def test_placeholder_when_no_picture(site):
+    home = render_roster_page(site, CFG, "active")
+    assert 'src="/placeholder.jpg"' in home  # Isiah has no picture
+    assert 'src="/media/aa.jpg"' in home
+
+
+# ---- redirects and deletions ------------------------------------------------------
+
+def test_redirect_pages_point_at_new_address(site):
+    ops.rename_wrestler(site, "w_aaron", "Aaron Renamed")
+    pages = pages_by_key(site)
+    old = pages["men/Aaron Solo/index.html"].body.decode()
+    assert 'url=/men/Aaron%20Renamed/' in old
+    admin_old = pages["_secret123/men/Aaron Solo/index.html"].body.decode()
+    assert 'url=/_secret123/men/Aaron%20Renamed/' in admin_old
+
+
+def test_live_page_wins_over_another_wrestlers_redirect(site):
+    site.wrestler("w_marq").redirects.append("men/Aaron Solo")  # corrupt-ish data
+    page = pages_by_key(site)["men/Aaron Solo/index.html"].body.decode()
+    assert "Moved" not in page
+
+
+def test_deletion_keys_cover_both_copies():
+    assert page_keys_for_paths(["men/X"], CFG) == ["men/X/index.html", "_secret123/men/X/index.html"]
+
+
+def test_expected_keys_match_full_render(site):
+    assert expected_page_keys(site, CFG) == set(pages_by_key(site))
+
+
+# ---- golden snapshots ---------------------------------------------------------------
+
+@pytest.mark.parametrize("key", [
+    "index.html",
+    "alumni.html",
+    "men/Isiah Kassidy/index.html",
+    "women/Willow Nightingale/index.html",
+    "_secret123/men/Isiah Kassidy/index.html",
+    "sitemap.xml",
+])
+def test_golden(site, key):
+    body = pages_by_key(site)[key].body.decode()
+    golden = GOLDEN / (key.replace("/", "__"))
+    if os.environ.get("UPDATE_GOLDEN") or not golden.exists():
+        golden.parent.mkdir(exist_ok=True)
+        golden.write_text(body, encoding="utf-8", newline="\n")
+    assert body == golden.read_text(encoding="utf-8")
+
+
+def test_admin_settings_json_is_parseable_and_cannot_break_out(site):
+    import json as _json
+    import re
+    cfg = RenderConfig(admin_prefix="_secret123", admin_settings={"x": "</script><b>"})
+    html = render_wrestler_page(site, site.wrestler("w_aaron"), cfg, admin=True)
+    raw = re.search(r'<script id="aem-admin-settings" type="application/json">(.*?)</script>', html).group(1)
+    assert _json.loads(raw) == {"x": "</script><b>", "root": "/_secret123/"}
+    assert "</script><b>" not in raw
+
+
+@pytest.mark.parametrize("name, expected", [
+    ("Spear", ("Spear", None)),
+    ("Apron One Winged Angel (to floor)", ("Apron One Winged Angel", "(to floor)")),
+    ("  V-Trigger (to trashcan)  ", ("V-Trigger", "(to trashcan)")),
+    ("Spear (2x) to floor", ("Spear (2x) to floor", None)),  # mid-name: inline
+    ("(2x)", ("(2x)", None)),  # nothing before the brackets
+    ("Bomb (one (two))", ("Bomb", "(one (two))")),  # nested
+    ("Bomb (a) (b)", ("Bomb (a)", "(b)")),  # only the last group
+    ("Bomb two)", ("Bomb two)", None)),  # unbalanced: as typed
+])
+def test_split_move_label(name, expected):
+    from aem.render import split_move_label
+    assert split_move_label(name) == expected
+
+
+def test_v2_label_markup_with_bracket_line(site, cats):
+    from aem.model import Move
+    site.wrestlers[0].moves.append(
+        Move("m_a3", "Spear (to floor)", cats["Finishers"], 2, "media/" + "f" * 64 + ".mp4"))
+    html = render_wrestler_page(site, site.wrestlers[0], RenderConfig())
+    assert ('<div class="move-label has-sub" aria-hidden="true"><span class="move-main">Spear</span>'
+            '<span class="move-sub">(to floor)</span></div>') in html
+    assert 'aria-label="Spear (to floor)"' in html  # screen readers and search get the full name

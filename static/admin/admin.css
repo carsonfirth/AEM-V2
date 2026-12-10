@@ -1,0 +1,255 @@
+/*
+ * admin.css: styles for the admin editor (admin.js). Loaded only on the
+ * hidden admin copy of the site. Everything is prefixed "aem-" so it can't
+ * clash with the public styles in style.css.
+ */
+
+:root {
+	--aem-gold: #b19534;
+	--aem-bg: #161616;
+	--aem-panel: #222;
+	--aem-line: #444;
+	--aem-text: #eee;
+	--aem-danger: #d9534f;
+	--aem-ok: #5cb85c;
+}
+
+body.aem-admin {
+	padding-bottom: 64px; /* room for the toolbar; admin.js sets the exact height */
+}
+
+.aem-toolbar, .aem-dialog, .aem-menu, .aem-toast, .aem-hover {
+	font-family: sans-serif;
+	font-size: 14px;
+	color: var(--aem-text);
+}
+
+.aem-toolbar button, .aem-dialog button, .aem-menu button {
+	font: inherit;
+	color: var(--aem-text);
+	background: #333;
+	border: 1px solid var(--aem-line);
+	border-radius: 4px;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+.aem-toolbar button:hover, .aem-dialog button:hover, .aem-menu button:hover { border-color: var(--aem-gold); }
+.aem-toolbar button:disabled, .aem-dialog button:disabled { opacity: 0.5; cursor: default; }
+button.aem-primary { background: var(--aem-gold); color: #000; border-color: var(--aem-gold); font-weight: bold; }
+button.aem-danger { color: #fff; background: #5a1d1b; border-color: var(--aem-danger); }
+
+/* ---- toolbar ---- */
+/* Every toolbar button the same height, whatever is in it (text, emoji, ▾). */
+.aem-toolbar button {
+	box-sizing: border-box;
+	height: 34px;
+	line-height: 20px;
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+}
+.aem-toolbar .aem-hover { display: inline-flex; position: relative; }
+.aem-toolbar .aem-menu button { height: auto; display: flex; width: 100%; }
+
+.aem-toolbar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1000;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	background: var(--aem-bg);
+	border-top: 2px solid var(--aem-gold);
+}
+
+.aem-brand { color: var(--aem-gold); font-weight: bold; }
+.aem-user { color: #aaa; }
+.aem-grow { flex: 1; }
+
+/* ---- hover menus (edit mode only) ---- */
+.aem-editable { position: relative; }
+.aem-hover { display: none; }
+
+/* In Edit Mode every edit button is shown (no need to hover to find them). */
+body.aem-editing .aem-editable > .aem-hover {
+	display: block;
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	z-index: 20;
+}
+
+body.aem-editing .aem-editable { outline: 1px dashed rgba(177, 149, 52, 0.5); outline-offset: 2px; }
+
+/* An open menu goes above every other edit button on the page. */
+body.aem-editing .aem-editable > .aem-hover.aem-open { z-index: 60; }
+
+/* Category and team headings: the button sits just after the heading's text.
+   Its holder takes no width, so the text stays centred. */
+body.aem-editing .textheading.aem-editable > .aem-hover,
+body.aem-editing .teamheading.aem-editable > .aem-hover {
+	position: relative;
+	display: inline-block;
+	top: auto;
+	right: auto;
+	width: 0;
+	height: 1em;
+	vertical-align: middle;
+}
+
+.textheading.aem-editable > .aem-hover > .aem-menu-btn,
+.teamheading.aem-editable > .aem-hover > .aem-menu-btn {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	white-space: nowrap;
+	letter-spacing: normal;
+}
+
+.textheading.aem-editable > .aem-hover > .aem-menu,
+.teamheading.aem-editable > .aem-hover > .aem-menu {
+	left: 12px;
+	right: auto;
+	top: calc(50% + 16px);
+	font-size: 14px;
+	letter-spacing: normal;
+}
+
+.aem-ico { display: inline-block; margin-right: 6px; font-style: normal; }
+
+.aem-menu-btn {
+	font: bold 12px sans-serif;
+	background: rgba(0, 0, 0, 0.8);
+	color: var(--aem-gold);
+	border: 1px solid var(--aem-gold);
+	border-radius: 4px;
+	padding: 4px 8px;
+	cursor: pointer;
+}
+
+.aem-menu {
+	display: none;
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin-top: 4px;
+	min-width: 170px;
+	background: var(--aem-panel);
+	border: 1px solid var(--aem-gold);
+	border-radius: 4px;
+	padding: 4px;
+	z-index: 30;
+	text-align: left;
+	font-weight: normal;
+}
+
+.aem-menu-up { top: auto; bottom: 100%; margin-bottom: 4px; left: 0; right: auto; }
+.aem-open > .aem-menu { display: block; }
+.aem-menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; margin: 0; }
+.aem-menu button:hover { background: #333; }
+
+/* ---- dialogs ---- */
+.aem-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 2000;
+	background: rgba(0, 0, 0, 0.7);
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	overflow-y: auto;
+	padding: 5vh 12px;
+}
+
+.aem-dialog {
+	width: 100%;
+	max-width: 560px;
+	background: var(--aem-panel);
+	border: 2px solid var(--aem-gold);
+	border-radius: 6px;
+	padding: 16px 20px;
+	text-align: left;
+}
+
+.aem-dialog-title { display: flex; align-items: center; font-size: 18px; font-weight: bold; color: var(--aem-gold); margin-bottom: 12px; }
+.aem-dialog-title .aem-x { margin-left: auto; border: 0; background: transparent; font-size: 22px; padding: 0 6px; }
+.aem-busy { cursor: progress; }
+
+.aem-field { display: block; margin: 10px 0; }
+.aem-label { display: block; font-weight: bold; margin: 10px 0 4px; }
+.aem-hint { display: block; color: #aaa; font-size: 12px; margin-top: 3px; }
+.aem-note { background: #2c2a1c; border-left: 3px solid var(--aem-gold); padding: 6px 10px; }
+.aem-added { background: #1c2c1f; border-left: 3px solid #4caf50; padding: 6px 10px; margin: 0 0 10px; }
+
+.aem-dialog input[type=text], .aem-dialog input[type=email], .aem-dialog input[type=search],
+.aem-dialog select, .aem-dialog textarea, .aem-toolbar input {
+	box-sizing: border-box;
+	width: 100%;
+	font: inherit;
+	color: var(--aem-text);
+	background: #111;
+	border: 1px solid var(--aem-line);
+	border-radius: 4px;
+	padding: 6px 8px;
+}
+
+.aem-row { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+.aem-row input, .aem-row select { flex: 1; width: auto; }
+.aem-radios label { display: block; margin: 3px 0; }
+.aem-subform { border-left: 2px solid var(--aem-line); padding-left: 10px; margin-left: 4px; }
+
+.aem-picker { max-height: 180px; overflow-y: auto; border: 1px solid var(--aem-line); padding: 4px 8px; margin-top: 4px; }
+.aem-picker label { display: block; }
+
+.aem-list { padding-left: 20px; }
+.aem-list li { display: flex; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid #333; }
+.aem-list button { padding: 3px 8px; }
+.aem-scroll { max-height: 50vh; overflow-y: auto; }
+
+.aem-suggest { margin: 4px 0 8px; }
+.aem-chip { margin: 2px; padding: 2px 8px !important; border-radius: 12px !important; }
+.aem-ok { color: var(--aem-ok); }
+.aem-warn { color: #f0ad4e; }
+
+.aem-thumb { width: 95px; height: 95px; object-fit: cover; border: 2px solid var(--aem-gold); margin: 4px 0; }
+.aem-compare { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.aem-compare figure { margin: 8px 0; text-align: center; }
+.aem-compare img { width: 190px; height: 190px; object-fit: cover; border: 3px solid var(--aem-gold); }
+
+.aem-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+.aem-buttons .aem-cancel { margin-right: auto; }
+.aem-status { color: #aaa; min-height: 1em; margin-top: 8px; }
+
+/* Errors are shown in full: message, code, details. */
+.aem-error { margin-top: 12px; padding: 10px 12px; background: #3a1716; border: 1px solid var(--aem-danger); border-radius: 4px; }
+.aem-error-msg { font-weight: bold; }
+.aem-error-meta { color: #e6a8a6; font-size: 12px; margin-top: 4px; font-family: monospace; }
+.aem-error-details { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
+.aem-error button { margin-top: 8px; }
+
+.aem-toast {
+	position: fixed;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: 70px;
+	z-index: 3000;
+	background: var(--aem-panel);
+	border: 1px solid var(--aem-ok);
+	border-radius: 4px;
+	padding: 10px 16px;
+	max-width: 90vw;
+}
+
+/* Phones: a tighter toolbar (it still wraps; admin.js pads the page to fit). */
+@media (max-width: 600px) {
+	.aem-toolbar { gap: 6px; padding: 6px 8px; }
+	.aem-toolbar button { padding: 6px 8px; }
+	.aem-brand, .aem-user, .aem-toolbar > .aem-grow { display: none; }
+	.aem-dialog { padding: 12px 14px; }
+}
