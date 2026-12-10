@@ -516,8 +516,46 @@ def test_roster_refresh_uses_the_dispatchers_note(app):
     app.dispatch_roster = lambda: "Downloading locally."
     status, body = call(app, "POST", "/api/jobs/roster-refresh", {})
     assert (status, body["note"]) == (202, "Downloading locally.")
-    app.dispatch_roster = lambda: None  # e.g. GitHub dispatch: the default note
-    assert "GitHub Actions" in call(app, "POST", "/api/jobs/roster-refresh", {})[1]["note"]
+    app.dispatch_roster = lambda: None  # no note of its own: the default one
+    assert "in the background" in call(app, "POST", "/api/jobs/roster-refresh", {})[1]["note"]
+
+
+# ---- the roster download on AWS: a background run of the same Lambda --------------
+
+def test_lambda_roster_dispatch_starts_a_background_run(app):
+    from aem.api import lambda_roster_dispatcher
+
+    started = []
+    dispatch = lambda_roster_dispatcher(app.store, lambda: started.append(1), clock=lambda: NOW)
+    assert "in the background" in dispatch() and started == [1]
+
+
+@pytest.mark.parametrize("started_at, starts", [
+    ("2026-12-10T11:58:00Z", False),  # 2 minutes ago: still running
+    ("2026-12-10T11:00:00Z", True),   # an hour ago: that run crashed, start again
+    ("garbled", True),
+])
+def test_lambda_roster_dispatch_one_at_a_time(app, started_at, starts):
+    from aem.api import lambda_roster_dispatcher
+
+    app.store.put_bytes("roster/status.json", json.dumps(
+        {"state": "running", "startedAt": started_at}).encode(), "application/json", "no-store")
+    started = []
+    note = lambda_roster_dispatcher(app.store, lambda: started.append(1), clock=lambda: NOW)()
+    assert bool(started) == starts
+    assert ("already running" in note) == (not starts)
+
+
+def test_roster_task_reports_without_raising(app):
+    from aem.api import run_roster_task
+    from aem.errors import AdminError
+
+    ok = run_roster_task(app.store, "schedule", scrape=lambda s: {"entries": [1, 2, 3]})
+    assert ok == {"ok": True, "entries": 3}
+
+    def broken(store):
+        raise AdminError("roster_page_changed", "No people found.")
+    assert run_roster_task(app.store, "schedule", scrape=broken) == {"ok": False, "code": "roster_page_changed"}
 
 
 def test_picture_review_reports_the_roster_job(app):

@@ -17,8 +17,12 @@ response with a matching HTTP status, which the admin UI shows verbatim.
 
 Environment variables (set by the deployment template, kept in a private repo):
     BUCKET, ADMIN_PREFIX, SITE_URL, GA_ID, USER_POOL_ID, SUPERUSER_GROUP,
-    COGNITO_DOMAIN, COGNITO_CLIENT_ID, GITHUB_REPO, GITHUB_TOKEN_PARAM,
-    ROSTER_WORKFLOW
+    COGNITO_DOMAIN, COGNITO_CLIENT_ID
+
+Besides API requests, the same function runs two background tasks, each
+started by an asynchronous invoke of itself (or a schedule):
+``{"aemTask": "rebuild"}`` re-renders every page, and ``{"aemTask": "roster"}``
+downloads the AEW roster (weekly, and from "Download roster again").
 """
 
 from __future__ import annotations
@@ -30,9 +34,7 @@ import logging
 import os
 import re
 import traceback
-import urllib.error
 import urllib.parse
-import urllib.request
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -630,12 +632,10 @@ class App:
     # ---- jobs ------------------------------------------------------------------------
     def roster_refresh(self, req: Request):
         if self.dispatch_roster is None:
-            raise AdminError("not_configured", "Roster refresh isn't set up on this server "
-                             "(GITHUB_REPO / GitHub token missing; see the owner guide).",
+            raise AdminError("not_configured", "Roster download isn't set up on this server.",
                              status=501)
         note = self.dispatch_roster()
-        return 202, {"note": note or "The roster download has started on GitHub Actions. It "
-                                     "takes about 2 minutes; then reopen Picture review."}
+        return 202, {"note": note or ROSTER_STARTED}
 
     def picture_decision(self, req: Request, wid: str):
         choice = _str(req.body, "choice")
@@ -728,21 +728,28 @@ class App:
 _APP: App | None = None
 
 
-def _github_dispatch(repo: str, workflow: str, token_param: str) -> Callable[[], None]:
-    def dispatch() -> None:
-        import boto3
+ROSTER_STARTED = ("Downloading the AEW roster in the background (about a minute). "
+                  "Picture review updates by itself when it's done.")
+ROSTER_STALE_AFTER = 600  # seconds: a "running" status older than this was a crashed run
 
-        token = boto3.client("ssm").get_parameter(Name=token_param, WithDecryption=True)
-        url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
-        request = urllib.request.Request(url, method="POST", data=b'{"ref":"main"}', headers={
-            "Authorization": f"Bearer {token['Parameter']['Value']}",
-            "Accept": "application/vnd.github+json", "User-Agent": "aem-admin"})
-        try:
-            urllib.request.urlopen(request, timeout=10)
-        except urllib.error.HTTPError as exc:
-            raise AdminError("github_failed", f"GitHub refused to start the roster job "
-                             f"(HTTP {exc.code}: {exc.reason}). Check the token in "
-                             f"{token_param} (owner guide).", status=502) from exc
+
+def lambda_roster_dispatcher(store, start: Callable[[], None],
+                             clock: Callable[[], datetime] = utcnow) -> Callable[[], str]:
+    """'Download roster again' on AWS: start the download as a background run
+    of this Lambda, unless one is already running (roster/status.json)."""
+    def dispatch() -> str:
+        status = read_status(store) or {}
+        if status.get("state") == "running":
+            try:
+                started = datetime.strptime(status["startedAt"], "%Y-%m-%dT%H:%M:%SZ")
+                age = (clock().replace(tzinfo=None) - started).total_seconds()
+            except (KeyError, ValueError):
+                age = ROSTER_STALE_AFTER
+            if age < ROSTER_STALE_AFTER:
+                return ("A roster download is already running. Picture review updates by "
+                        "itself when it's done.")
+        start()
+        return ROSTER_STARTED
     return dispatch
 
 
@@ -759,6 +766,10 @@ def build_app_from_env() -> App:
         lam.invoke(FunctionName=function, InvocationType="Event",
                    Payload=json.dumps({"aemTask": "rebuild", "by": by}).encode())
 
+    def start_roster() -> None:
+        lam.invoke(FunctionName=function, InvocationType="Event",
+                   Payload=json.dumps({"aemTask": "roster", "by": "editor"}).encode())
+
     cfg = RenderConfig(
         site_url=env.get("SITE_URL", "https://allelitemoves.com"),
         ga_id=env.get("GA_ID") or None,
@@ -766,23 +777,39 @@ def build_app_from_env() -> App:
         admin_settings={"apiBase": "/api", "cognitoDomain": env.get("COGNITO_DOMAIN", ""),
                         "clientId": env.get("COGNITO_CLIENT_ID", "")},
     )
-    dispatch = None
-    if env.get("GITHUB_REPO") and env.get("GITHUB_TOKEN_PARAM"):
-        dispatch = _github_dispatch(env["GITHUB_REPO"], env.get("ROSTER_WORKFLOW", "roster.yml"),
-                                    env["GITHUB_TOKEN_PARAM"])
-    return App(store=S3Store(env["BUCKET"]), cfg=cfg,
+    store = S3Store(env["BUCKET"])
+    dispatch = lambda_roster_dispatcher(store, start_roster) if function else None
+    return App(store=store, cfg=cfg,
                superuser_group=env.get("SUPERUSER_GROUP", "superusers"),
                cognito=boto3.client("cognito-idp"), user_pool_id=env.get("USER_POOL_ID", ""),
                start_rebuild=start_rebuild if function else None, dispatch_roster=dispatch)
 
 
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
-    """AWS Lambda entry point (API requests and background rebuild tasks)."""
+    """AWS Lambda entry point (API requests and background tasks)."""
     global _APP
     if _APP is None:
         _APP = build_app_from_env()
-    if event.get("aemTask") == "rebuild":
+    task = event.get("aemTask")
+    if task == "rebuild":
         result = _APP.full_rebuild()
         log.info("full rebuild requested by %s: %s", event.get("by"), result)
         return result
+    if task == "roster":
+        return run_roster_task(_APP.store, event.get("by"))
     return _APP.handle(event)
+
+
+def run_roster_task(store, by: str | None, scrape: Callable | None = None) -> dict[str, Any]:
+    """The background roster download. A failure is already recorded in
+    roster/status.json (shown in Picture review); it's logged, not re-raised,
+    so the run isn't retried."""
+    from .roster_scrape import scrape as default_scrape
+
+    try:
+        roster_data = (scrape or default_scrape)(store)
+    except AdminError as err:
+        log.error("roster download (%s) failed [%s]: %s", by, err.code, err.message)
+        return {"ok": False, "code": err.code}
+    log.info("roster download (%s): %d entries", by, len(roster_data["entries"]))
+    return {"ok": True, "entries": len(roster_data["entries"])}

@@ -1,7 +1,7 @@
 """Matching wrestler names against the scraped AEW roster.
 
-``aem.roster_scrape`` (run weekly by GitHub Actions via
-``jobs/scrape_roster.py``, or by "Download roster again") saves the roster as
+``aem.roster_scrape`` (run by the site's Lambda weekly and from "Download roster
+again", or by hand via ``jobs/scrape_roster.py``) saves the roster as
 ``roster/roster.json`` plus one image per wrestler in ``roster/img/``::
 
     {"scrapedAt": "2026-12-10T12:00:00Z",

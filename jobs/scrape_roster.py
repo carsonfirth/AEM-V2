@@ -1,7 +1,7 @@
 """Download the AEW roster (names + headshots) into a store.
 
     python jobs/scrape_roster.py --dir local-site      # the local dev server's folder
-    python jobs/scrape_roster.py --bucket NAME         # the S3 bucket (GitHub Actions)
+    python jobs/scrape_roster.py --bucket NAME         # the S3 bucket, by hand (needs an AWS login)
 
 All the work is in aem.roster_scrape; this is only the command line. Exits
 non-zero, with the reason, if the download fails (the previous roster is kept).

@@ -15,7 +15,7 @@ What it stands in for:
   that runs in Lambda.
 - **Presigned uploads**: the browser PUTs the file to ``/local-upload/<key>``.
   The size caps S3 enforces in production are enforced here too.
-- **The roster job** (GitHub Actions in production): "Download roster again"
+- **The roster job** (a background Lambda run in production): "Download roster again"
   runs :func:`aem.roster_scrape.scrape` in a background thread, writing
   ``roster/`` in the folder. Needs internet access to the AEW site.
 - **CloudFront**: static files come from the folder, then ``static/``, then
