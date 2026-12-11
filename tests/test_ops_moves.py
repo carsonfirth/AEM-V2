@@ -333,3 +333,21 @@ def test_moving_team_move_to_another_team_resets_performers(trio, cats):
                              new_owner=Owner("wrestler", "w_isiah"))
     move = next(m for m in trio.wrestler("w_isiah").moves if m.id == "m_t1")
     assert move.performer_ids is None
+
+
+# ---- Moves page suggestions -------------------------------------------------
+
+def test_move_suggestions_are_tidied_and_kept_in_order(site):
+    eff = ops.set_move_suggestions(site, ["  Brainbuster ", "", "German   Suplex", "brainbuster", "  "])
+    assert site.move_suggestions == ["Brainbuster", "German Suplex"]
+    assert eff.wrestler_ids == set() and not eff.full_rebuild  # shared pages only
+    ops.set_move_suggestions(site, [])
+    assert site.move_suggestions == []
+
+
+def test_move_suggestions_are_validated(site):
+    fails(site, "bad_field", ops.set_move_suggestions, "Brainbuster")
+    fails(site, "bad_field", ops.set_move_suggestions, ["Brainbuster", 3])
+    fails(site, "name_too_long", ops.set_move_suggestions, ["x" * 200])
+    err = fails(site, "too_many_suggestions", ops.set_move_suggestions, [f"Move {i}" for i in range(31)])
+    assert err.details == {"count": 31}

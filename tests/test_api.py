@@ -674,3 +674,12 @@ def test_bad_performer_ids_keep_the_upload(app, cats):
 def test_remove_for_one_wrestler_is_only_for_team_moves(app):
     status, body = call(app, "DELETE", "/api/wrestlers/w_aaron/moves/m_a1", {"onlyWrestlerId": "w_aaron"})
     assert status == 400 and body["error"]["code"] == "bad_field"
+
+
+def test_move_suggestions_are_saved_and_shown_on_the_moves_page(app):
+    status, body = call(app, "POST", "/api/move-suggestions", {"suggestions": ["Brainbuster", "brainbuster", "Lariat"]})
+    assert status == 200 and "Brainbuster, Lariat" in body["summary"]
+    assert call(app, "GET", "/api/state")[1]["moveSuggestions"] == ["Brainbuster", "Lariat"]
+    assert '?q=Lariat">Lariat</a>' in page(app, "moves/index.html")
+    status, body = call(app, "POST", "/api/move-suggestions", {"suggestions": "Lariat"})
+    assert status == 400 and body["error"]["code"] == "bad_field"

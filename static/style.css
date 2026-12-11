@@ -492,3 +492,214 @@ h3.teamheading {
 		margin: 24px 0 14px;
 	}
 }
+
+/* ---- Moves page (/moves/): search every wrestler's moves -------------- */
+.movesearch {
+	text-align: center;
+	padding: 0 12px;
+}
+
+.movesearch-input {
+	width: min(560px, 100%);
+	font-size: 18px;
+	padding: 12px 22px;
+}
+
+/* Suggested searches: the nav-button style, a little smaller. */
+.movesearch-suggestions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin: 16px auto 0;
+	max-width: 800px;
+}
+
+.movesearch-suggestions .suggestion {
+	font-size: 14px;
+	padding: 7px 14px;
+}
+
+.movesearch-status {
+	margin: 18px 0 6px;
+}
+
+/* Results are grouped: the wrestler's name (or the tag team and its
+   members) as a heading above their videos, linked to their page. The
+   groups flow side by side when there's room (two one-video wrestlers share
+   a row on a computer), and stack on a phone. */
+.movesearch-results {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 8px 40px;
+	margin: 0 4%;
+}
+
+.movesearch-group {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 100%;
+	margin: 20px 0 8px;
+}
+
+.movesearch-group .videoset {
+	margin: 0;
+	gap: 24px;
+}
+
+.movesearch-group .video {
+	margin: 0;
+}
+
+.movesearch-who {
+	font: 800 26px/1.2 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	letter-spacing: 0.5px;
+	margin: 0 auto 16px;
+	position: relative;
+	padding: 0 34px; /* room for the × without pushing the name off centre */
+}
+
+.movesearch-who::after { /* the gold bar under section headings */
+	content: "";
+	display: block;
+	width: 64px;
+	height: 3px;
+	margin: 10px auto 0;
+	background: #b19534;
+	border-radius: 2px;
+}
+
+.movesearch-who a {
+	color: #f1dfa0;
+	text-decoration: none;
+}
+
+.movesearch-who a:hover,
+.movesearch-who a:focus-visible {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.movesearch-team {
+	display: block;
+	color: #d8b64a;
+}
+
+.movesearch-members {
+	display: block;
+	font-size: 17px;
+	font-weight: 600;
+	margin-top: 4px;
+}
+
+.credit-alumni {
+	color: #999;
+	font-size: 0.6em;
+	font-weight: 600;
+	vertical-align: middle;
+}
+
+/* The × that hides a wrestler (on the heading) or a move (on the video).
+   Quiet until pointed at; always visible, so it works on touch screens. */
+.movesearch-x {
+	font: 700 18px/1 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 50%;
+	border: 1px solid rgba(177, 149, 52, 0.6);
+	background: rgba(0, 0, 0, 0.65);
+	color: #ccc;
+	cursor: pointer;
+	opacity: 0.75;
+}
+
+.movesearch-x:hover,
+.movesearch-x:focus-visible {
+	opacity: 1;
+	color: #fff;
+	border-color: #d8b64a;
+	outline: none;
+	box-shadow: 0 0 0 2px #d8b64a;
+}
+
+.movesearch-who .movesearch-x {
+	position: absolute;
+	right: 0;
+	top: 2px;
+}
+
+.movesearch-item .movesearch-x {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 2;
+}
+
+/* "Hiding: Ace Austin ×  Brainbuster ×  [Clear filters]" */
+.movesearch-filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin: 14px auto 0;
+	max-width: 800px;
+	font: 14px "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #bbb;
+}
+
+.movesearch-filters[hidden] {
+	display: none;
+}
+
+.movesearch-chip,
+.movesearch-clear {
+	font: 600 14px "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	border-radius: 999px;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+.movesearch-chip {
+	color: #eee;
+	background: #3a1d1d;
+	border: 1px solid #a05a5a;
+	text-decoration: line-through;
+	text-decoration-color: rgba(255, 255, 255, 0.45);
+}
+
+.movesearch-chip-x {
+	text-decoration: none;
+	display: inline-block;
+	margin-left: 4px;
+}
+
+.movesearch-clear {
+	color: #f1dfa0;
+	background: transparent;
+	border: 1px solid #b19534;
+}
+
+.movesearch-chip:hover,
+.movesearch-chip:focus-visible,
+.movesearch-clear:hover,
+.movesearch-clear:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px #d8b64a;
+}
+
+.movesearch-status:focus {
+	outline: none;
+}
+
+.movesearch-more-row {
+	margin: 8px 0 24px;
+}
+
+button.movesearch-more {
+	cursor: pointer;
+}

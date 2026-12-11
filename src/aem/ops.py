@@ -678,6 +678,36 @@ def set_team_members(site: Site, team_id: str, member_ids: list[str]) -> Effect:
     return Effect(affected, summary=f"Changed the members of '{team.name}'")
 
 
+MAX_MOVE_SUGGESTIONS = 30
+
+
+def set_move_suggestions(site: Site, suggestions: list[str]) -> Effect:
+    """Replace the Moves page's suggested searches, in the order given.
+    Blank entries are dropped and repeats (capitals/spacing ignored) kept once."""
+    if not isinstance(suggestions, list):
+        raise AdminError("bad_field", "'suggestions' must be a list of searches.")
+    cleaned: list[str] = []
+    seen = set()
+    for raw in suggestions:
+        if not isinstance(raw, str):
+            raise AdminError("bad_field", "Each suggestion must be text.")
+        if not clean_display_name(raw):
+            continue
+        text = _require_name(raw, "suggestion")
+        if match_key(text) not in seen:
+            seen.add(match_key(text))
+            cleaned.append(text)
+    if len(cleaned) > MAX_MOVE_SUGGESTIONS:
+        raise AdminError("too_many_suggestions",
+                         f"That's {len(cleaned)} suggestions; the limit is "
+                         f"{MAX_MOVE_SUGGESTIONS}, so the Moves page stays tidy.",
+                         details={"count": len(cleaned)})
+    site.move_suggestions = cleaned
+    # Only the shared pages change, and those are always re-rendered.
+    return Effect(set(), summary="Set the Moves page suggestions to "
+                                 f"{', '.join(cleaned) or '(none)'}")
+
+
 def merge_teams(site: Site, keep_id: str, merge_ids: list[str],
                 name: str | None = None) -> Effect:
     """Fold duplicate teams (e.g. misspellings) into one.

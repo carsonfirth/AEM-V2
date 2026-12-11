@@ -5,6 +5,7 @@ regenerate them with:  UPDATE_GOLDEN=1 pytest tests/test_render.py
 and review the diff in git before committing.
 """
 
+import json
 import os
 from html.parser import HTMLParser
 from pathlib import Path
@@ -211,6 +212,7 @@ def test_expected_keys_match_full_render(site):
 @pytest.mark.parametrize("key", [
     "index.html",
     "alumni.html",
+    "moves/index.html",
     "men/Isiah Kassidy/index.html",
     "women/Willow Nightingale/index.html",
     "_secret123/men/Isiah Kassidy/index.html",
@@ -309,3 +311,37 @@ def test_team_videos_carry_the_team_name_for_search(site):
     assert 'class="video" data-team="Private Party"' in html
     solo = html.split('aria-label="Gin &amp; Juice"')[0].rsplit('<div class="video', 1)[1]
     assert "data-team" not in solo
+
+
+# ---- Moves page ------------------------------------------------------------------
+
+def test_move_index_lists_every_move_with_who_does_it(site):
+    from aem.render import move_index
+    ops.add_move(site, ops.Owner("team", "t_pp"), next(c.id for c in site.categories if c.kind == "team"),
+                 1, "media/" + "f" * 64 + ".mp4", "Isiah Only", performer_ids=["w_isiah"])
+    idx = move_index(site)
+    people = [p[0] for p in idx["w"]]
+    assert people == ["Aaron Solo", "Isiah Kassidy", "Marq Quen", "Willow Nightingale"]
+    assert idx["w"][3] == ["Willow Nightingale", "women/Willow Nightingale", True]  # alumni flag
+    moves = {m[0]: m for m in idx["m"]}
+    assert [m[0] for m in idx["m"]] == sorted(moves, key=str.casefold)  # A-Z
+    assert moves["Corkscrew Kick"] == ["Corkscrew Kick", 1, "0" * 63 + "2.mp4", [0], None, 0]
+    assert moves["Silly String"][3:] == [[1, 2], "Private Party", 0]  # both members
+    assert moves["Isiah Only"][3:] == [[1], "Private Party", 0]  # only who does it
+    assert moves["Doctor Bomb #2 'Topé'"][1] == 2
+
+
+def test_moves_page_is_rendered_with_its_index_and_suggestions(site):
+    ops.set_move_suggestions(site, ["Brainbuster", "Doctor Bomb #2"])
+    pages = pages_by_key(site)
+    page = pages["moves/index.html"].body.decode()
+    assert 'data-index="/moves/index.json"' in page and 'id="searchInput"' not in page
+    assert 'href="?q=Doctor%20Bomb%20%232">Doctor Bomb #2</a>' in page
+    assert "_secret123/moves/index.html" in pages  # the editor has its own copy
+    assert 'data-root="/_secret123/"' in pages["_secret123/moves/index.html"].body.decode()
+    index = pages["moves/index.json"]
+    assert index.content_type.startswith("application/json")
+    assert json.loads(index.body)["m"]
+    assert '<a class="navitem" href="/moves/">Moves</a>' in pages["index.html"].body.decode()
+    assert '<a class="navitem" href="/moves/">Moves</a>' in pages["alumni.html"].body.decode()
+    assert 'href="/moves/"' not in pages["men/Isiah Kassidy/index.html"].body.decode()  # home + alumni only

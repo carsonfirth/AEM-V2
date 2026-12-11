@@ -37,7 +37,9 @@
 		<div class="navlinks">
 {% block nav %}{% endblock %}
 		</div>
+{% block search %}
 		<input class="searchfield" type="text" id="searchInput" placeholder="Search" aria-label="Search" />
+{% endblock %}
 	</nav>
 {% block content %}{% endblock %}
 	<footer>

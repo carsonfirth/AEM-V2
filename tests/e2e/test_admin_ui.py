@@ -16,6 +16,7 @@ import pytest
 pytest.importorskip("playwright")
 from playwright.sync_api import expect  # noqa: E402
 
+from aem import ops  # noqa: E402
 from aem.devserver import ADMIN_PREFIX, Server, build_app, make_handler  # noqa: E402
 from aem.storage import _site_bytes  # noqa: E402
 
@@ -760,3 +761,230 @@ def test_an_open_wrestler_menu_is_above_the_next_tile(server, browser, width):
                             [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2])
         assert top == item.text_content(), (width, item.text_content(), top)
     ctx.close()
+
+
+# ---- Moves page (public search over every wrestler's moves) -------------------
+
+def _moves(page, base, query=""):
+    page.goto(f"{base}/moves/" + (f"?q={query}" if query else ""))
+    return page.locator("#moveSearch")
+
+
+def _cards(page):
+    return page.locator(".movesearch-results .video")
+
+
+def _add_moves(app, moves):
+    """moves: (wrestler id, category id, name) ... added to the site, pages rebuilt."""
+    site, version = app.store.load_site()
+    for n, (wid, cat, name) in enumerate(moves):
+        ops.add_move(site, ops.Owner("wrestler", wid), cat, 1, f"media/{5000 + n:064x}.mp4", name)
+    app.store.save_site(site, version)
+    app.full_rebuild()
+
+
+def test_home_and_alumni_link_to_the_moves_page(server, page):
+    base, _ = server
+    for path in ["/", "/alumni.html"]:
+        page.goto(base + path)
+        page.get_by_role("link", name="Moves", exact=True).click()
+        page.wait_for_url("**/moves/")
+    expect(page.locator("#searchInput")).to_have_count(0)  # its own search box instead
+
+
+def test_moves_search_needs_three_letters_then_shows_videos_with_credits(server, page):
+    base, _ = server
+    box = _moves(page, base)
+    status = page.locator(".movesearch-status")
+    box.fill("co")
+    expect(status).to_have_text("Type at least 3 letters of a move's name.")
+    expect(_cards(page)).to_have_count(0)
+    box.fill("cork")
+    expect(status).to_have_text("1 move from 1 wrestler match “cork”.")
+    card = _cards(page)
+    expect(card).to_have_count(1)
+    expect(card.locator("video")).to_have_attribute("aria-label", "Corkscrew Kick")
+    expect(page.locator(".movesearch-results")).not_to_contain_text("Corkscrew")  # name is in the video
+    expect(page).to_have_url(re.compile(r"/moves/\?q=cork$"))  # shareable
+    page.locator(".movesearch-who").get_by_role("link", name="Aaron Solo").click()
+    page.wait_for_url("**/men/Aaron%20Solo/")
+
+
+def test_moves_search_matches_the_start_of_words_ignoring_spaces(server, page):
+    base, _ = server
+    box = _moves(page, base)
+    status = page.locator(".movesearch-status")
+    for typed in ["doctor bomb", "BOMB", "Tope", "sillystring", "silly str"]:
+        box.fill(typed)
+        expect(status).to_contain_text("1 move from 1 wrestler")
+    for typed in ["omb", "tring", "corkscrew bomb"]:
+        box.fill(typed)
+        expect(status).to_have_text(f"No moves match “{typed}”.")
+
+
+def test_moves_search_headings_for_teams_and_alumni(server, page):
+    base, _ = server
+    box = _moves(page, base)
+    box.fill("silly")
+    head = page.locator(".movesearch-who")
+    expect(head.locator(".movesearch-team")).to_have_text("Private Party")
+    expect(head.locator(".movesearch-members")).to_have_text("Isiah Kassidy & Marq Quen")
+    expect(head.get_by_role("link")).to_have_text(["Isiah Kassidy", "Marq Quen"])
+    expect(_cards(page).locator(".move-label")).to_have_count(0)  # V1: the name is in the video
+    box.fill("doctor")
+    expect(head).to_contain_text("Willow Nightingale (alumni)")
+    expect(_cards(page).locator(".move-label")).to_have_text("Doctor Bomb #2 'Topé'")  # V2 overlay
+
+
+def test_moves_search_groups_by_wrestler_a_to_z(server, page):
+    base, app = server
+    site, _ = app.store.load_site()
+    cat = site.categories[0].id
+    _add_moves(app, [("w_marq", cat, "Brainbuster"), ("w_aaron", cat, "Avalanche Brainbuster"),
+                     ("w_marq", cat, "Sitout Brainbuster"), ("w_isiah", cat, "Brain Buster")])
+    box = _moves(page, base)
+    box.fill("brainbust")
+    expect(page.locator(".movesearch-status")).to_have_text("4 moves from 3 wrestlers match “brainbust”.")
+    groups = page.locator(".movesearch-group")
+    expect(groups.locator(".movesearch-who .credit-name")).to_have_text(["Aaron Solo", "Isiah Kassidy", "Marq Quen"])
+    expect(groups.nth(2).locator("video").nth(0)).to_have_attribute("aria-label", "Brainbuster")  # exact first
+    expect(groups.nth(2).locator("video").nth(1)).to_have_attribute("aria-label", "Sitout Brainbuster")
+
+
+def test_moves_search_shows_variants_only_when_a_wrestler_has_nothing_else(server, page):
+    base, app = server
+    site, _ = app.store.load_site()
+    ids = {c.name: c.id for c in site.categories}
+    _add_moves(app, [("w_aaron", ids["Finishers"], "One Winged Angel"),
+                     ("w_aaron", ids["Variants"], "Avalanche One Winged Angel"),
+                     ("w_marq", ids["Variants"], "One Winged Angel (to the floor)")])
+    _moves(page, base).fill("one winged")
+    groups = page.locator(".movesearch-group")
+    expect(groups.locator(".movesearch-who .credit-name")).to_have_text(["Aaron Solo", "Marq Quen"])
+    expect(groups.nth(0).locator("video")).to_have_count(1)  # his variant is left out
+    expect(groups.nth(0).locator("video")).to_have_attribute("aria-label", "One Winged Angel")
+    expect(groups.nth(1).locator("video")).to_have_attribute("aria-label", "One Winged Angel (to the floor)")
+
+
+def test_moves_search_from_the_address_and_videos_load_only_when_shown(server, page):
+    base, _ = server
+    _moves(page, base, "corkscrew")
+    expect(page.locator("#moveSearch")).to_have_value("corkscrew")
+    video = _cards(page).locator("video")
+    expect(video).to_have_count(1)
+    expect(video.locator("source")).to_have_attribute("src", re.compile(r"/media/0+2\.mp4$"))
+
+
+def test_moves_search_shows_24_at_a_time(server, page):
+    base, app = server
+    site, version = app.store.load_site()
+    cat = site.categories[0].id
+    for i in range(30):
+        ops.add_move(site, ops.Owner("wrestler", "w_marq"), cat, 1,
+                     f"media/{1000 + i:064x}.mp4", f"Lariat {i:02d}")
+    app.store.save_site(site, version)
+    app.full_rebuild()
+    box = _moves(page, base)
+    box.fill("lariat")
+    expect(page.locator(".movesearch-status")).to_have_text("30 moves from 1 wrestler match “lariat”.")
+    expect(_cards(page)).to_have_count(24)
+    more = page.get_by_role("button", name="Show more (6 left)")
+    more.click()
+    expect(_cards(page)).to_have_count(30)
+    expect(more).to_be_hidden()
+    # only the videos on screen have started downloading
+    loaded = page.locator(".movesearch-results video[data-loaded='1']").count()
+    assert 0 < loaded < 30
+
+
+def _brainbusters(app):
+    site, _ = app.store.load_site()
+    cat = site.categories[0].id
+    _add_moves(app, [("w_marq", cat, "Brainbuster"), ("w_aaron", cat, "Avalanche Brainbuster"),
+                     ("w_aaron", cat, "Brainbuster"), ("w_isiah", cat, "Brain Buster")])
+
+
+def _who(page):
+    return page.locator(".movesearch-who .credit-name")
+
+
+def test_moves_search_can_leave_out_words_and_exact_names(server, page):
+    base, app = server
+    _brainbusters(app)
+    box = _moves(page, base)
+    box.fill('brainbuster -avalanche')
+    expect(_cards(page)).to_have_count(3)
+    box.fill('brainbuster -"Isiah Kassidy"')
+    expect(_who(page)).to_have_text(["Aaron Solo", "Marq Quen"])
+    box.fill('brainbuster -"brainbuster"')  # exact move name only (spaces ignored: "Brain Buster" too)
+    expect(_cards(page)).to_have_count(1)
+    expect(_cards(page).locator("video")).to_have_attribute("aria-label", "Avalanche Brainbuster")
+    expect(page.locator(".movesearch-status")).to_have_text(
+        "1 move from 1 wrestler match \u201cbrainbuster\u201d.")
+    box.fill("-brainbuster")  # nothing to look for, only something to leave out
+    expect(page.locator(".movesearch-status")).to_have_text("Type at least 3 letters of a move's name.")
+
+
+def test_x_buttons_hide_a_wrestler_or_a_move_and_chips_bring_them_back(server, page):
+    base, app = server
+    _brainbusters(app)
+    box = _moves(page, base)
+    box.fill("brainbust")
+    expect(_who(page)).to_have_text(["Aaron Solo", "Isiah Kassidy", "Marq Quen"])
+    page.get_by_role("button", name="Hide Isiah Kassidy").click()
+    expect(box).to_have_value('brainbust -"Isiah Kassidy"')
+    expect(_who(page)).to_have_text(["Aaron Solo", "Marq Quen"])
+    expect(page.locator(".movesearch-status")).to_be_focused()  # announces the new count
+    page.get_by_role("button", name="Hide every \u201cAvalanche Brainbuster\u201d").click()
+    expect(box).to_have_value('brainbust -"Isiah Kassidy" -"Avalanche Brainbuster"')
+    expect(_cards(page)).to_have_count(2)  # now comparing just two wrestlers
+    expect(page).to_have_url(re.compile(r"q=brainbust"))
+    chips = page.locator(".movesearch-chip")
+    expect(chips).to_have_text(["Isiah Kassidy \u00d7", "Avalanche Brainbuster \u00d7"])
+    page.get_by_role("button", name="Show Isiah Kassidy again").click()
+    expect(box).to_have_value('brainbust -"Avalanche Brainbuster"')
+    expect(_who(page)).to_have_text(["Aaron Solo", "Isiah Kassidy", "Marq Quen"])
+    page.get_by_role("button", name="Clear filters").click()
+    expect(box).to_have_value("brainbust")
+    expect(_cards(page)).to_have_count(4)
+    expect(page.locator(".movesearch-filters")).to_be_hidden()
+
+
+def test_small_groups_sit_side_by_side_on_a_computer(server, page):
+    base, app = server
+    _brainbusters(app)
+    page.set_viewport_size({"width": 1600, "height": 900})
+    _moves(page, base).fill("brainbust")
+    groups = page.locator(".movesearch-group")
+    expect(groups).to_have_count(3)
+    tops = [groups.nth(i).bounding_box()["y"] for i in range(3)]
+    assert tops[0] == tops[1]  # Aaron (2 videos) and Isiah (1) share a row
+    page.set_viewport_size({"width": 390, "height": 800})
+    tops = [groups.nth(i).bounding_box()["y"] for i in range(3)]
+    assert tops[0] < tops[1] < tops[2]  # stacked on a phone
+
+
+def test_suggestions_are_edited_in_the_editor_and_fill_the_search(admin):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/moves/")
+    edit = page.get_by_role("button", name="Edit suggestions")
+    expect(edit).to_be_hidden()  # only in Edit Mode, like every Edit button
+    page.click("#aem-edit-toggle")
+    edit.click()
+    d = dialog(page)
+    d.get_by_label("New suggestion").fill("Silly String")
+    d.get_by_role("button", name="Add", exact=True).click()
+    d.get_by_label("New suggestion").fill("Corkscrew")
+    d.get_by_label("New suggestion").press("Enter")
+    d.locator("li", has_text="Corkscrew").locator("button[title='Move up']").click()
+    d.get_by_role("button", name="Save").click()
+    expect(page.locator(".aem-toast")).to_contain_text("Corkscrew, Silly String")
+    site, _ = app.store.load_site()
+    assert site.move_suggestions == ["Corkscrew", "Silly String"]
+
+    page.goto(f"{base}/moves/")
+    chips = page.locator(".suggestion")
+    expect(chips).to_have_text(["Corkscrew", "Silly String"])
+    chips.nth(1).click()
+    expect(page.locator("#moveSearch")).to_have_value("Silly String")
+    expect(_cards(page)).to_have_count(1)

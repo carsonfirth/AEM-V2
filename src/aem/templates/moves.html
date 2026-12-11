@@ -1,0 +1,34 @@
+{#
+  The Moves page: one search box over every wrestler's moves, to compare how
+  different wrestlers do the same move. The page itself is nearly empty:
+  site.js downloads the move index (index_url, see render.move_index) and
+  shows matching videos, 24 at a time, each credited to its wrestler(s).
+  Suggestions are clickable searches the editors choose (in the editor:
+  Edit Mode > "Edit suggestions" on this page). "Hiding:" chips list what the
+  search leaves out (-word, -"Exact Name"). The search is kept in the address
+  (?q=...), so it can be shared.
+#}
+{% extends "base.html" %}
+{% block description %}Search the moves of every All Elite Wrestling star and compare how different wrestlers do the same move.{% endblock %}
+{% block nav %}
+		<a class="navitem" href="{{ root }}">Home</a>
+		<a class="navitem" href="{{ root }}alumni.html">Alumni</a>
+{% endblock %}
+{% block search %}{% endblock %}
+{% block content %}
+	<section class="movesearch" data-index="{{ index_url }}" data-root="{{ root }}">
+		<h2 class="textheading">Search Moves</h2>
+		<input class="searchfield movesearch-input" type="search" id="moveSearch" placeholder="Search a move, e.g. Brainbuster" aria-label="Search moves" autocomplete="off" />
+{% if suggestions %}
+		<div class="movesearch-suggestions" aria-label="Suggested searches">
+{% for s in suggestions %}
+			<a class="navitem suggestion" href="?q={{ s|urlencode }}">{{ s }}</a>
+{% endfor %}
+		</div>
+{% endif %}
+		<div class="movesearch-filters" hidden></div>
+		<p class="empty movesearch-status" role="status" tabindex="-1">Type at least 3 letters of a move's name.</p>
+		<div class="movesearch-results"></div>
+		<p class="movesearch-more-row"><button type="button" class="navitem movesearch-more" hidden>Show more</button></p>
+	</section>
+{% endblock %}

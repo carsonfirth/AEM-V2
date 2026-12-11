@@ -2,13 +2,17 @@
 
 Two copies of every page are produced:
 
-- **public** pages at the site root (``/``, ``/alumni.html``, ``/men/<slug>/``).
+- **public** pages at the site root (``/``, ``/alumni.html``, ``/moves/``,
+  ``/men/<slug>/``).
 - **admin** pages under the secret prefix (``/<admin_prefix>/...``). They are
   identical apart from: no Google Analytics, ``noindex``, ``no-store``
   caching, ``data-*`` ids on editable elements, and the admin script.
 
 Links between pages use ``root`` ("/" or "/<prefix>/") so admin pages link to
 admin pages. Assets (CSS, media, graphics) always use absolute paths from "/".
+
+The Moves page (``/moves/``) searches every move on the site in the browser,
+from one shared file, ``/moves/index.json`` (see :func:`move_index`).
 
 Rendering is deterministic (same data in, same bytes out), which the golden
 tests in tests/test_render.py rely on.
@@ -34,6 +38,10 @@ TEMPLATE_DIR = Path(__file__).parent / "templates"
 HTML_CACHE = "public, max-age=60"
 ADMIN_CACHE = "no-store"
 MEDIA_CACHE = "public, max-age=31536000, immutable"
+MOVE_INDEX_KEY = "moves/index.json"  # one copy, used by the public and admin Moves pages
+# The Moves page hides a wrestler's Variants when they have other matching
+# moves. Matched by id, which stays the same if the category is renamed.
+VARIANTS_CATEGORY_ID = "c_variants"
 
 
 @dataclass
@@ -213,6 +221,39 @@ def _base_context(cfg: RenderConfig, admin: bool) -> dict:
     }
 
 
+def move_index(site: Site) -> dict:
+    """Everything the Moves page searches, as compact JSON:
+
+        {"w": [[name, path, isAlumni], ...],          # wrestlers
+         "m": [[name, version, video, [w...], team, variant]]} # moves
+
+    ``video`` is the media key without its "media/" prefix; ``[w...]`` are
+    indexes into "w" (a team move lists the members who do it); ``team`` is
+    the team's name, or null for a solo move; ``variant`` is 1 for a move in
+    the Variants category, else 0. Moves are sorted by name. It's
+    about 1.3 MB (650 KB compressed) for ~15,000 moves: smaller than one clip,
+    and cached by the browser.
+    """
+    people = sorted(site.wrestlers, key=lambda w: (sort_key(w.name), w.id))
+    index = {w.id: i for i, w in enumerate(people)}
+    rows = []
+    for w in site.wrestlers:
+        for m in w.moves:
+            rows.append((m, [index[w.id]], None))
+    for t in site.teams:
+        for m in t.moves:
+            doers = sorted((index[x.id] for x in site.team_members(t) if m.performed_by(x.id)))
+            if doers:
+                rows.append((m, doers, t.name))
+    rows.sort(key=lambda r: (sort_key(r[0].name), r[1], r[0].id))
+    return {
+        "w": [[w.name, w.path, w.status == "alumni"] for w in people],
+        "m": [[m.name, m.version, m.video.removeprefix("media/"), doers, team,
+               int(m.category_id == VARIANTS_CATEGORY_ID)]
+              for m, doers, team in rows if m.video],
+    }
+
+
 # --------------------------------------------------------------------------
 # Individual pages
 # --------------------------------------------------------------------------
@@ -243,6 +284,19 @@ def render_wrestler_page(site: Site, w: Wrestler, cfg: RenderConfig, admin: bool
     return _ENV.get_template("wrestler.html").render(**ctx)
 
 
+def render_moves_page(site: Site, cfg: RenderConfig, admin: bool = False) -> str:
+    """The Moves page: a search box over every wrestler's moves (site.js)."""
+    ctx = _base_context(cfg, admin)
+    ctx.update(
+        page="moves",
+        title="All Elite Moves: Search Moves",
+        canonical="/moves/",
+        suggestions=site.move_suggestions,
+        index_url="/" + MOVE_INDEX_KEY,
+    )
+    return _ENV.get_template("moves.html").render(**ctx)
+
+
 def render_redirect_page(target_path: str, cfg: RenderConfig, admin: bool = False) -> str:
     ctx = _base_context(cfg, admin)
     ctx.update(target=ctx["root"] + quote(target_path, safe="/") + "/",
@@ -252,7 +306,7 @@ def render_redirect_page(target_path: str, cfg: RenderConfig, admin: bool = Fals
 
 def render_sitemap(site: Site, cfg: RenderConfig) -> str:
     base = cfg.site_url.rstrip("/")
-    urls = [f"{base}/", f"{base}/alumni.html"]
+    urls = [f"{base}/", f"{base}/alumni.html", f"{base}/moves/"]
     for w in sorted(site.wrestlers, key=lambda w: sort_key(w.path)):
         urls.append(f"{base}/{quote(w.path, safe='/')}/")
     return _ENV.get_template("sitemap.xml").render(urls=urls)
@@ -283,20 +337,25 @@ def _variants(cfg: RenderConfig) -> list[tuple[bool, str]]:
 def render_pages(site: Site, cfg: RenderConfig, wrestler_ids: set[str] | None = None) -> list[Page]:
     """Render the shared pages plus the given wrestlers' pages (all if None).
 
-    Shared pages (index, alumni, sitemap, robots) are always included: they
-    list every wrestler, so nearly every edit changes them, and they're cheap.
+    Shared pages (index, alumni, moves, the move index, sitemap, robots) are
+    always included: they list every wrestler (or move), so nearly every edit
+    changes them, and they're cheap.
     """
     pages: list[Page] = [
         Page("sitemap.xml", render_sitemap(site, cfg).encode("utf-8"),
              "application/xml; charset=utf-8", HTML_CACHE),
         Page("robots.txt", render_robots(cfg).encode("utf-8"),
              "text/plain; charset=utf-8", HTML_CACHE),
+        Page(MOVE_INDEX_KEY, json.dumps(move_index(site), ensure_ascii=False,
+                                        separators=(",", ":")).encode("utf-8"),
+             "application/json; charset=utf-8", HTML_CACHE),
     ]
     targets = [w for w in site.wrestlers if wrestler_ids is None or w.id in wrestler_ids]
     live_paths = {w.path for w in site.wrestlers}
     for admin, prefix in _variants(cfg):
         pages.append(_html(f"{prefix}index.html", render_roster_page(site, cfg, "active", admin), admin))
         pages.append(_html(f"{prefix}alumni.html", render_roster_page(site, cfg, "alumni", admin), admin))
+        pages.append(_html(f"{prefix}moves/index.html", render_moves_page(site, cfg, admin), admin))
         for w in targets:
             pages.append(_html(prefix + page_key(w.path), render_wrestler_page(site, w, cfg, admin), admin))
             for old in w.redirects:

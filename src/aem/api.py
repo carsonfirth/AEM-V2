@@ -160,6 +160,7 @@ class App:
         r(("POST", r"/api/categories/reorder", self.reorder_categories))
         r(("PATCH", r"/api/categories/(?P<cid>c_[\w-]+)", self.rename_category))
         r(("DELETE", r"/api/categories/(?P<cid>c_[\w-]+)", self.remove_category))
+        r(("POST", r"/api/move-suggestions", self.set_move_suggestions))
         r(("POST", r"/api/teams", self.add_team))
         r(("PATCH", rf"/api/teams/{T}", self.edit_team))
         r(("DELETE", rf"/api/teams/{T}", self.remove_team))
@@ -371,6 +372,7 @@ class App:
             "version": version,
             "superuser": self.superuser_group in req.groups,
             "categories": [c.to_dict() for c in site.sorted_categories()],
+            "moveSuggestions": list(site.move_suggestions),
             "teams": [{"id": t.id, "name": t.name, "memberIds": t.member_ids,
                        "moves": len(t.moves)} for t in site.teams],
             "wrestlers": [{"id": w.id, "name": w.name, "gender": w.gender, "status": w.status,
@@ -600,6 +602,13 @@ class App:
 
     def remove_category(self, req: Request, cid: str):
         return self.mutate(req, lambda s: ops.remove_category(s, cid))
+
+    # ---- Moves page ----------------------------------------------------------------
+
+    def set_move_suggestions(self, req: Request):
+        """The suggested searches on the Moves page, in order."""
+        items = req.body.get("suggestions")
+        return self.mutate(req, lambda s: ops.set_move_suggestions(s, items))
 
     # ---- teams ---------------------------------------------------------------------
     def add_team(self, req: Request):

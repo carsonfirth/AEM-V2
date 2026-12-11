@@ -1080,6 +1080,65 @@
 		});
 	}
 
+	/**
+	 * The Moves page's suggested searches: clickable chips under its search
+	 * box. Add, remove and reorder here; nothing is saved until "Save".
+	 */
+	function dialogMoveSuggestions() {
+		openDialog("Move search suggestions", function (d) {
+			var items = (state.moveSuggestions || []).slice();
+			var list = h("ol", { class: "aem-list" });
+			function draw() {
+				clear(list);
+				if (!items.length) list.appendChild(h("li", { class: "aem-hint" }, "No suggestions yet."));
+				items.forEach(function (text, i) {
+					list.appendChild(h("li", null,
+						h("span", { class: "aem-grow" }, text),
+						h("button", { type: "button", title: "Move up", disabled: i === 0, onclick: function () { swap(i, i - 1); } }, "↑"),
+						h("button", { type: "button", title: "Move down", disabled: i === items.length - 1,
+							onclick: function () { swap(i, i + 1); } }, "↓"),
+						h("button", { type: "button", class: "aem-danger", onclick: function () {
+							items.splice(i, 1);
+							draw();
+						} }, "Remove")));
+				});
+			}
+			function swap(a, b) {
+				var x = items[a];
+				items[a] = items[b];
+				items[b] = x;
+				draw();
+			}
+			var newText = h("input", { type: "text", placeholder: "e.g. Brainbuster", "aria-label": "New suggestion" });
+			function add() {
+				var text = newText.value.trim().replace(/\s+/g, " ");
+				if (!text) return;
+				var taken = items.some(function (x) { return x.toLowerCase() === text.toLowerCase(); });
+				if (!taken) items.push(text);
+				newText.value = "";
+				newText.focus();
+				draw();
+			}
+			newText.addEventListener("keydown", function (e) {
+				if (e.key === "Enter") {
+					e.preventDefault();
+					add();
+				}
+			});
+			draw();
+			append(d.content, [
+				h("p", { class: "aem-hint" }, "These show as buttons under the search box on the Moves page. " +
+					"Clicking one searches for it, so use words that match move names (e.g. \"Brainbuster\", \"German Suplex\")."),
+				list,
+				h("div", { class: "aem-row" }, newText, h("button", { type: "button", onclick: add }, "Add")),
+			]);
+			d.button("Save", async function () {
+				add(); // a typed-but-not-added suggestion counts too
+				done(d, await api("POST", "/move-suggestions", { suggestions: items }));
+			}, { primary: true });
+		});
+	}
+
 	function dialogRenameCategory(c) {
 		openDialog("Rename category", function (d) {
 			var name = h("input", { type: "text", value: c.name });
@@ -1321,7 +1380,7 @@
 		"Move to Women": "♀️", "Move to Men": "♂️", "Move to Alumni": "🎓", "Move to Active": "✅",
 		"Remove…": "🗑️", "Change category": "🗂️", "Change to V2": "⬆️", "Replace video": "🔄",
 		"Rename category": "🏷️", "Manage categories": "🗂️", "Edit team": "👥", "Tag teams": "👥",
-		"Restore wrestler": "♻️", "Picture review": "🔍", "Admin access": "🔑", "Rebuild every page": "🛠️",
+		"Restore wrestler": "♻️", "Move search suggestions": "💡", "Picture review": "🔍", "Admin access": "🔑", "Rebuild every page": "🛠️",
 	};
 
 	/** A button's content: its emoji (if it has one) and its text. */
@@ -1355,6 +1414,19 @@
 	}
 
 	function attachMenus() {
+		// Moves page: an Edit button at the end of the suggested searches.
+		var search = document.querySelector(".movesearch");
+		if (search) {
+			var chips = search.querySelector(".movesearch-suggestions");
+			if (!chips) { // no suggestions yet: make room for the button
+				chips = h("div", { class: "movesearch-suggestions" });
+				var input = document.getElementById("moveSearch");
+				input.parentNode.insertBefore(chips, input.nextSibling);
+			}
+			chips.appendChild(h("button", { type: "button", class: "aem-menu-btn aem-edit-suggestions",
+				title: "Edit the suggested searches", onclick: dialogMoveSuggestions }, labelled("Edit suggestions", "Edit")));
+		}
+
 		document.querySelectorAll(".pfp[data-wrestler-id]").forEach(function (el) {
 			var w = wrestlerById(el.dataset.wrestlerId);
 			if (w) attachMenu(el, w.name, function () { return wrestlerActions(w); });

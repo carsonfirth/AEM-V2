@@ -7,8 +7,10 @@
  *   3. Lazy video loading: each <video> starts with its URL in
  *      <source data-src>, and the real src is only set when the video is
  *      about to scroll into view. This keeps bandwidth (and cost) down.
+ *   4. The Moves page's search over every wrestler's moves.
  *
- * No data is fetched from any API: everything is already in the HTML.
+ * No API is called. Everything is in the HTML, except the Moves page's move
+ * index, a static file (/moves/index.json) rebuilt with the pages.
  */
 (function () {
 	"use strict";
@@ -180,7 +182,6 @@
 	// or Space.
 	var reduceMotion = window.matchMedia &&
 		window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	var videos = Array.prototype.slice.call(document.querySelectorAll("video.lazy"));
 
 	function loadVideo(video) {
 		var sources = video.querySelectorAll("source[data-src]");
@@ -197,65 +198,438 @@
 		if (p && p.catch) p.catch(function () { /* autoplay refused: stays paused */ });
 	}
 
-	if (reduceMotion) {
-		videos.forEach(function (video) {
-			video.autoplay = false;
-			video.removeAttribute("autoplay");
-			video.removeAttribute("poster"); // show the first frame instead of black
-			video.preload = "none";
-			var box = video.parentNode;
-			box.classList.add("tap-to-play");
-			box.setAttribute("role", "button");
-			box.setAttribute("tabindex", "0");
+	function tapToPlay(video) {
+		video.autoplay = false;
+		video.removeAttribute("autoplay");
+		video.removeAttribute("poster"); // show the first frame instead of black
+		video.preload = "none";
+		var box = video.parentNode;
+		box.classList.add("tap-to-play");
+		box.setAttribute("role", "button");
+		box.setAttribute("tabindex", "0");
+		box.setAttribute("aria-label", "Play " + (video.getAttribute("aria-label") || "video"));
+		var toggle = function () {
+			if (video.dataset.loaded !== "1") loadVideo(video);
+			if (video.paused) {
+				play(video);
+			} else {
+				video.pause();
+			}
+		};
+		video.addEventListener("play", function () {
+			box.classList.add("playing");
+			box.setAttribute("aria-label", "Pause " + (video.getAttribute("aria-label") || "video"));
+		});
+		video.addEventListener("pause", function () {
+			box.classList.remove("playing");
 			box.setAttribute("aria-label", "Play " + (video.getAttribute("aria-label") || "video"));
-			var toggle = function () {
-				if (video.dataset.loaded !== "1") loadVideo(video);
-				if (video.paused) {
-					play(video);
-				} else {
-					video.pause();
-				}
-			};
-			video.addEventListener("play", function () {
-				box.classList.add("playing");
-				box.setAttribute("aria-label", "Pause " + (video.getAttribute("aria-label") || "video"));
-			});
-			video.addEventListener("pause", function () {
-				box.classList.remove("playing");
-				box.setAttribute("aria-label", "Play " + (video.getAttribute("aria-label") || "video"));
-			});
-			box.addEventListener("click", function (e) {
-				if (e.target.closest && e.target.closest(".aem-hover")) return; // admin menus
+		});
+		box.addEventListener("click", function (e) {
+			if (e.target.closest && e.target.closest(".aem-hover")) return; // admin menus
+			toggle();
+		});
+		box.addEventListener("keydown", function (e) {
+			if (e.target !== box) return;
+			if (e.key === "Enter" || e.key === " ") {
+				e.preventDefault();
 				toggle();
-			});
-			box.addEventListener("keydown", function (e) {
-				if (e.target !== box) return;
-				if (e.key === "Enter" || e.key === " ") {
-					e.preventDefault();
-					toggle();
-				}
-			});
+			}
 		});
 	}
 
-	if ("IntersectionObserver" in window) {
-		var observer = new IntersectionObserver(function (entries) {
-			entries.forEach(function (entry) {
-				var video = entry.target;
-				if (entry.isIntersecting) {
-					if (video.dataset.loaded !== "1") {
-						if (reduceMotion) video.preload = "metadata"; // just enough for the first frame
-						loadVideo(video);
-					} else if (!reduceMotion) {
-						play(video); // back on screen: resume
-					}
-				} else if (video.dataset.loaded === "1" && !video.paused) {
-					video.pause(); // off screen
+	var observer = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+		entries.forEach(function (entry) {
+			var video = entry.target;
+			if (entry.isIntersecting) {
+				if (video.dataset.loaded !== "1") {
+					if (reduceMotion) video.preload = "metadata"; // just enough for the first frame
+					loadVideo(video);
+				} else if (!reduceMotion) {
+					play(video); // back on screen: resume
 				}
+			} else if (video.dataset.loaded === "1" && !video.paused) {
+				video.pause(); // off screen
+			}
+		});
+	}, { rootMargin: "200px 0px" }) : null; // load just before it is visible
+
+	/** Set up the lazy videos inside `root` (the page, or new search results). */
+	function watchVideos(root) {
+		var found = root.querySelectorAll("video.lazy");
+		for (var i = 0; i < found.length; i++) {
+			if (found[i].dataset.watched === "1") continue;
+			found[i].dataset.watched = "1";
+			if (reduceMotion) tapToPlay(found[i]);
+			if (observer) {
+				observer.observe(found[i]);
+			} else {
+				loadVideo(found[i]); // very old browsers: load everything
+			}
+		}
+	}
+
+	/** Stop watching videos that are about to be removed from the page. */
+	function forgetVideos(root) {
+		if (!observer) return;
+		var found = root.querySelectorAll("video");
+		for (var i = 0; i < found.length; i++) {
+			found[i].pause();
+			observer.unobserve(found[i]);
+		}
+	}
+
+	watchVideos(document);
+
+	// ---- 4. Moves page: search every wrestler's moves ---------------------
+	// The page downloads one index of every move (render.move_index) the
+	// first time it's needed, then searches it on the device: no server work
+	// per search.
+	//
+	// Matching: a search needs 3+ letters. Each typed word must match the
+	// START of a word in the move's name, ignoring capitals, accents and
+	// punctuation; spaces inside the name don't matter, so "brainbuster"
+	// finds "Brain Buster" and "brain" finds "Brainbuster", but "buster"
+	// doesn't.
+	//
+	// Leaving things out (for comparing just a few wrestlers):
+	//   -word            hides moves, wrestlers and teams with a word starting
+	//                    with "word" (e.g. -avalanche)
+	//   -"Exact Name"    hides that exact wrestler, team or move name
+	//                    (capitals, accents and spaces still don't matter)
+	// The × on a wrestler heading or a video adds the second kind for you.
+	// What's hidden is listed as chips under the box: click one to bring it
+	// back, or "Clear filters" to bring everything back.
+	//
+	// Results are grouped by wrestler (A-Z) under their linked name; a
+	// tag-team move is grouped under the team. Groups sit side by side when
+	// there's room. A wrestler's Variants are left out when they have other
+	// matching moves, and shown when variants are all they have. Videos come
+	// 24 at a time ("Show more"); like every other page, a video only
+	// downloads when it scrolls into view. Move names are in the videos (V1)
+	// or over them (V2), so they aren't repeated as text.
+	var box = document.querySelector(".movesearch");
+	if (box) movesPage(box);
+
+	function movesPage(box) {
+		var MIN_LETTERS = 3, PAGE = 24, DELAY = 250;
+		var input = document.getElementById("moveSearch");
+		var status = box.querySelector(".movesearch-status");
+		var filters = box.querySelector(".movesearch-filters");
+		var results = box.querySelector(".movesearch-results");
+		var more = box.querySelector(".movesearch-more");
+		var root = box.getAttribute("data-root") || "/";
+		var data = null, loading = null, matches = [], shown = 0, timer = null;
+		var lastGroup = null, lastSet = null; // where "Show more" continues
+
+		function fold(text) {
+			var s = String(text).toLowerCase();
+			if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+			return s.replace(/[^a-z0-9]+/g, " ").trim();
+		}
+
+		/** A name ready for matching: folded, and its words joined with where each starts. */
+		function words(name) {
+			var list = fold(name).split(" ").filter(Boolean);
+			var joined = "", starts = [];
+			list.forEach(function (w) { starts.push(joined.length); joined += w; });
+			return { folded: list.join(" "), joined: joined, starts: starts };
+		}
+
+		function prepare(raw) {
+			return {
+				people: raw.w.map(function (p) {
+					return { name: p[0], path: p[1], alumni: p[2], match: words(p[0]) };
+				}),
+				moves: raw.m.map(function (m) {
+					return { name: m[0], match: words(m[0]), version: m[1], video: m[2], who: m[3],
+						team: m[4], teamMatch: m[4] ? words(m[4]) : null, variant: m[5] === 1 };
+				}),
+			};
+		}
+
+		function load() {
+			if (!loading) {
+				loading = fetch(box.getAttribute("data-index"))
+					.then(function (r) {
+						if (!r.ok) throw new Error("HTTP " + r.status);
+						return r.json();
+					})
+					.then(function (raw) { data = prepare(raw); return data; });
+				loading.catch(function () { loading = null; }); // let a later search retry
+			}
+			return loading;
+		}
+
+		/** Does `word` match the start of a word in `w` (spaces inside ignored)? */
+		function startsWord(w, word) {
+			for (var i = 0; i < w.starts.length; i++) {
+				if (w.joined.substr(w.starts[i], word.length) === word) return true;
+			}
+			return false;
+		}
+
+		/**
+		 * The search box's text as terms: [{exclude, phrase, text}]. Quoted text
+		 * is one term; a leading "-" makes a term an exclusion.
+		 */
+		function parse(query) {
+			var terms = [], re = /(-?)(?:"([^"]*)"?|(\S+))/g, m;
+			while ((m = re.exec(query))) {
+				var phrase = m[2] !== undefined;
+				var text = phrase ? m[2] : m[3];
+				if (!m[1] && !phrase && text.charAt(0) === "-") continue; // a lone "-"
+				if (!fold(text)) continue;
+				terms.push({ exclude: m[1] === "-", phrase: phrase, text: text.trim() });
+			}
+			return terms;
+		}
+
+		/** The query with the exclusions dropped (all, or just one). */
+		function withoutExclusions(query, only) {
+			return parse(query).filter(function (t) {
+				return !t.exclude || (only && fold(t.text) !== fold(only));
+			}).map(function (t) {
+				return (t.exclude ? "-" : "") + (t.phrase || /\s/.test(t.text) ? '"' + t.text + '"' : t.text);
+			}).join(" ");
+		}
+
+		function hits(term, w) {
+			var f = fold(term.text);
+			// An exact name ignores spaces too: -"brainbuster" also hides "Brain Buster".
+			return term.phrase ? w.joined === f.replace(/ /g, "") :
+				f.split(" ").every(function (x) { return startsWord(w, x); });
+		}
+
+		/** Matching moves, grouped: [{sortName, team, who, moves}], A-Z. */
+		function search(terms) {
+			var want = [], hide = terms.filter(function (t) { return t.exclude; });
+			terms.forEach(function (t) {
+				if (!t.exclude) want = want.concat(fold(t.text).split(" ").filter(Boolean));
 			});
-		}, { rootMargin: "200px 0px" }); // load just before it is visible
-		videos.forEach(function (v) { observer.observe(v); });
-	} else {
-		videos.forEach(loadVideo); // very old browsers: load everything
+			var whole = want.join(" ");
+			// Exact name first, then names that start with the search, then the rest (A-Z).
+			function rank(m) { return m.match.folded === whole ? 0 : m.match.folded.indexOf(whole) === 0 ? 1 : 2; }
+			function hidden(m) {
+				return hide.some(function (t) {
+					return hits(t, m.match) || (m.teamMatch && hits(t, m.teamMatch)) ||
+						m.who.some(function (i) { return hits(t, data.people[i].match); });
+				});
+			}
+			var groups = {};
+			data.moves.forEach(function (m, i) {
+				if (!want.every(function (w) { return startsWord(m.match, w); }) || hidden(m)) return;
+				var key = m.team ? "t:" + m.team + ":" + m.who.join(",") : "w:" + m.who[0];
+				var g = groups[key];
+				if (!g) {
+					var label = m.team || data.people[m.who[0]].name;
+					g = groups[key] = { sortName: fold(label), label: label, team: m.team, who: m.who, moves: [] };
+				}
+				g.moves.push({ m: m, order: [rank(m), i] });
+			});
+			return Object.keys(groups).map(function (k) { return groups[k]; })
+				.map(function (g) {
+					// Variants only when there's nothing else for this wrestler (or team).
+					var main = g.moves.filter(function (x) { return !x.m.variant; });
+					var keep = main.length ? main : g.moves;
+					g.moves = keep.sort(function (a, b) { return a.order[0] - b.order[0] || a.order[1] - b.order[1]; })
+						.map(function (x) { return x.m; });
+					return g;
+				})
+				.sort(function (a, b) { return a.sortName < b.sortName ? -1 : a.sortName > b.sortName ? 1 : 0; });
+		}
+
+		function el(tag, cls, text) {
+			var e = document.createElement(tag);
+			if (cls) e.className = cls;
+			if (text !== undefined) e.textContent = text;
+			return e;
+		}
+
+		/** An × button that hides `name` (adds -"name" to the search). */
+		function excludeButton(name, what) {
+			var b = el("button", "movesearch-x", "\u00d7");
+			b.type = "button";
+			b.title = "Hide " + what;
+			b.setAttribute("aria-label", "Hide " + what);
+			b.addEventListener("click", function (e) {
+				e.stopPropagation(); // not a play/pause tap on the video
+				var q = withoutExclusions(input.value, name) + ' -"' + name.replace(/"/g, "") + '"';
+				input.value = q.trim();
+				run(input.value);
+				status.focus(); // say what's shown now; the button itself is gone
+			});
+			return b;
+		}
+
+		function personLink(i) {
+			var p = data.people[i];
+			var a = el("a", "credit-name", p.name);
+			a.href = root + encodeURI(p.path) + "/";
+			var frag = document.createDocumentFragment();
+			frag.appendChild(a);
+			if (p.alumni) frag.appendChild(el("span", "credit-alumni", " (alumni)"));
+			return frag;
+		}
+
+		function card(m) {
+			var item = el("div", "video movesearch-item" + (m.version === 2 ? " v2" : ""));
+			var video = el("video", "lazy");
+			video.setAttribute("height", "400");
+			video.muted = true;
+			video.setAttribute("muted", "");
+			video.setAttribute("autoplay", "");
+			video.setAttribute("loop", "");
+			video.setAttribute("playsinline", "");
+			video.setAttribute("preload", "none");
+			video.setAttribute("poster", "/Black_square.jpg");
+			video.setAttribute("aria-label", m.name);
+			var source = el("source");
+			source.setAttribute("data-src", "/media/" + m.video);
+			source.setAttribute("type", "video/mp4");
+			video.appendChild(source);
+			item.appendChild(video);
+			if (m.version === 2) {
+				var label = el("div", "move-label");
+				label.setAttribute("aria-hidden", "true");
+				var split = /^(.*\S)\s*(\([^()]*\))$/.exec(m.name);
+				label.appendChild(el("span", "move-main", split ? split[1] : m.name));
+				if (split) {
+					label.classList.add("has-sub");
+					label.appendChild(el("span", "move-sub", split[2]));
+				}
+				item.appendChild(label);
+			}
+			item.appendChild(excludeButton(m.name, "every \u201c" + m.name + "\u201d"));
+			return item;
+		}
+
+		/** The heading above a group: the wrestler (or team and its members), linked. */
+		function groupHeading(g) {
+			var head = el("h3", "movesearch-who");
+			if (g.team) {
+				head.appendChild(el("span", "movesearch-team", g.team));
+				var members = el("span", "movesearch-members");
+				g.who.forEach(function (i, n) {
+					if (n) members.appendChild(document.createTextNode(n === g.who.length - 1 ? " & " : ", "));
+					members.appendChild(personLink(i));
+				});
+				head.appendChild(members);
+			} else {
+				head.appendChild(personLink(g.who[0]));
+			}
+			head.appendChild(excludeButton(g.label, g.label));
+			return head;
+		}
+
+		function showMore() {
+			var next = matches.slice(shown, shown + PAGE);
+			next.forEach(function (x) {
+				if (x.g !== lastGroup) { // a new wrestler: heading, then their videos
+					var section = el("div", "movesearch-group");
+					section.appendChild(groupHeading(x.g));
+					lastSet = el("div", "videoset");
+					section.appendChild(lastSet);
+					results.appendChild(section);
+					lastGroup = x.g;
+				}
+				lastSet.appendChild(card(x.m));
+			});
+			shown += next.length;
+			more.hidden = shown >= matches.length;
+			more.textContent = "Show more (" + (matches.length - shown) + " left)";
+			watchVideos(results);
+			fitMoveLabels();
+		}
+
+		/** The "Hiding:" chips (click one to bring it back) and Clear filters. */
+		function drawFilters(terms) {
+			filters.textContent = "";
+			var hide = terms.filter(function (t) { return t.exclude; });
+			filters.hidden = !hide.length;
+			if (!hide.length) return;
+			filters.appendChild(el("span", "movesearch-filters-label", "Hiding:"));
+			hide.forEach(function (t) {
+				var chip = el("button", "movesearch-chip", t.phrase ? t.text : t.text + "\u2026");
+				chip.type = "button";
+				chip.title = "Show \u201c" + t.text + "\u201d again";
+				chip.setAttribute("aria-label", "Show " + t.text + " again");
+				chip.appendChild(el("span", "movesearch-chip-x", " \u00d7"));
+				chip.addEventListener("click", function () {
+					input.value = withoutExclusions(input.value, t.text);
+					run(input.value);
+					input.focus();
+				});
+				filters.appendChild(chip);
+			});
+			var clearAll = el("button", "movesearch-clear", "Clear filters");
+			clearAll.type = "button";
+			clearAll.addEventListener("click", function () {
+				input.value = withoutExclusions(input.value);
+				run(input.value);
+				input.focus();
+			});
+			filters.appendChild(clearAll);
+		}
+
+		function setStatus(text) {
+			status.textContent = text;
+			status.hidden = !text;
+		}
+
+		function run(query, push) {
+			var q = query.trim();
+			if (push !== false) {
+				var url = location.pathname + (q ? "?q=" + encodeURIComponent(q) : "");
+				history.replaceState(null, "", url);
+			}
+			forgetVideos(results);
+			results.textContent = "";
+			matches = [];
+			shown = 0;
+			lastGroup = lastSet = null;
+			more.hidden = true;
+			var terms = parse(q);
+			drawFilters(terms);
+			var letters = terms.filter(function (t) { return !t.exclude; })
+				.map(function (t) { return fold(t.text).replace(/ /g, ""); }).join("");
+			if (letters.length < MIN_LETTERS) {
+				setStatus("Type at least 3 letters of a move's name.");
+				return;
+			}
+			setStatus("Searching\u2026");
+			load().then(function () {
+				if (input.value.trim() !== q) return; // the search changed meanwhile
+				var groups = search(terms);
+				matches = [];
+				groups.forEach(function (g) {
+					g.moves.forEach(function (m) { matches.push({ g: g, m: m }); });
+				});
+				var n = matches.length, who = groups.length;
+				var shownQuery = withoutExclusions(q);
+				setStatus(n ? n + (n === 1 ? " move" : " moves") + " from " + who + (who === 1 ? " wrestler" : " wrestlers") +
+					" match \u201c" + shownQuery + "\u201d." : "No moves match \u201c" + shownQuery + "\u201d.");
+				showMore();
+			}, function () {
+				setStatus("The move list couldn't be loaded. Check your connection and try again.");
+			});
+		}
+
+		input.addEventListener("input", function () {
+			clearTimeout(timer);
+			timer = setTimeout(function () { run(input.value); }, DELAY);
+		});
+		more.addEventListener("click", showMore);
+		box.querySelectorAll(".suggestion").forEach(function (a) {
+			a.addEventListener("click", function (e) {
+				e.preventDefault();
+				input.value = a.textContent;
+				run(input.value);
+			});
+		});
+		var start = new URLSearchParams(location.search).get("q");
+		if (start) {
+			input.value = start;
+			run(start, false);
+		}
 	}
 })();

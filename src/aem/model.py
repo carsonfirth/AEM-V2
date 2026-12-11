@@ -253,6 +253,8 @@ class Site:
     wrestlers: list[Wrestler] = field(default_factory=list)
     teams: list[Team] = field(default_factory=list)
     removed: list[Removed] = field(default_factory=list)
+    # Searches offered as one-click chips on the Moves page ("Brainbuster").
+    move_suggestions: list[str] = field(default_factory=list)
 
     # ---- construction -------------------------------------------------
     @classmethod
@@ -272,6 +274,7 @@ class Site:
             "wrestlers": [w.to_dict() for w in self.wrestlers],
             "teams": [t.to_dict() for t in self.teams],
             "removed": [r.to_dict() for r in self.removed],
+            "moveSuggestions": list(self.move_suggestions),
         }
 
     @classmethod
@@ -286,6 +289,7 @@ class Site:
             wrestlers=[Wrestler.from_dict(w) for w in data.get("wrestlers", [])],
             teams=[Team.from_dict(t) for t in data.get("teams", [])],
             removed=[Removed.from_dict(r) for r in data.get("removed", [])],
+            move_suggestions=[str(s) for s in data.get("moveSuggestions", [])],
         )
 
     # ---- lookups ------------------------------------------------------

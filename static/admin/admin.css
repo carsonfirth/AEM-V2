@@ -256,3 +256,13 @@ body.aem-editing .teamheading.aem-editable > .aem-hover {
 	.aem-brand, .aem-user, .aem-toolbar > .aem-grow { display: none; }
 	.aem-dialog { padding: 12px 14px; }
 }
+
+/* Moves page: the suggestions' Edit button, shown in Edit Mode only. */
+.aem-edit-suggestions {
+	align-self: center;
+	font-size: 13px;
+}
+
+body:not(.aem-editing) .aem-edit-suggestions {
+	display: none;
+}

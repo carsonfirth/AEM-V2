@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Search the moves of every All Elite Wrestling star and compare how different wrestlers do the same move." />
+	<link rel="canonical" href="https://example.test/moves/" />
+	<link rel="icon" href="/favicon.ico" />
+	<link rel="stylesheet" href="/style.css" />
+	<title>All Elite Moves: Search Moves</title>
+
+	<!-- Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-45DZXZZWFM"></script>
+	<script src="/ga.js" data-ga-id="G-45DZXZZWFM"></script>
+</head>
+<body data-page="moves">
+	<header>
+		<a href="/"><img class="logo" src="/Graphics/allelitemoves.png" alt="All Elite Moves home" height="171" /></a>
+		<h1 class="visually-hidden">All Elite Moves: Search Moves</h1>
+	</header>
+	<nav id="navbar">
+		<div class="navlinks">
+		<a class="navitem" href="/">Home</a>
+		<a class="navitem" href="/alumni.html">Alumni</a>
+		</div>
+	</nav>
+	<section class="movesearch" data-index="/moves/index.json" data-root="/">
+		<h2 class="textheading">Search Moves</h2>
+		<input class="searchfield movesearch-input" type="search" id="moveSearch" placeholder="Search a move, e.g. Brainbuster" aria-label="Search moves" autocomplete="off" />
+		<div class="movesearch-filters" hidden></div>
+		<p class="empty movesearch-status" role="status" tabindex="-1">Type at least 3 letters of a move's name.</p>
+		<div class="movesearch-results"></div>
+		<p class="movesearch-more-row"><button type="button" class="navitem movesearch-more" hidden>Show more</button></p>
+	</section>
+	<footer>
+		All media is owned by All Elite Wrestling. <br />
+		This page is a noncommercial project for reference and educational purposes only.<br />
+		All Elite Moves is created and maintained by Carson Firth and cajunrabbit<br />
+		For any inquiries, contact carsonfirth@gmail.com or x.com/cajunrabbit
+		<br /><br /><br />
+		<img class="cf" src="/Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
+	</footer>
+	<script src="/site.js"></script>
+</body>
+</html>
