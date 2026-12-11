@@ -116,6 +116,15 @@ video {
 	width: 100%;
 }
 
+/* The clips are square: keep the box square at any width. With only the
+   height="400" attribute, a phone-narrow video got black bands above and
+   below, and the × and V2 label sat on the bands instead of the picture. */
+.video video {
+	display: block;
+	height: auto;
+	aspect-ratio: 1 / 1;
+}
+
 .textheading {
 	color: white;
 	font-size: x-large;

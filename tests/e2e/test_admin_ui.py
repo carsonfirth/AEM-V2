@@ -498,6 +498,9 @@ def test_edit_mode_shows_every_edit_button_without_hovering(admin):
     page, base, _ = admin
     page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
     buttons = page.locator(".aem-menu-btn")
+    # admin.js adds the buttons once sign-in and the site state have loaded:
+    # wait for them before counting (a slow machine counted 0 here).
+    expect(buttons.first).to_be_attached()
     assert buttons.count() >= 4  # headings, team heading, videos
     for i in range(buttons.count()):
         expect(buttons.nth(i)).to_be_hidden()  # View Mode: none
@@ -984,8 +987,13 @@ def test_small_groups_sit_side_by_side_on_a_computer(server, page):
     tops = [groups.nth(i).bounding_box()["y"] for i in range(3)]
     assert tops[0] < tops[1] < tops[2]  # stacked on a phone
     for i in range(_cards(page).count()):  # and no video is wider than the screen
-        box = _cards(page).nth(i).bounding_box()
+        card = _cards(page).nth(i)
+        box = card.bounding_box()
         assert box["x"] >= 0 and box["x"] + box["width"] <= 390
+        video = card.locator("video").bounding_box()
+        assert abs(video["height"] - video["width"]) < 1  # square: no bands above and below
+        x = card.locator(".movesearch-x").bounding_box()
+        assert video["y"] <= x["y"] <= video["y"] + 12  # the × sits on the picture
 
 
 def test_suggestions_are_edited_in_the_editor_and_fill_the_search(admin):
