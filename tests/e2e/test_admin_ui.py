@@ -832,7 +832,7 @@ def test_moves_search_headings_for_teams_and_alumni(server, page):
     expect(head.get_by_role("link")).to_have_text(["Isiah Kassidy", "Marq Quen"])
     expect(_cards(page).locator(".move-label")).to_have_count(0)  # V1: the name is in the video
     box.fill("doctor")
-    expect(head).to_contain_text("Willow Nightingale (alumni)")
+    expect(head).to_have_text("Willow Nightingale")  # no "(alumni)": not needed here
     expect(_cards(page).locator(".move-label")).to_have_text("Doctor Bomb #2 'Topé'")  # V2 overlay
 
 
@@ -848,7 +848,7 @@ def test_a_team_named_after_its_members_shows_just_the_names(server, page):
     head = page.locator(".movesearch-who")
     expect(head.locator(".credit-name")).to_have_text(["Aaron Solo", "Marq Quen"])
     expect(head.locator(".movesearch-team")).to_have_count(0)  # not "Aaron Solo & Marq Quen" twice
-    expect(page.locator(".movesearch-status")).to_have_text("1 move from 1 team match \u201cdouble stomp\u201d.")
+    expect(page.locator(".movesearch-status")).to_have_text("1 move from 2 wrestlers and 1 tag team match \u201cdouble stomp\u201d.")
 
 
 def test_moves_search_groups_by_wrestler_a_to_z(server, page):
@@ -1032,3 +1032,79 @@ def test_videos_line_up_beside_a_two_line_team_heading(server, page):
     expect(page.locator(".movesearch-members")).to_be_visible()  # Private Party, then its members
     tops = [_cards(page).nth(i).bounding_box()["y"] for i in range(2)]
     assert abs(tops[0] - tops[1]) < 1  # side by side, and level
+
+
+def test_counts_wrestlers_once_each_and_tag_teams_separately(server, page):
+    base, app = server
+    site, version = app.store.load_site()
+    cat = site.categories[0].id
+    team_cat = next(c.id for c in site.categories if c.kind == "team")
+    ops.add_move(site, ops.Owner("wrestler", "w_marq"), cat, 1, f"media/{7100:064x}.mp4", "Canadian Destroyer")
+    ops.add_move(site, ops.Owner("team", "t_pp"), team_cat, 1, f"media/{7101:064x}.mp4", "Double Canadian Destroyer")
+    app.store.save_site(site, version)
+    app.full_rebuild()
+    _moves(page, base).fill("canadian destroyer")
+    # Marq solo + Private Party (Isiah & Marq): 2 moves, 2 wrestlers (Marq once), 1 tag team.
+    expect(page.locator(".movesearch-status")).to_have_text(
+        "2 moves from 2 wrestlers and 1 tag team match \u201ccanadian destroyer\u201d.")
+
+
+def test_exact_matches_whole_move_names_by_quotes_or_the_switch(server, page):
+    base, app = server
+    _brainbusters(app)
+    box = _moves(page, base)
+    exact = page.get_by_role("button", name="Exact")
+    box.fill('brainbuster -"Isiah Kassidy"')
+    expect(_cards(page)).to_have_count(3)
+    expect(exact).to_have_attribute("aria-pressed", "false")
+    exact.click()  # quotes the search, keeps what's hidden
+    expect(box).to_have_value('"brainbuster" -"Isiah Kassidy"')
+    expect(exact).to_have_attribute("aria-pressed", "true")
+    expect(_cards(page)).to_have_count(2)  # Aaron's and Marq's Brainbuster, not "Avalanche Brainbuster"
+    expect(page.locator(".movesearch-status")).to_have_text(
+        "2 moves from 2 wrestlers match \u201cbrainbuster\u201d exactly.")
+    exact.click()
+    expect(box).to_have_value('brainbuster -"Isiah Kassidy"')
+    expect(_cards(page)).to_have_count(3)
+    box.fill('"brain buster"')  # typed quotes work too, and turn the switch on
+    expect(exact).to_have_attribute("aria-pressed", "true")
+    expect(_cards(page)).to_have_count(3)  # spaces don't matter: Brainbuster and Brain Buster
+
+
+def _search_roster(page, url, term):
+    page.goto(url)
+    page.fill("#searchInput", term)
+    return page.locator(".othermatch")
+
+
+def test_no_match_here_offers_wrestlers_from_the_other_page(server, page):
+    base, _ = server
+    other = _search_roster(page, base + "/", "willow")  # alumni, searched on Main
+    expect(page.locator(".nomatch")).to_be_visible()
+    chip = other.locator(".othermatch-chip")
+    expect(chip).to_have_text("Willow Nightingalein Alumni \u2192")
+    chip.click()
+    page.wait_for_url("**/women/Willow%20Nightingale/")
+    other = _search_roster(page, base + "/alumni.html", "aaron")  # and the other way
+    expect(other.locator(".othermatch-chip")).to_have_text("Aaron Soloin Main \u2192")
+    page.fill("#searchInput", "nobody at all")
+    expect(other).to_be_hidden()
+    page.fill("#searchInput", "willow")  # matches here: nothing offered
+    expect(other).to_be_hidden()
+
+
+def test_did_you_mean_shows_three_then_a_link_to_the_rest(server, page):
+    base, app = server
+    site, version = app.store.load_site()
+    for name in ["Hardy One", "Hardy Two", "Hardy Three", "Hardy Four", "Hardy Five"]:
+        ops.add_wrestler(site, name, "men", "alumni")
+    app.store.save_site(site, version)
+    app.full_rebuild()
+    other = _search_roster(page, base + "/", "hardy")
+    expect(other.locator(".othermatch-chip")).to_have_count(3)
+    more = other.locator(".othermatch-more")
+    expect(more).to_have_text("+2 more in Alumni \u2192")
+    more.click()
+    page.wait_for_url("**/alumni.html?q=hardy")
+    expect(page.locator("#searchInput")).to_have_value("hardy")
+    expect(page.locator(".pfp:visible")).to_have_count(5)

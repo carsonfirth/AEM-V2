@@ -43,4 +43,7 @@
 {{ tiles(women) }}	</div>
 	</section>
 	<p class="empty nomatch" hidden>No wrestlers match your search.</p>
+{# When nothing here matches, site.js looks on the other page (Main <-> Alumni)
+   and offers what it finds as "Did you mean" chips. #}
+	<div class="othermatch" hidden data-other-url="{{ root }}{% if page == 'home' %}alumni.html{% endif %}" data-other-name="{% if page == 'home' %}Alumni{% else %}Main{% endif %}"></div>
 {% endblock %}

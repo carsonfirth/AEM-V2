@@ -5,7 +5,8 @@
   shows matching videos, 24 at a time, each credited to its wrestler(s).
   Suggestions are clickable searches the editors choose (in the editor:
   Edit Mode > "Edit suggestions" on this page). "Hiding:" chips list what the
-  search leaves out (-word, -"Exact Name"). The search is kept in the address
+  search leaves out (-word, -"Exact Name"). The Exact switch puts the search
+  in quotes, which matches whole move names only. The search is kept in the address
   (?q=...), so it can be shared.
 #}
 {% extends "base.html" %}
@@ -18,7 +19,10 @@
 {% block content %}
 	<section class="movesearch" data-index="{{ index_url }}" data-root="{{ root }}">
 		<h2 class="textheading">Search Moves</h2>
-		<input class="searchfield movesearch-input" type="search" id="moveSearch" placeholder="Search a move, e.g. Brainbuster" aria-label="Search moves" autocomplete="off" />
+		<div class="movesearch-bar">
+			<input class="searchfield movesearch-input" type="search" id="moveSearch" placeholder="Search a move, e.g. Brainbuster" aria-label="Search moves" autocomplete="off" />
+			<button type="button" class="movesearch-exact" aria-pressed="false" title="Only moves with exactly this name">Exact</button>
+		</div>
 {% if suggestions %}
 		<div class="movesearch-suggestions" role="group" aria-label="Suggested searches">
 			<span class="movesearch-suggestions-label">Try</span>

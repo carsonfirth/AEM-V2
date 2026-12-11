@@ -26,7 +26,10 @@
 	</nav>
 	<section class="movesearch" data-index="/moves/index.json" data-root="/">
 		<h2 class="textheading">Search Moves</h2>
-		<input class="searchfield movesearch-input" type="search" id="moveSearch" placeholder="Search a move, e.g. Brainbuster" aria-label="Search moves" autocomplete="off" />
+		<div class="movesearch-bar">
+			<input class="searchfield movesearch-input" type="search" id="moveSearch" placeholder="Search a move, e.g. Brainbuster" aria-label="Search moves" autocomplete="off" />
+			<button type="button" class="movesearch-exact" aria-pressed="false" title="Only moves with exactly this name">Exact</button>
+		</div>
 		<div class="movesearch-filters" hidden></div>
 		<p class="empty movesearch-status" role="status" tabindex="-1">Type at least 3 letters of a move's name.</p>
 		<div class="movesearch-results"></div>

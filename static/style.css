@@ -547,6 +547,67 @@ h3.teamheading {
 	}
 }
 
+/* Home/Alumni: "Did you mean  [(pic) Jeff Hardy  in Alumni →] … +2 more" when
+   nothing on this page matches but the other page has someone. */
+.othermatch {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin: 14px auto 0;
+	padding: 0 12px;
+	font: 15px "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #aaa;
+}
+
+.othermatch[hidden] {
+	display: none;
+}
+
+.othermatch-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: #f1dfa0;
+	font-weight: 600;
+	text-decoration: none;
+	background: #1b1b1b;
+	border: 1px solid #3a3a3a;
+	border-radius: 999px;
+	padding: 4px 14px 4px 4px;
+}
+
+.othermatch-chip img {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.othermatch-where {
+	color: #888;
+	font-weight: 400;
+	font-size: 13px;
+}
+
+.othermatch-more {
+	color: #ccc;
+	font-size: 14px;
+	text-decoration: none;
+	padding: 6px 8px;
+}
+
+.othermatch-chip:hover,
+.othermatch-chip:focus-visible,
+.othermatch-more:hover,
+.othermatch-more:focus-visible {
+	color: #fff;
+	border-color: #b19534;
+	outline: none;
+	text-decoration: underline;
+}
+
 /* ---- Moves page (/moves/): search every wrestler's moves -------------- */
 .movesearch {
 	text-align: center;
@@ -554,9 +615,65 @@ h3.teamheading {
 }
 
 .movesearch-input {
-	width: min(560px, 100%);
+	width: 100%;
+	box-sizing: border-box;
 	font-size: 18px;
-	padding: 12px 22px;
+	padding: 12px 92px 12px 22px; /* room on the right for the Exact switch */
+}
+
+/* The box with the Exact switch sat inside its right end. */
+.movesearch-bar {
+	position: relative;
+	width: min(560px, 100%);
+	margin: 0 auto;
+}
+
+/* Exact: a small switch, grey when off, gold when on (aria-pressed). */
+.movesearch-exact {
+	position: absolute;
+	right: 9px;
+	top: 50%;
+	transform: translateY(-50%);
+	font: 600 12px/1 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	color: #8a8a8a;
+	background: #1f1f1f;
+	border: 1px solid #3a3a3a;
+	border-radius: 999px;
+	padding: 6px 10px 6px 22px;
+	cursor: pointer;
+}
+
+.movesearch-exact::before { /* the switch's dot */
+	content: "";
+	position: absolute;
+	left: 9px;
+	top: 50%;
+	width: 7px;
+	height: 7px;
+	margin-top: -4px;
+	border-radius: 50%;
+	border: 1px solid #777;
+	box-sizing: border-box;
+}
+
+.movesearch-exact:hover,
+.movesearch-exact:focus-visible {
+	color: #ddd;
+	border-color: #b19534;
+	outline: none;
+}
+
+.movesearch-exact[aria-pressed="true"] {
+	color: #f1dfa0;
+	background: #2a2311;
+	border-color: #b19534;
+}
+
+.movesearch-exact[aria-pressed="true"]::before {
+	background: #d8b64a;
+	border-color: #d8b64a;
 }
 
 /* Suggested searches: "Try  [🔍 Brainbuster] [🔍 Canadian Destroyer]" as
@@ -637,7 +754,7 @@ h3.teamheading {
 	flex-wrap: wrap;
 	justify-content: center;
 	align-items: flex-start;
-	gap: 8px 40px;
+	gap: 8px 64px; /* wider between wrestlers than between one wrestler's videos */
 	margin: 0 4%;
 }
 
@@ -663,10 +780,9 @@ h3.teamheading {
 .movesearch-who {
 	font: 800 26px/1.2 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	letter-spacing: 0.5px;
-	margin: 0 auto 16px;
-	position: relative;
+	margin: 0 0 16px;
+	align-self: stretch; /* as wide as the group, so its bar spans all its videos */
 	color: #aaa; /* the ", " and " & " between names (black before: invisible) */
-	padding: 0 30px; /* room for the × without pushing the name off centre */
 	box-sizing: border-box;
 	/* site.js makes headings in one row equally tall; the name sits at the
 	   bottom, so the gold bars and videos line up. */
@@ -675,14 +791,23 @@ h3.teamheading {
 	justify-content: flex-end;
 }
 
-.movesearch-who::after { /* the gold bar under section headings */
+/* The name (and the ×, just after it), centred above the group. */
+.movesearch-who-name {
+	position: relative;
+	align-self: center;
+	padding: 0 30px; /* room for the × without pushing the name off centre */
+}
+
+/* A gold line under the name as wide as the group, fading at the ends, so
+   it's clear which videos belong to whom. */
+.movesearch-who::after {
 	content: "";
 	display: block;
-	width: 64px;
-	height: 3px;
-	margin: 10px auto 0;
-	background: #b19534;
-	border-radius: 2px;
+	width: 100%;
+	height: 2px;
+	margin-top: 10px;
+	opacity: 0.8;
+	background: linear-gradient(90deg, transparent, #b19534 12%, #b19534 88%, transparent);
 }
 
 .movesearch-who a {
@@ -706,13 +831,6 @@ h3.teamheading {
 	font-size: 17px;
 	font-weight: 600;
 	margin-top: 4px;
-}
-
-.credit-alumni {
-	color: #999;
-	font-size: 0.6em;
-	font-weight: 600;
-	vertical-align: middle;
 }
 
 /* The × that hides a wrestler (on the heading) or a move (on the video).
@@ -761,7 +879,7 @@ h3.teamheading {
 .movesearch-who .movesearch-x {
 	position: absolute;
 	right: 0;
-	bottom: 18px; /* level with the (last line of the) name, above the gold bar */
+	bottom: 4px; /* level with the (last line of the) name */
 }
 
 .movesearch-item .movesearch-x {

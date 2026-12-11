@@ -64,9 +64,7 @@
 		var shown = 0;
 		var tiles = document.getElementsByClassName("pfp");
 		for (var i = 0; i < tiles.length; i++) {
-			var img = tiles[i].getElementsByTagName("img")[0];
-			var text = (img ? img.alt : "") + " | " + (tiles[i].getAttribute("data-teams") || "");
-			var hit = text.toLowerCase().indexOf(term) !== -1;
+			var hit = tileText(tiles[i]).indexOf(term) !== -1;
 			tiles[i].style.display = hit ? "" : "none";
 			if (hit) shown++;
 		}
@@ -92,6 +90,69 @@
 		}
 		var none = document.querySelector(".nomatch");
 		if (none) none.hidden = term === "" || shown > 0;
+		offerOtherPage(term, term !== "" && shown === 0);
+	}
+
+	function tileText(tile) {
+		var img = tile.getElementsByTagName("img")[0];
+		return ((img ? img.alt : "") + " | " + (tile.getAttribute("data-teams") || "")).toLowerCase();
+	}
+
+	// Home <-> Alumni: when nothing on this page matches, look at the other
+	// page's tiles (downloaded once, only when needed) and offer up to 3 as
+	// "Did you mean" chips linking straight to the wrestler, plus "+N more"
+	// opening the other page with the same search.
+	var other = document.querySelector(".othermatch"), otherTiles = null, latest = "";
+	function offerOtherPage(term, wanted) {
+		if (!other) return;
+		latest = term;
+		if (!wanted) { other.hidden = true; return; }
+		if (!otherTiles) {
+			otherTiles = fetch(other.getAttribute("data-other-url"))
+				.then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+				.then(function (html) {
+					var doc = new DOMParser().parseFromString(html, "text/html");
+					return [].slice.call(doc.querySelectorAll(".pfp")).map(function (t) {
+						var a = t.querySelector("a"), img = t.querySelector("img"), plate = t.querySelector(".nameplate");
+						return { text: tileText(t), href: a.getAttribute("href"),
+							picture: img ? img.getAttribute("src") : "", name: plate ? plate.textContent : "" };
+					});
+				});
+			otherTiles.catch(function () { otherTiles = null; }); // try again on the next search
+		}
+		otherTiles.then(function (tiles) {
+			if (term !== latest) return; // the search changed meanwhile
+			var found = tiles.filter(function (t) { return t.text.indexOf(term) !== -1; });
+			other.textContent = "";
+			other.hidden = !found.length;
+			if (!found.length) return;
+			var where = other.getAttribute("data-other-name");
+			var label = document.createElement("span");
+			label.textContent = "Did you mean";
+			other.appendChild(label);
+			found.slice(0, 3).forEach(function (t) {
+				var a = document.createElement("a");
+				a.className = "othermatch-chip";
+				a.href = t.href;
+				var img = document.createElement("img");
+				img.src = t.picture;
+				img.alt = "";
+				a.appendChild(img);
+				a.appendChild(document.createTextNode(t.name));
+				var note = document.createElement("span");
+				note.className = "othermatch-where";
+				note.textContent = "in " + where + " \u2192";
+				a.appendChild(note);
+				other.appendChild(a);
+			});
+			if (found.length > 3) {
+				var more = document.createElement("a");
+				more.className = "othermatch-more";
+				more.href = other.getAttribute("data-other-url") + "?q=" + encodeURIComponent(searchInput.value.trim());
+				more.textContent = "+" + (found.length - 3) + " more in " + where + " \u2192";
+				other.appendChild(more);
+			}
+		}, function () { other.hidden = true; });
 	}
 
 	var searchInput = document.getElementById("searchInput");
@@ -100,6 +161,12 @@
 			filter(searchInput.value.trim().toLowerCase());
 			fitMoveLabels(); // labels that were hidden at load are fitted once shown
 		});
+		// A search passed in the address (from "+N more"): fill the box and run it.
+		var startTerm = new URLSearchParams(location.search).get("q");
+		if (startTerm) {
+			searchInput.value = startTerm;
+			filter(startTerm.trim().toLowerCase());
+		}
 	}
 
 	// ---- 2b. Fit V2 move names to the video ------------------------------
@@ -291,6 +358,10 @@
 	// finds "Brain Buster" and "brain" finds "Brainbuster", but "buster"
 	// doesn't.
 	//
+	// Exact: "Canadian Destroyer" in quotes (or the Exact switch in the box,
+	// which adds and removes the quotes) matches only moves with exactly that
+	// name, so "Diving Canadian Destroyer" is left out.
+	//
 	// Leaving things out (for comparing just a few wrestlers):
 	//   -word            hides moves, wrestlers and teams with a word starting
 	//                    with "word" (e.g. -avalanche)
@@ -321,6 +392,7 @@
 		var results = box.querySelector(".movesearch-results");
 		var more = box.querySelector(".movesearch-more");
 		var suggestions = box.querySelector(".movesearch-suggestions");
+		var exactBtn = box.querySelector(".movesearch-exact");
 		var root = box.getAttribute("data-root") || "/";
 		var data = null, loading = null, matches = [], shown = 0, timer = null;
 		var lastGroup = null, lastSet = null; // where "Show more" continues
@@ -396,9 +468,13 @@
 			return terms;
 		}
 
-		/** The query with the exclusions dropped (all, or just one). */
-		function withoutExclusions(query, only) {
+		/**
+		 * The query with the exclusions dropped (all, or just one); with
+		 * `onlyExclusions`, just the exclusions instead.
+		 */
+		function withoutExclusions(query, only, onlyExclusions) {
 			return parse(query).filter(function (t) {
+				if (onlyExclusions) return t.exclude;
 				return !t.exclude || (only && fold(t.text) !== fold(only));
 			}).map(function (t) {
 				return (t.exclude ? "-" : "") + (t.phrase || /\s/.test(t.text) ? '"' + t.text + '"' : t.text);
@@ -414,11 +490,15 @@
 
 		/** Matching moves, grouped: [{sortName, team, who, moves}], A-Z. */
 		function search(terms) {
-			var want = [], hide = terms.filter(function (t) { return t.exclude; });
+			var want = [], all = [], exact = [], hide = terms.filter(function (t) { return t.exclude; });
 			terms.forEach(function (t) {
-				if (!t.exclude) want = want.concat(fold(t.text).split(" ").filter(Boolean));
+				if (t.exclude) return;
+				var list = fold(t.text).split(" ").filter(Boolean);
+				all = all.concat(list);
+				if (t.phrase) exact.push(list.join("")); // "Exact Name": the whole name, spaces ignored
+				else want = want.concat(list);
 			});
-			var whole = want.join(" ");
+			var whole = all.join(" ");
 			// Exact name first, then names that start with the search, then the rest (A-Z).
 			function rank(m) { return m.match.folded === whole ? 0 : m.match.folded.indexOf(whole) === 0 ? 1 : 2; }
 			function hidden(m, label) {
@@ -432,6 +512,7 @@
 			var groups = {};
 			data.moves.forEach(function (m, i) {
 				if (!want.every(function (w) { return startsWord(m.match, w); })) return;
+				if (!exact.every(function (x) { return m.match.joined === x; })) return;
 				var label = m.team || data.people[m.who[0]].name;
 				if (hidden(m, label)) return;
 				var key = m.team ? "t:" + m.team + ":" + m.who.join(",") : "w:" + m.who[0];
@@ -483,7 +564,6 @@
 			a.href = root + encodeURI(p.path) + "/";
 			var frag = document.createDocumentFragment();
 			frag.appendChild(a);
-			if (p.alumni) frag.appendChild(el("span", "credit-alumni", " (alumni)"));
 			return frag;
 		}
 
@@ -550,7 +630,7 @@
 			} else {
 				head.appendChild(personLink(g.who[0]));
 			}
-			h3.appendChild(excludeButton(g.label, g.label));
+			head.appendChild(excludeButton(g.label, g.label));
 			return h3;
 		}
 
@@ -626,6 +706,26 @@
 			filters.appendChild(clearAll);
 		}
 
+		/** The Exact switch is on when everything searched for is in quotes. */
+		function syncExact(terms) {
+			if (!exactBtn) return;
+			var wanted = terms.filter(function (t) { return !t.exclude; });
+			exactBtn.setAttribute("aria-pressed", String(!!wanted.length && wanted.every(function (t) { return t.phrase; })));
+		}
+
+		/** Exact on: the searched words become one "quoted" name; off: the quotes go. */
+		function toggleExact() {
+			var terms = parse(input.value);
+			var wanted = terms.filter(function (t) { return !t.exclude; });
+			var on = exactBtn.getAttribute("aria-pressed") !== "true";
+			var text = wanted.map(function (t) { return t.text; }).join(" ");
+			var rest = withoutExclusions(input.value, null, true);
+			input.value = ((text ? (on ? '"' + text + '"' : text) : "") + (rest ? " " + rest : "")).trim();
+			exactBtn.setAttribute("aria-pressed", String(on));
+			if (text) run(input.value);
+			input.focus();
+		}
+
 		function setStatus(text) {
 			status.textContent = text;
 			status.hidden = !text;
@@ -646,6 +746,7 @@
 			if (suggestions) suggestions.hidden = !!q; // they've chosen; clear the box to see them again
 			var terms = parse(q);
 			drawFilters(terms);
+			syncExact(terms);
 			var letters = terms.filter(function (t) { return !t.exclude; })
 				.map(function (t) { return fold(t.text).replace(/ /g, ""); }).join("");
 			if (letters.length < MIN_LETTERS) {
@@ -660,11 +761,21 @@
 				groups.forEach(function (g) {
 					g.moves.forEach(function (m) { matches.push({ g: g, m: m }); });
 				});
-				var n = matches.length, who = groups.length;
-				var anyTeam = groups.some(function (g) { return g.team; });
-				var shownQuery = withoutExclusions(q);
-				setStatus(n ? n + (n === 1 ? " move" : " moves") + " from " + who + (anyTeam ? (who === 1 ? " team" : " wrestlers and teams") : who === 1 ? " wrestler" : " wrestlers") +
-					" match \u201c" + shownQuery + "\u201d." : "No moves match \u201c" + shownQuery + "\u201d.");
+				// Wrestlers counts everyone who does a shown move, solo or in a team
+				// (once each); tag teams counts the teams.
+				var people = {}, teams = 0;
+				groups.forEach(function (g) {
+					g.who.forEach(function (i) { people[i] = true; });
+					if (g.team) teams++;
+				});
+				var n = matches.length, who = Object.keys(people).length;
+				var wanted = terms.filter(function (t) { return !t.exclude; });
+				var isExact = wanted.length && wanted.every(function (t) { return t.phrase; });
+				var shownQuery = "\u201c" + wanted.map(function (t) { return t.text; }).join(" ") + "\u201d" +
+					(isExact ? " exactly" : "");
+				setStatus(n ? n + (n === 1 ? " move" : " moves") + " from " + who + (who === 1 ? " wrestler" : " wrestlers") +
+					(teams ? " and " + teams + (teams === 1 ? " tag team" : " tag teams") : "") +
+					" match " + shownQuery + "." : "No moves match " + shownQuery + ".");
 				showMore();
 			}, function () {
 				setStatus("The move list couldn't be loaded. Check your connection and try again.");
@@ -676,6 +787,7 @@
 			timer = setTimeout(function () { run(input.value); }, DELAY);
 		});
 		more.addEventListener("click", showMore);
+		if (exactBtn) exactBtn.addEventListener("click", toggleExact);
 		var resizing = null;
 		window.addEventListener("resize", function () {
 			cancelAnimationFrame(resizing);
