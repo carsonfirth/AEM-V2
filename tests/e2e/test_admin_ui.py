@@ -816,7 +816,7 @@ def test_moves_search_matches_the_start_of_words_ignoring_spaces(server, page):
     status = page.locator(".movesearch-status")
     for typed in ["doctor bomb", "BOMB", "Tope", "sillystring", "silly str"]:
         box.fill(typed)
-        expect(status).to_contain_text("1 move from 1 wrestler")
+        expect(status).to_contain_text("1 move from 1 ")  # wrestler, or team
     for typed in ["omb", "tring", "corkscrew bomb"]:
         box.fill(typed)
         expect(status).to_have_text(f"No moves match “{typed}”.")
@@ -834,6 +834,21 @@ def test_moves_search_headings_for_teams_and_alumni(server, page):
     box.fill("doctor")
     expect(head).to_contain_text("Willow Nightingale (alumni)")
     expect(_cards(page).locator(".move-label")).to_have_text("Doctor Bomb #2 'Topé'")  # V2 overlay
+
+
+def test_a_team_named_after_its_members_shows_just_the_names(server, page):
+    base, app = server
+    site, version = app.store.load_site()
+    tid = ops.add_team(site, "Aaron Solo & Marq Quen", ["w_aaron", "w_marq"]).result["teamId"]
+    tag = next(c.id for c in site.categories if c.kind == "team")
+    ops.add_move(site, ops.Owner("team", tid), tag, 1, f"media/{7777:064x}.mp4", "Double Stomp")
+    app.store.save_site(site, version)
+    app.full_rebuild()
+    _moves(page, base).fill("double stomp")
+    head = page.locator(".movesearch-who")
+    expect(head.locator(".credit-name")).to_have_text(["Aaron Solo", "Marq Quen"])
+    expect(head.locator(".movesearch-team")).to_have_count(0)  # not "Aaron Solo & Marq Quen" twice
+    expect(page.locator(".movesearch-status")).to_have_text("1 move from 1 team match \u201cdouble stomp\u201d.")
 
 
 def test_moves_search_groups_by_wrestler_a_to_z(server, page):

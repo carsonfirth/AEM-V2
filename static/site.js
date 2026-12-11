@@ -503,10 +503,25 @@
 			return item;
 		}
 
-		/** The heading above a group: the wrestler (or team and its members), linked. */
+		/** A team named only after its members ("Adam Cole & Bobby Fish")? */
+		function isPairing(g) {
+			var names = g.who.map(function (i) { return data.people[i].match.folded; });
+			var parts = g.team.split(/\s*(?:&|,|\band\b)\s*/i).map(fold).filter(Boolean);
+			return parts.length > 0 && parts.every(function (x) { return names.indexOf(x) >= 0; });
+		}
+
+		/**
+		 * The heading above a group: the wrestler, or the team over its members,
+		 * linked; a team that's just its members' names shows only the names.
+		 */
 		function groupHeading(g) {
 			var head = el("h3", "movesearch-who");
-			if (g.team) {
+			if (g.team && isPairing(g)) {
+				g.who.forEach(function (i, n) {
+					if (n) head.appendChild(document.createTextNode(n === g.who.length - 1 ? " & " : ", "));
+					head.appendChild(personLink(i));
+				});
+			} else if (g.team) {
 				head.appendChild(el("span", "movesearch-team", g.team));
 				var members = el("span", "movesearch-members");
 				g.who.forEach(function (i, n) {
@@ -605,8 +620,9 @@
 					g.moves.forEach(function (m) { matches.push({ g: g, m: m }); });
 				});
 				var n = matches.length, who = groups.length;
+				var anyTeam = groups.some(function (g) { return g.team; });
 				var shownQuery = withoutExclusions(q);
-				setStatus(n ? n + (n === 1 ? " move" : " moves") + " from " + who + (who === 1 ? " wrestler" : " wrestlers") +
+				setStatus(n ? n + (n === 1 ? " move" : " moves") + " from " + who + (anyTeam ? (who === 1 ? " team" : " wrestlers and teams") : who === 1 ? " wrestler" : " wrestlers") +
 					" match \u201c" + shownQuery + "\u201d." : "No moves match \u201c" + shownQuery + "\u201d.");
 				showMore();
 			}, function () {
