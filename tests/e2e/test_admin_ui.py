@@ -866,17 +866,18 @@ def test_moves_search_groups_by_wrestler_a_to_z(server, page):
     expect(groups.nth(2).locator("video").nth(1)).to_have_attribute("aria-label", "Sitout Brainbuster")
 
 
-def test_moves_search_shows_variants_only_when_a_wrestler_has_nothing_else(server, page):
+def test_moves_search_shows_variants_and_super_finishers_only_when_a_wrestler_has_nothing_else(server, page):
     base, app = server
     site, _ = app.store.load_site()
     ids = {c.name: c.id for c in site.categories}
     _add_moves(app, [("w_aaron", ids["Finishers"], "One Winged Angel"),
                      ("w_aaron", ids["Variants"], "Avalanche One Winged Angel"),
+                     ("w_aaron", ids["Super Finishers"], "One Winged Angel off the stage"),
                      ("w_marq", ids["Variants"], "One Winged Angel (to the floor)")])
     _moves(page, base).fill("one winged")
     groups = page.locator(".movesearch-group")
     expect(groups.locator(".movesearch-who .credit-name")).to_have_text(["Aaron Solo", "Marq Quen"])
-    expect(groups.nth(0).locator("video")).to_have_count(1)  # his variant is left out
+    expect(groups.nth(0).locator("video")).to_have_count(1)  # his variant and super finisher are left out
     expect(groups.nth(0).locator("video")).to_have_attribute("aria-label", "One Winged Angel")
     expect(groups.nth(1).locator("video")).to_have_attribute("aria-label", "One Winged Angel (to the floor)")
 
@@ -946,18 +947,23 @@ def test_x_buttons_hide_a_wrestler_or_a_move_and_chips_bring_them_back(server, p
     box = _moves(page, base)
     box.fill("brainbust")
     expect(_who(page)).to_have_text(["Aaron Solo", "Isiah Kassidy", "Marq Quen"])
-    page.get_by_role("button", name="Hide Isiah Kassidy").click()
+    page.get_by_role("button", name="Hide Isiah Kassidy", exact=True).click()
     expect(box).to_have_value('brainbust -"Isiah Kassidy"')
     expect(_who(page)).to_have_text(["Aaron Solo", "Marq Quen"])
     expect(page.locator(".movesearch-status")).to_be_focused()  # announces the new count
-    page.get_by_role("button", name="Hide every \u201cAvalanche Brainbuster\u201d").click()
-    expect(box).to_have_value('brainbust -"Isiah Kassidy" -"Avalanche Brainbuster"')
-    expect(_cards(page)).to_have_count(2)  # now comparing just two wrestlers
+    # The × on a video hides just that wrestler's move: Marq's Brainbuster stays.
+    page.get_by_role("button", name="Hide Aaron Solo\u2019s \u201cBrainbuster\u201d").click()
+    expect(box).to_have_value('brainbust -"Isiah Kassidy" -"Aaron Solo: Brainbuster"')
+    expect(_cards(page)).to_have_count(2)
+    expect(page.locator(".movesearch-group").nth(0).locator("video")).to_have_attribute(
+        "aria-label", "Avalanche Brainbuster")
+    expect(page.locator(".movesearch-group").nth(1).locator("video")).to_have_attribute(
+        "aria-label", "Brainbuster")  # Marq's
     expect(page).to_have_url(re.compile(r"q=brainbust"))
     chips = page.locator(".movesearch-chip")
-    expect(chips).to_have_text(["Isiah Kassidy \u00d7", "Avalanche Brainbuster \u00d7"])
+    expect(chips).to_have_text(["Isiah Kassidy \u00d7", "Aaron Solo: Brainbuster \u00d7"])
     page.get_by_role("button", name="Show Isiah Kassidy again").click()
-    expect(box).to_have_value('brainbust -"Avalanche Brainbuster"')
+    expect(box).to_have_value('brainbust -"Aaron Solo: Brainbuster"')
     expect(_who(page)).to_have_text(["Aaron Solo", "Isiah Kassidy", "Marq Quen"])
     page.get_by_role("button", name="Clear filters").click()
     expect(box).to_have_value("brainbust")
@@ -977,6 +983,9 @@ def test_small_groups_sit_side_by_side_on_a_computer(server, page):
     page.set_viewport_size({"width": 390, "height": 800})
     tops = [groups.nth(i).bounding_box()["y"] for i in range(3)]
     assert tops[0] < tops[1] < tops[2]  # stacked on a phone
+    for i in range(_cards(page).count()):  # and no video is wider than the screen
+        box = _cards(page).nth(i).bounding_box()
+        assert box["x"] >= 0 and box["x"] + box["width"] <= 390
 
 
 def test_suggestions_are_edited_in_the_editor_and_fill_the_search(admin):
@@ -1003,3 +1012,23 @@ def test_suggestions_are_edited_in_the_editor_and_fill_the_search(admin):
     chips.nth(1).click()
     expect(page.locator("#moveSearch")).to_have_value("Silly String")
     expect(_cards(page)).to_have_count(1)
+    expect(page.locator(".movesearch-suggestions")).to_be_hidden()  # a search is showing
+    page.locator("#moveSearch").fill("")
+    expect(page.locator(".movesearch-suggestions")).to_be_visible()  # back for the next one
+
+
+def test_videos_line_up_beside_a_two_line_team_heading(server, page):
+    base, app = server
+    site, version = app.store.load_site()
+    cat = site.categories[0].id
+    team_cat = next(c.id for c in site.categories if c.kind == "team")
+    ops.add_move(site, ops.Owner("wrestler", "w_aaron"), cat, 1, f"media/{7000:064x}.mp4", "Brainbuster")
+    ops.add_move(site, ops.Owner("team", "t_pp"), team_cat, 1, f"media/{7001:064x}.mp4", "Brainbuster Assist")
+    app.store.save_site(site, version)
+    app.full_rebuild()
+    page.set_viewport_size({"width": 1600, "height": 900})
+    _moves(page, base).fill("brainbuster")
+    expect(_cards(page)).to_have_count(2)
+    expect(page.locator(".movesearch-members")).to_be_visible()  # Private Party, then its members
+    tops = [_cards(page).nth(i).bounding_box()["y"] for i in range(2)]
+    assert abs(tops[0] - tops[1]) < 1  # side by side, and level

@@ -296,14 +296,17 @@
 	//                    with "word" (e.g. -avalanche)
 	//   -"Exact Name"    hides that exact wrestler, team or move name
 	//                    (capitals, accents and spaces still don't matter)
-	// The × on a wrestler heading or a video adds the second kind for you.
+	//   -"Who: Move"     hides one wrestler's (or team's) move, and nobody
+	//                    else's move of the same name
+	// The × on a wrestler heading adds -"Exact Name"; the × on a video adds
+	// -"Who: Move".
 	// What's hidden is listed as chips under the box: click one to bring it
 	// back, or "Clear filters" to bring everything back.
 	//
 	// Results are grouped by wrestler (A-Z) under their linked name; a
 	// tag-team move is grouped under the team. Groups sit side by side when
-	// there's room. A wrestler's Variants are left out when they have other
-	// matching moves, and shown when variants are all they have. Videos come
+	// there's room. A wrestler's Variants and Super Finishers are left out when
+	// they have other matching moves, and shown when they're all they have. Videos come
 	// 24 at a time ("Show more"); like every other page, a video only
 	// downloads when it scrolls into view. Move names are in the videos (V1)
 	// or over them (V2), so they aren't repeated as text.
@@ -317,6 +320,7 @@
 		var filters = box.querySelector(".movesearch-filters");
 		var results = box.querySelector(".movesearch-results");
 		var more = box.querySelector(".movesearch-more");
+		var suggestions = box.querySelector(".movesearch-suggestions");
 		var root = box.getAttribute("data-root") || "/";
 		var data = null, loading = null, matches = [], shown = 0, timer = null;
 		var lastGroup = null, lastSet = null; // where "Show more" continues
@@ -342,7 +346,7 @@
 				}),
 				moves: raw.m.map(function (m) {
 					return { name: m[0], match: words(m[0]), version: m[1], video: m[2], who: m[3],
-						team: m[4], teamMatch: m[4] ? words(m[4]) : null, variant: m[5] === 1 };
+						team: m[4], teamMatch: m[4] ? words(m[4]) : null, secondary: m[5] === 1 };
 				}),
 			};
 		}
@@ -369,8 +373,10 @@
 		}
 
 		/**
-		 * The search box's text as terms: [{exclude, phrase, text}]. Quoted text
-		 * is one term; a leading "-" makes a term an exclusion.
+		 * The search box's text as terms: [{exclude, phrase, text, who?, move?}].
+		 * Quoted text is one term; a leading "-" makes a term an exclusion. A
+		 * quoted exclusion with ": " in it ("Kyle Fletcher: Brainbuster") is
+		 * one wrestler's (or team's) move: it has `who` and `move`.
 		 */
 		function parse(query) {
 			var terms = [], re = /(-?)(?:"([^"]*)"?|(\S+))/g, m;
@@ -379,7 +385,13 @@
 				var text = phrase ? m[2] : m[3];
 				if (!m[1] && !phrase && text.charAt(0) === "-") continue; // a lone "-"
 				if (!fold(text)) continue;
-				terms.push({ exclude: m[1] === "-", phrase: phrase, text: text.trim() });
+				var term = { exclude: m[1] === "-", phrase: phrase, text: text.trim() };
+				var colon = term.text.indexOf(": ");
+				if (term.exclude && phrase && colon > 0) {
+					term.who = words(term.text.slice(0, colon)).joined;
+					term.move = words(term.text.slice(colon + 2)).joined;
+				}
+				terms.push(term);
 			}
 			return terms;
 		}
@@ -409,27 +421,31 @@
 			var whole = want.join(" ");
 			// Exact name first, then names that start with the search, then the rest (A-Z).
 			function rank(m) { return m.match.folded === whole ? 0 : m.match.folded.indexOf(whole) === 0 ? 1 : 2; }
-			function hidden(m) {
+			function hidden(m, label) {
 				return hide.some(function (t) {
+					if (t.move !== undefined) // one wrestler's (or team's) move
+						return t.move === m.match.joined && t.who === words(label).joined;
 					return hits(t, m.match) || (m.teamMatch && hits(t, m.teamMatch)) ||
 						m.who.some(function (i) { return hits(t, data.people[i].match); });
 				});
 			}
 			var groups = {};
 			data.moves.forEach(function (m, i) {
-				if (!want.every(function (w) { return startsWord(m.match, w); }) || hidden(m)) return;
+				if (!want.every(function (w) { return startsWord(m.match, w); })) return;
+				var label = m.team || data.people[m.who[0]].name;
+				if (hidden(m, label)) return;
 				var key = m.team ? "t:" + m.team + ":" + m.who.join(",") : "w:" + m.who[0];
 				var g = groups[key];
 				if (!g) {
-					var label = m.team || data.people[m.who[0]].name;
 					g = groups[key] = { sortName: fold(label), label: label, team: m.team, who: m.who, moves: [] };
 				}
 				g.moves.push({ m: m, order: [rank(m), i] });
 			});
 			return Object.keys(groups).map(function (k) { return groups[k]; })
 				.map(function (g) {
-					// Variants only when there's nothing else for this wrestler (or team).
-					var main = g.moves.filter(function (x) { return !x.m.variant; });
+					// Variants and Super Finishers only when there's nothing else for
+					// this wrestler (or team).
+					var main = g.moves.filter(function (x) { return !x.m.secondary; });
 					var keep = main.length ? main : g.moves;
 					g.moves = keep.sort(function (a, b) { return a.order[0] - b.order[0] || a.order[1] - b.order[1]; })
 						.map(function (x) { return x.m; });
@@ -447,7 +463,7 @@
 
 		/** An × button that hides `name` (adds -"name" to the search). */
 		function excludeButton(name, what) {
-			var b = el("button", "movesearch-x", "\u00d7");
+			var b = el("button", "movesearch-x"); // the × is drawn in CSS, so it's truly centred
 			b.type = "button";
 			b.title = "Hide " + what;
 			b.setAttribute("aria-label", "Hide " + what);
@@ -471,7 +487,7 @@
 			return frag;
 		}
 
-		function card(m) {
+		function card(m, g) {
 			var item = el("div", "video movesearch-item" + (m.version === 2 ? " v2" : ""));
 			var video = el("video", "lazy");
 			video.setAttribute("height", "400");
@@ -499,7 +515,7 @@
 				}
 				item.appendChild(label);
 			}
-			item.appendChild(excludeButton(m.name, "every \u201c" + m.name + "\u201d"));
+			item.appendChild(excludeButton(g.label + ": " + m.name, g.label + "\u2019s \u201c" + m.name + "\u201d"));
 			return item;
 		}
 
@@ -515,7 +531,9 @@
 		 * linked; a team that's just its members' names shows only the names.
 		 */
 		function groupHeading(g) {
-			var head = el("h3", "movesearch-who");
+			var h3 = el("h3", "movesearch-who");
+			var head = el("span", "movesearch-who-name"); // one box, sat at the bottom of the h3
+			h3.appendChild(head);
 			if (g.team && isPairing(g)) {
 				g.who.forEach(function (i, n) {
 					if (n) head.appendChild(document.createTextNode(n === g.who.length - 1 ? " & " : ", "));
@@ -532,8 +550,29 @@
 			} else {
 				head.appendChild(personLink(g.who[0]));
 			}
-			head.appendChild(excludeButton(g.label, g.label));
-			return head;
+			h3.appendChild(excludeButton(g.label, g.label));
+			return h3;
+		}
+
+		/**
+		 * Line up the videos of groups that share a row: a team's heading has
+		 * two lines (team, then members), so every heading in that row is made
+		 * as tall as the tallest, with its name at the bottom.
+		 */
+		function alignRows() {
+			var heads = [].slice.call(results.querySelectorAll(".movesearch-who"));
+			heads.forEach(function (h) { h.style.minHeight = ""; });
+			var rows = {};
+			heads.forEach(function (h) {
+				var top = Math.round(h.parentNode.getBoundingClientRect().top);
+				(rows[top] = rows[top] || []).push(h);
+			});
+			Object.keys(rows).forEach(function (top) {
+				var row = rows[top];
+				if (row.length < 2) return;
+				var tallest = Math.max.apply(null, row.map(function (h) { return h.offsetHeight; }));
+				row.forEach(function (h) { h.style.minHeight = tallest + "px"; });
+			});
 		}
 
 		function showMore() {
@@ -547,13 +586,14 @@
 					results.appendChild(section);
 					lastGroup = x.g;
 				}
-				lastSet.appendChild(card(x.m));
+				lastSet.appendChild(card(x.m, x.g));
 			});
 			shown += next.length;
 			more.hidden = shown >= matches.length;
 			more.textContent = "Show more (" + (matches.length - shown) + " left)";
 			watchVideos(results);
 			fitMoveLabels();
+			alignRows();
 		}
 
 		/** The "Hiding:" chips (click one to bring it back) and Clear filters. */
@@ -603,6 +643,7 @@
 			shown = 0;
 			lastGroup = lastSet = null;
 			more.hidden = true;
+			if (suggestions) suggestions.hidden = !!q; // they've chosen; clear the box to see them again
 			var terms = parse(q);
 			drawFilters(terms);
 			var letters = terms.filter(function (t) { return !t.exclude; })
@@ -635,6 +676,11 @@
 			timer = setTimeout(function () { run(input.value); }, DELAY);
 		});
 		more.addEventListener("click", showMore);
+		var resizing = null;
+		window.addEventListener("resize", function () {
+			cancelAnimationFrame(resizing);
+			resizing = requestAnimationFrame(alignRows);
+		});
 		box.querySelectorAll(".suggestion").forEach(function (a) {
 			a.addEventListener("click", function (e) {
 				e.preventDefault();

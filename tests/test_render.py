@@ -329,6 +329,13 @@ def test_move_index_lists_every_move_with_who_does_it(site):
     assert moves["Silly String"][3:] == [[1, 2], "Private Party", 0]  # both members
     assert moves["Isiah Only"][3:] == [[1], "Private Party", 0]  # only who does it
     assert moves["Doctor Bomb #2 'Topé'"][1] == 2
+    cats = {c.name: c.id for c in site.categories}
+    for name in ["Variants", "Super Finishers", "Finishers"]:
+        ops.add_move(site, ops.Owner("wrestler", "w_aaron"), cats[name], 1,
+                     "media/" + "e" * 64 + ".mp4", "Test " + name)
+    moves = {m[0]: m for m in move_index(site)["m"]}
+    # Variants and Super Finishers are marked: shown only when they're all a wrestler has.
+    assert [moves["Test " + n][5] for n in ["Variants", "Super Finishers", "Finishers"]] == [1, 1, 0]
 
 
 def test_moves_page_is_rendered_with_its_index_and_suggestions(site):

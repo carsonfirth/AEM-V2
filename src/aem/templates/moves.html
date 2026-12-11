@@ -20,9 +20,10 @@
 		<h2 class="textheading">Search Moves</h2>
 		<input class="searchfield movesearch-input" type="search" id="moveSearch" placeholder="Search a move, e.g. Brainbuster" aria-label="Search moves" autocomplete="off" />
 {% if suggestions %}
-		<div class="movesearch-suggestions" aria-label="Suggested searches">
+		<div class="movesearch-suggestions" role="group" aria-label="Suggested searches">
+			<span class="movesearch-suggestions-label">Try</span>
 {% for s in suggestions %}
-			<a class="navitem suggestion" href="?q={{ s|urlencode }}">{{ s }}</a>
+			<a class="suggestion" href="?q={{ s|urlencode }}">{{ s }}</a>
 {% endfor %}
 		</div>
 {% endif %}

@@ -14,8 +14,14 @@
 		<a class="navitem" href="{{ root }}">Main</a>
 {% endif %}
 		<a class="navitem" href="{{ root }}moves/">Moves</a>
-		<a class="navitem" href="#men">Men</a>
-		<a class="navitem" href="#women">Women</a>
+{# Men and Women jump down this page rather than open another one, so they
+   are set apart: after a divider, under "Jump to", in an outlined style with
+   a down arrow. #}
+		<span class="navjump" role="group" aria-label="Jump to a section of this page">
+			<span class="navjump-label" aria-hidden="true">Jump to</span>
+			<a class="navitem navitem-jump" href="#men">Men<span class="navjump-arrow" aria-hidden="true">&darr;</span></a>
+			<a class="navitem navitem-jump" href="#women">Women<span class="navjump-arrow" aria-hidden="true">&darr;</span></a>
+		</span>
 {% endblock %}
 {% macro tiles(people) %}
 {% for w in people %}

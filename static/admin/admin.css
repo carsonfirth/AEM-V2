@@ -266,3 +266,8 @@ body.aem-editing .teamheading.aem-editable > .aem-hover {
 body:not(.aem-editing) .aem-edit-suggestions {
 	display: none;
 }
+
+/* In Edit Mode the suggestions (and their Edit button) stay, even mid-search. */
+body.aem-editing .movesearch-suggestions[hidden] {
+	display: flex;
+}

@@ -193,6 +193,43 @@ a.navitem:focus-visible {
 	border-color: #d8b64a;
 }
 
+/* Home/Alumni: Men and Women jump down the page, so they look different from
+   the buttons that open another page: set off by a divider, labelled
+   "Jump to", outlined instead of filled, with a down arrow. */
+.navjump {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-left: 14px;
+	border-left: 2px solid rgba(177, 149, 52, 0.45);
+}
+
+.navjump-label {
+	font: 600 12px/1 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+	color: #a89a6a;
+}
+
+.navitem-jump {
+	background: transparent;
+	border-color: rgba(177, 149, 52, 0.6);
+	padding-right: 14px;
+}
+
+.navjump-arrow {
+	display: inline-block;
+	margin-left: 6px;
+	color: #b19534;
+	transition: transform 0.15s;
+}
+
+a.navitem-jump:hover .navjump-arrow,
+a.navitem-jump:focus-visible .navjump-arrow {
+	color: #fff;
+	transform: translateY(2px);
+}
+
 .searchfield {
 	font: 15px "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	color: #eee;
@@ -479,6 +516,23 @@ h3.teamheading {
 		padding: 7px 14px;
 	}
 
+	.navjump {
+		flex: 0 0 auto;
+		padding-left: 8px;
+	}
+
+	.navjump-label {
+		display: none; /* no room; the divider, outline and arrow still say it */
+	}
+
+	.navitem-jump {
+		padding-right: 12px;
+	}
+
+	.navjump-arrow {
+		margin-left: 4px;
+	}
+
 	.searchfield {
 		order: -1;
 		flex: 0 0 auto;
@@ -505,19 +559,69 @@ h3.teamheading {
 	padding: 12px 22px;
 }
 
-/* Suggested searches: the nav-button style, a little smaller. */
+/* Suggested searches: "Try  [🔍 Brainbuster] [🔍 Canadian Destroyer]" as
+   small grey chips with a magnifier, so they read as searches to try rather
+   than as page buttons. They go away once something is typed. */
 .movesearch-suggestions {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
+	align-items: center;
 	gap: 8px;
-	margin: 16px auto 0;
+	margin: 14px auto 0;
 	max-width: 800px;
 }
 
+.movesearch-suggestions[hidden] {
+	display: none;
+}
+
+.movesearch-suggestions-label {
+	font: 600 13px/1 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #999;
+	margin-right: 2px;
+}
+
 .movesearch-suggestions .suggestion {
-	font-size: 14px;
-	padding: 7px 14px;
+	font: 14px/1 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #ddd;
+	background: #1b1b1b;
+	border: 1px solid #3a3a3a;
+	border-radius: 999px;
+	padding: 6px 12px 6px 28px;
+	text-decoration: none;
+	position: relative;
+}
+
+.movesearch-suggestions .suggestion::before { /* magnifier: a ring and a handle */
+	content: "";
+	position: absolute;
+	left: 11px;
+	top: 50%;
+	width: 7px;
+	height: 7px;
+	margin-top: -6px;
+	border: 2px solid #999;
+	border-radius: 50%;
+}
+
+.movesearch-suggestions .suggestion::after {
+	content: "";
+	position: absolute;
+	left: 19px;
+	top: 50%;
+	width: 2px;
+	height: 5px;
+	margin-top: 1px;
+	background: #999;
+	transform: rotate(-45deg);
+}
+
+.movesearch-suggestions .suggestion:hover,
+.movesearch-suggestions .suggestion:focus-visible {
+	color: #fff;
+	border-color: #b19534;
+	outline: none;
 }
 
 .movesearch-status {
@@ -542,12 +646,14 @@ h3.teamheading {
 	flex-direction: column;
 	align-items: center;
 	max-width: 100%;
+	min-width: 0; /* else a flex item can't be narrower than one 400px video */
 	margin: 20px 0 8px;
 }
 
 .movesearch-group .videoset {
 	margin: 0;
 	gap: 24px;
+	max-width: 100%; /* phones: videos shrink to the screen, not overflow it */
 }
 
 .movesearch-group .video {
@@ -559,7 +665,14 @@ h3.teamheading {
 	letter-spacing: 0.5px;
 	margin: 0 auto 16px;
 	position: relative;
-	padding: 0 34px; /* room for the × without pushing the name off centre */
+	color: #aaa; /* the ", " and " & " between names (black before: invisible) */
+	padding: 0 30px; /* room for the × without pushing the name off centre */
+	box-sizing: border-box;
+	/* site.js makes headings in one row equally tall; the name sits at the
+	   bottom, so the gold bars and videos line up. */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
 }
 
 .movesearch-who::after { /* the gold bar under section headings */
@@ -603,11 +716,12 @@ h3.teamheading {
 }
 
 /* The × that hides a wrestler (on the heading) or a move (on the video).
-   Quiet until pointed at; always visible, so it works on touch screens. */
+   Quiet until pointed at; always visible, so it works on touch screens.
+   The × is two crossed bars drawn in CSS: a text "×" sits off-centre in
+   most fonts. */
 .movesearch-x {
-	font: 700 18px/1 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	width: 28px;
-	height: 28px;
+	width: 22px;
+	height: 22px;
 	padding: 0;
 	border-radius: 50%;
 	border: 1px solid rgba(177, 149, 52, 0.6);
@@ -615,6 +729,24 @@ h3.teamheading {
 	color: #ccc;
 	cursor: pointer;
 	opacity: 0.75;
+}
+
+.movesearch-x::before,
+.movesearch-x::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 10px;
+	height: 2px;
+	margin: -1px 0 0 -5px;
+	background: currentColor;
+	border-radius: 1px;
+	transform: rotate(45deg);
+}
+
+.movesearch-x::after {
+	transform: rotate(-45deg);
 }
 
 .movesearch-x:hover,
@@ -629,7 +761,7 @@ h3.teamheading {
 .movesearch-who .movesearch-x {
 	position: absolute;
 	right: 0;
-	top: 2px;
+	bottom: 18px; /* level with the (last line of the) name, above the gold bar */
 }
 
 .movesearch-item .movesearch-x {

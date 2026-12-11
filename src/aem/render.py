@@ -39,9 +39,12 @@ HTML_CACHE = "public, max-age=60"
 ADMIN_CACHE = "no-store"
 MEDIA_CACHE = "public, max-age=31536000, immutable"
 MOVE_INDEX_KEY = "moves/index.json"  # one copy, used by the public and admin Moves pages
-# The Moves page hides a wrestler's Variants when they have other matching
-# moves. Matched by id, which stays the same if the category is renamed.
+# The Moves page hides a wrestler's Variants and Super Finishers when they
+# have other matching moves. Matched by id, which stays the same if a
+# category is renamed.
 VARIANTS_CATEGORY_ID = "c_variants"
+SUPER_FINISHERS_CATEGORY_ID = "c_super-finishers"
+SECONDARY_CATEGORY_IDS = frozenset({VARIANTS_CATEGORY_ID, SUPER_FINISHERS_CATEGORY_ID})
 
 
 @dataclass
@@ -225,12 +228,12 @@ def move_index(site: Site) -> dict:
     """Everything the Moves page searches, as compact JSON:
 
         {"w": [[name, path, isAlumni], ...],          # wrestlers
-         "m": [[name, version, video, [w...], team, variant]]} # moves
+         "m": [[name, version, video, [w...], team, secondary]]} # moves
 
     ``video`` is the media key without its "media/" prefix; ``[w...]`` are
     indexes into "w" (a team move lists the members who do it); ``team`` is
-    the team's name, or null for a solo move; ``variant`` is 1 for a move in
-    the Variants category, else 0. Moves are sorted by name. It's
+    the team's name, or null for a solo move; ``secondary`` is 1 for a move in
+    Variants or Super Finishers, else 0. Moves are sorted by name. It's
     about 1.3 MB (650 KB compressed) for ~15,000 moves: smaller than one clip,
     and cached by the browser.
     """
@@ -249,7 +252,7 @@ def move_index(site: Site) -> dict:
     return {
         "w": [[w.name, w.path, w.status == "alumni"] for w in people],
         "m": [[m.name, m.version, m.video.removeprefix("media/"), doers, team,
-               int(m.category_id == VARIANTS_CATEGORY_ID)]
+               int(m.category_id in SECONDARY_CATEGORY_IDS)]
               for m, doers, team in rows if m.video],
     }
 
