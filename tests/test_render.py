@@ -193,6 +193,21 @@ def test_redirect_pages_point_at_new_address(site):
     assert 'url=/_secret123/men/Aaron%20Renamed/' in admin_old
 
 
+def test_pages_have_one_main_region_and_no_inline_scripts(site):
+    """Screen readers jump to <main>; the site's CSP blocks inline scripts."""
+    import re
+    ops.rename_wrestler(site, "w_aaron", "Aaron Renamed")  # adds a redirect page
+    for page in render_pages(site, CFG):
+        if not page.key.endswith(".html"):
+            continue
+        html = page.body.decode()
+        # Every <script> either loads a file or is the admin settings JSON.
+        for tag in re.findall(r"<script\b[^>]*>", html):
+            assert "src=" in tag or 'type="application/json"' in tag, (page.key, tag)
+        if "http-equiv=\"refresh\"" not in html:  # not a redirect page
+            assert html.count("<main>") == 1 and html.count("</main>") == 1, page.key
+
+
 def test_live_page_wins_over_another_wrestlers_redirect(site):
     site.wrestler("w_marq").redirects.append("men/Aaron Solo")  # corrupt-ish data
     page = pages_by_key(site)["men/Aaron Solo/index.html"].body.decode()

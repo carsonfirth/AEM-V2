@@ -1,7 +1,7 @@
 # Everything needed to run the tools, jobs and tests locally or in CI.
 -r requirements.txt
 beautifulsoup4>=4.12   # tools/migrate_v1.py, jobs/scrape_roster.py
-pytest>=8.0
+pytest>=8.0,<10      # 10 drops a pattern pytest-playwright still uses (base_url)
 moto[s3,cognitoidp]>=5.0  # fake AWS services for tests
 playwright>=1.45        # browser tests (tests/e2e) and the roster scraper
 pytest-playwright>=0.5
