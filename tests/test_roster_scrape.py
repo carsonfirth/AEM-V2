@@ -67,6 +67,7 @@ PEOPLE = [
     person(6, "Aubrey Edwards", [17]),
     person(7, "Hook  Jr", [4]),  # double space, tidied
     person(8, "No Photo", [5], image=False),
+    person(9, "Adam Copeland", []),  # on the page, in no category
 ]
 
 
@@ -96,12 +97,14 @@ def few(monkeypatch):
 
 # ---- parsing ----------------------------------------------------------------
 
-def test_parse_keeps_men_and_women_only_and_their_capitals():
+def test_parse_keeps_everyone_visible_and_their_capitals():
     entries = parse_roster(nuxt_page(PEOPLE))
     assert [(e["name"], e["section"]) for e in entries] == [
-        ("Hook Jr", "men"), ("Kyle O'Reilly", "men"), ("MJF", "men"),
-        ("No Photo", "women"), ("Toni Storm", "women")]
-    # hidden cards, broadcast team and referees are left out
+        ("Adam Copeland", "other"), ("Aubrey Edwards", "other"), ("Hook Jr", "men"),
+        ("Kyle O'Reilly", "men"), ("MJF", "men"), ("No Photo", "women"),
+        ("Toni Storm", "women"), ("Tony Schiavone", "other")]
+    # only hidden cards (VACANT) are left out; broadcast team, referees and
+    # people with no category are kept, so e.g. Nigel McGuinness gets a picture
 
 
 def test_parse_picks_the_768_image():
@@ -126,7 +129,7 @@ def test_parse_follows_wrapped_values():
     page = nuxt_page(PEOPLE)
     data = json.loads(page.split('id="__NUXT_DATA__">')[1].split("</script>")[0])
     assert any(isinstance(v, list) and v[:1] == ["ShallowReactive"] for v in data)
-    assert len(parse_roster(page)) == 5
+    assert len(parse_roster(page)) == 8
 
 
 # ---- the whole job ------------------------------------------------------------
@@ -142,7 +145,7 @@ def test_scrape_saves_roster_photos_and_status(tmp_path, few):
     no_photo = next(e for e in saved["entries"] if e["name"] == "No Photo")
     assert no_photo["image"] is None and no_photo["hash"] is None
     assert read_status(store) == {"state": "done", "startedAt": "2026-12-10T12:00:00Z",
-                                  "finishedAt": "2026-12-10T12:00:00Z", "entries": 5}
+                                  "finishedAt": "2026-12-10T12:00:00Z", "entries": 8}
 
 
 def test_unchanged_photos_are_not_downloaded_again(tmp_path, few):
@@ -174,7 +177,7 @@ def test_png_photos_keep_their_type(tmp_path, few):
 
 @pytest.mark.parametrize("breakage, code, words", [
     ("page_down", "roster_download_failed", "Couldn't download the AEW roster page"),
-    ("too_few", "roster_page_changed", "lists only 5 wrestlers"),
+    ("too_few", "roster_page_changed", "lists only 8 wrestlers"),
     ("photo_down", "roster_download_failed", "Couldn't download the photo of MJF"),
     ("not_an_image", "roster_download_failed", "isn't a usable image"),
 ])
@@ -224,7 +227,7 @@ def test_command_line(tmp_path, few, monkeypatch, capsys):
     monkeypatch.setattr(scrape_roster, "scrape",
                         lambda store: scrape(store, fetch=roster_scrape.fetch_url))
     assert scrape_roster.main(["--dir", str(tmp_path)]) == 0
-    assert "Saved 5 roster entries (3 men, 2 women)" in capsys.readouterr().out
+    assert "Saved 8 roster entries (3 men, 3 other, 2 women)" in capsys.readouterr().out
     monkeypatch.setattr(roster_scrape, "MIN_ENTRIES", 50)
     assert scrape_roster.main(["--dir", str(tmp_path)]) == 1
     assert "roster_page_changed" in capsys.readouterr().err
@@ -237,7 +240,7 @@ def test_a_gzipped_page_is_read_even_if_not_announced(tmp_path, few):
     page = nuxt_page(PEOPLE)
     base = fake_fetch(page)
     fetch = lambda url: gzip.compress(page.encode()) if url == roster_scrape.ROSTER_URL else base(url)
-    assert len(scrape(LocalStore(tmp_path), fetch=fetch)["entries"]) == 5
+    assert len(scrape(LocalStore(tmp_path), fetch=fetch)["entries"]) == 8
 
 
 def test_one_bad_response_is_retried(tmp_path, few):
@@ -245,7 +248,7 @@ def test_one_bad_response_is_retried(tmp_path, few):
     base = fake_fetch(page)
     answers = [b"<html><head><title>Just a moment...</title></head></html>", page.encode()]
     fetch = lambda url: answers.pop(0) if url == roster_scrape.ROSTER_URL else base(url)
-    assert len(scrape(LocalStore(tmp_path), fetch=fetch)["entries"]) == 5
+    assert len(scrape(LocalStore(tmp_path), fetch=fetch)["entries"]) == 8
     assert answers == []
 
 
@@ -261,7 +264,7 @@ def test_a_dropped_connection_is_retried(tmp_path, few):
                 raise OSError("connection reset")
         return base(url)
 
-    assert len(scrape(LocalStore(tmp_path), fetch=fetch)["entries"]) == 5
+    assert len(scrape(LocalStore(tmp_path), fetch=fetch)["entries"]) == 8
     assert len(tries) == 3
 
 

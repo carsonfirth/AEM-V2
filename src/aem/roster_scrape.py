@@ -5,8 +5,13 @@ The roster page (https://www.allelitewrestling.com/roster) is a Nuxt app. The
 server-rendered HTML embeds all its data in ``<script id="__NUXT_DATA__">`` as
 a flat JSON list in which objects and lists refer to other values by their
 position (Nuxt's "devalue" format). So no browser is needed: decode that list,
-take every person in the Men and Women categories who isn't hidden, and
-download each headshot.
+take every person who isn't hidden, and download each headshot.
+
+Everyone is kept, not only the Men and Women categories: people the site has
+pages for are also filed under Broadcast Team (Nigel McGuinness, Bryan
+Danielson, Paul Wight, Taz), Referees (Aubrey Edwards), Coaches (Christopher
+Daniels, Madison Rayne), or no category at all (Adam Copeland). Only people
+who match a wrestler on the site are ever offered for Picture review.
 
 Names are kept exactly as AEW writes them (MJF, Kyle O'Reilly): the editor
 offers them as spelling suggestions.
@@ -47,6 +52,7 @@ log = logging.getLogger(__name__)
 ROSTER_URL = "https://www.allelitewrestling.com/roster"
 STATUS_KEY = "roster/status.json"
 SECTIONS = {"Men": "men", "Women": "women"}  # AEW category name -> our gender
+OTHER_SECTION = "other"  # broadcast team, referees, coaches, uncategorised
 MIN_ENTRIES = 50  # fewer than this means the page changed: don't trust it
 MAX_IMAGE_BYTES = 15 * 1024 * 1024
 PREFERRED_WIDTH = 768  # plenty for a 380x380 profile picture
@@ -149,10 +155,12 @@ def _best_image(headshot: dict) -> str | None:
 
 
 def parse_roster(html: str) -> list[dict[str, Any]]:
-    """The Men and Women on the roster page: [{"name", "section", "aewId", "imageUrl"}].
+    """Everyone on the roster page: [{"name", "section", "aewId", "imageUrl"}].
 
-    Hidden people (e.g. placeholder "VACANT" cards) and the broadcast team,
-    referees and coaches are left out. Sorted by name for stable output.
+    ``section`` is "men" or "women" from AEW's categories, else "other".
+    Hidden people (e.g. placeholder "VACANT" cards) are left out. Sorted by
+    name for stable output. The Men and Women categories must still exist:
+    without them the page has changed in a way this can't be trusted to read.
     """
     data = _nuxt_data(html)
     resolve = _resolver(data)
@@ -178,11 +186,12 @@ def parse_roster(html: str) -> list[dict[str, Any]]:
             continue
         name = person.get("name")
         sections = {category_ids[c] for c in (person.get("categoryIds") or []) if c in category_ids}
-        if not isinstance(name, str) or not name.strip() or len(sections) != 1:
+        if not isinstance(name, str) or not name.strip():
             continue
+        section = sections.pop() if len(sections) == 1 else OTHER_SECTION
         headshot = person.get("headshot") if isinstance(person.get("headshot"), dict) else {}
         key = person.get("id", name)
-        entries[key] = {"name": " ".join(name.split()), "section": sections.pop(),
+        entries[key] = {"name": " ".join(name.split()), "section": section,
                         "aewId": person.get("id"), "imageUrl": _best_image(headshot)}
     return sorted(entries.values(), key=lambda e: (e["name"].casefold(), e["section"]))
 
