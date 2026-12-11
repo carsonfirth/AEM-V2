@@ -634,17 +634,25 @@ def _require_members(site: Site, member_ids: list[str]) -> list[str]:
     return unique
 
 
+def _require_unique_team_name(site: Site, name: str, except_id: str | None = None) -> None:
+    """Two teams may not share a name. Compared like wrestler names (case, accents,
+    punctuation and spacing ignored), so "The Elite" and "the elite" clash too."""
+    key = match_key(name)
+    for t in site.teams:
+        if t.id != except_id and match_key(t.name) == key:
+            members = ", ".join(w.name for w in site.team_members(t)) or "no one on the site"
+            raise AdminError("team_exists",
+                             f"There's already a tag team called '{t.name}' (members: "
+                             f"{members}). Use that team, or give this one a different name.",
+                             status=409, details={"teamId": t.id})
+
+
 def add_team(site: Site, name: str, member_ids: list[str],
              team_id: str | None = None) -> Effect:
-    """Create a tag team. Names need not be unique ("Kenny Omega & Nick Jackson"
-    is fine), but the same name with the same members is rejected as a duplicate."""
+    """Create a tag team. Team names are unique (see _require_unique_team_name)."""
     name = _require_name(name, "team")
     members = _require_members(site, member_ids)
-    for t in site.teams:
-        if match_key(t.name) == match_key(name) and set(t.member_ids) == set(members):
-            raise AdminError("team_exists",
-                             f"The team '{t.name}' with these members already exists.",
-                             status=409, details={"teamId": t.id})
+    _require_unique_team_name(site, name)
     team = Team(id=team_id or new_id("t"), name=name, member_ids=members)
     site.teams.append(team)
     return Effect(set(members), summary=f"Added team '{name}'", result={"teamId": team.id})
@@ -653,6 +661,7 @@ def add_team(site: Site, name: str, member_ids: list[str],
 def rename_team(site: Site, team_id: str, new_name: str) -> Effect:
     team = site.team(team_id)
     new_name = _require_name(new_name, "team")
+    _require_unique_team_name(site, new_name, except_id=team.id)  # own name: case fixes are fine
     old = team.name
     team.name = new_name
     return Effect({w.id for w in site.team_members(team)},

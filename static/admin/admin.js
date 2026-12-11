@@ -467,7 +467,9 @@
 	}
 
 	/** Searchable checkbox list of wrestlers (team members). */
-	function wrestlerPicker(selected) {
+	/** Searchable tick list of wrestlers. `onChange(ids)` runs after each tick/untick;
+	 *  ids keep the order they were ticked in (the preselected ones first). */
+	function wrestlerPicker(selected, onChange) {
 		var chosen = new Set(selected || []);
 		var search = h("input", { type: "search", placeholder: "Filter wrestlers…" });
 		var list = h("div", { class: "aem-picker" });
@@ -477,7 +479,10 @@
 			state.wrestlers.slice().sort(byName).forEach(function (w) {
 				if (term && w.name.toLowerCase().indexOf(term) < 0 && !chosen.has(w.id)) return;
 				list.appendChild(h("label", null, h("input", { type: "checkbox", checked: chosen.has(w.id),
-					onchange: function (e) { e.target.checked ? chosen.add(w.id) : chosen.delete(w.id); } }),
+					onchange: function (e) {
+					e.target.checked ? chosen.add(w.id) : chosen.delete(w.id);
+					if (onChange) onChange(Array.from(chosen));
+				} }),
 				" " + w.name + (w.status === "alumni" ? " (alumni)" : "")));
 			});
 		}
@@ -739,13 +744,31 @@
 		});
 	}
 
+	/**
+	 * For a new team's name box: until the person types in (or clears) it, it
+	 * follows the ticked members, e.g. "Aaron Solo & Ace Austin" (2+ members).
+	 * Once they've touched it, it's theirs and is never overwritten.
+	 * Returns the picker's onChange.
+	 */
+	function autoTeamName(input) {
+		var auto = !input.value;
+		input.addEventListener("input", function () { auto = false; });
+		return function (ids) {
+			if (!auto) return;
+			input.value = ids.length >= 2 ? ids.map(function (id) {
+				var m = wrestlerById(id);
+				return m ? m.name : id;
+			}).join(" & ") : "";
+		};
+	}
+
 	/** Team chooser for team categories: this wrestler's teams + "New team…". */
 	function teamChooser(wid) {
 		var teams = teamsOf(wid);
 		var sel = select(teams.map(function (t) { return { value: t.id, label: t.name }; })
 			.concat([{ value: "__new", label: "New team…" }]), teams.length ? teams[0].id : "__new");
 		var newName = h("input", { type: "text", placeholder: "e.g. Private Party" });
-		var picker = wrestlerPicker([wid]);
+		var picker = wrestlerPicker([wid], autoTeamName(newName));
 		var newBox = h("div", { class: "aem-subform" }, field("Team name", newName), field("Members", picker.el));
 		// Who does the move: every member by default; untick anyone who doesn't.
 		var whoList = h("div", { class: "aem-checks aem-performers" });
@@ -794,9 +817,10 @@
 
 	/**
 	 * Add a move. People often add 10+ moves in a row, so after each save the
-	 * window opens again (same Type selected) instead of reloading the page;
+	 * window opens again instead of reloading the page, with the last move's
+	 * Type, Category and Team already chosen (the next one is usually the same);
 	 * the page reloads once, when the window is finally closed, to show them.
-	 * `batch` carries the Type and the names added so far between windows.
+	 * `batch` carries those choices and the names added so far between windows.
 	 */
 	function dialogAddMove(wid, presetCategory, presetTeam, batch) {
 		var w = wrestlerById(wid);
@@ -808,6 +832,8 @@
 			};
 			if (batch.added.length) {
 				var last = batch.added[batch.added.length - 1];
+				if (batch.categoryId && categoryById(batch.categoryId)) presetCategory = batch.categoryId;
+				if (batch.teamId) presetTeam = batch.teamId;
 				d.content.appendChild(h("p", { class: "aem-added", role: "status" },
 					"✔ " + (last.replaced ? "Replaced" : "Added") + " '" + last.name + "'" + (batch.added.length > 1 ? " (" + batch.added.length + " moves so far)" : "") +
 					". Add another, or close this window to see " + (batch.added.length > 1 ? "them" : "it") + " on the page."));
@@ -826,7 +852,8 @@
 				if (categoryById(cat.value).kind === "team") {
 					chooser = teamChooser(wid);
 					teamBox.appendChild(chooser.el);
-					if (presetTeam && teamById(presetTeam)) chooser.choose(presetTeam);
+					var preset = presetTeam && teamById(presetTeam);
+					if (preset && preset.memberIds.indexOf(wid) >= 0) chooser.choose(presetTeam);
 				}
 			}
 			cat.addEventListener("change", syncCat);
@@ -867,7 +894,7 @@
 					askDuplicate(err);
 					return;
 				}
-				finish(resp);
+				finish(resp, owner);
 			}
 
 			// Same name already on this wrestler (or team): replace it, or keep both?
@@ -883,10 +910,12 @@
 				duplicateBox.querySelector("button").focus();
 			}
 
-			function finish(resp) {
+			function finish(resp, owner) {
 				toast(resp.summary || "Added.");
 				batch.added.push({ name: name.value.trim(), replaced: !!(resp.result && resp.result.replaced) });
 				batch.version = radioValue(version);
+				batch.categoryId = cat.value;
+				batch.teamId = chooser ? owner.split("/").pop() : null;
 				reopening = true;
 				d.close();
 				dialogAddMove(wid, presetCategory, presetTeam, batch);
@@ -1110,7 +1139,8 @@
 	function dialogEditTeam(t) {
 		openDialog(t ? "Edit team: " + t.name : "New team", function (d) {
 			var name = h("input", { type: "text", value: t ? t.name : "" });
-			var picker = wrestlerPicker(t ? t.memberIds : WRESTLER_ID ? [WRESTLER_ID] : []);
+			var picker = wrestlerPicker(t ? t.memberIds : WRESTLER_ID ? [WRESTLER_ID] : [],
+				t ? null : autoTeamName(name));
 			append(d.content, [field("Team name", name), field("Members", picker.el,
 				"Team moves show on every member's page. Removing a member takes the team's moves off their page.")]);
 			if (t) {

@@ -145,7 +145,7 @@ def test_add_move_reopens_with_same_type_for_the_next_one(admin):
         expect(d.locator(".aem-added")).to_contain_text(f"Added '{move}'")
         if i > 1:
             expect(d.locator(".aem-added")).to_contain_text(f"({i} moves so far)")
-        # a fresh window: same Type, empty file and name, the default category
+        # a fresh window: same Type and category, empty file and name
         expect(d.get_by_label("V1: name is already in the video")).to_be_checked()
         expect(d.get_by_label("Move name")).to_have_value("")
         expect(d.locator("input[type=file]")).to_have_value("")
@@ -565,6 +565,100 @@ def test_team_move_upload_lets_you_untick_members(admin):
     site, _ = app.store.load_site()
     move = next(m for m in site.team("t_pp").moves if m.name == "Assisted Senton")
     assert sorted(move.performer_ids) == ["w_isiah", "w_marq"]
+
+
+def _add_file(d, name):
+    d.locator("input[type=file]").set_input_files(
+        files=[{"name": name, "mimeType": "video/mp4", "buffer": mp4()}])
+    d.get_by_role("button", name="Add move").click()
+    expect(d.locator(".aem-added")).to_contain_text("Added")
+
+
+def test_next_add_move_window_keeps_type_category_and_team(admin):
+    page, base, app = admin
+    from aem import ops
+    site, version = app.store.load_site()  # Isiah in a 2nd team, so the choice matters
+    ops.add_team(site, "Zeta Squad", ["w_isiah", "w_aaron"], team_id="t_zeta")
+    app.store.save_site(site, version)
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Isiah%20Kassidy/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.get_by_label("V1: name is already in the video").check()
+    d.get_by_label("Category").select_option(label="Tag Team Moves (tag team)")
+    team = d.get_by_label("Team", exact=True)
+    trio = "Zeta Squad"
+    team.select_option(label=trio)
+    _add_file(d, "Triple Dropkick.mp4")
+    expect(d.get_by_label("V1: name is already in the video")).to_be_checked()
+    expect(d.get_by_label("Category").locator("option:checked")).to_have_text("Tag Team Moves (tag team)")
+    expect(team.locator("option:checked")).to_have_text(trio)
+
+    # back to a solo category: the next window offers that, with no team box
+    d.get_by_label("Category").select_option(index=0)
+    solo = d.get_by_label("Category").locator("option:checked").inner_text()
+    _add_file(d, "Spear.mp4")
+    expect(d.get_by_label("Category").locator("option:checked")).to_have_text(solo)
+    expect(d.get_by_label("Team", exact=True)).to_have_count(0)
+
+
+def test_a_team_made_while_adding_is_chosen_for_the_next_move(admin):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.get_by_label("Category").select_option(label="Tag Team Moves (tag team)")
+    d.get_by_label("Team", exact=True).select_option(label="New team…")
+    d.locator(".aem-picker label", has_text="Willow Nightingale").locator("input").check()
+    expect(d.get_by_label("Team name")).to_have_value("Aaron Solo & Willow Nightingale")
+    _add_file(d, "Double Suplex.mp4")
+    expect(d.get_by_label("Team", exact=True).locator("option:checked")).to_have_text(
+        "Aaron Solo & Willow Nightingale")
+    site, _ = app.store.load_site()
+    assert [t.name for t in site.teams if "w_aaron" in t.member_ids] == ["Aaron Solo & Willow Nightingale"]
+
+
+def test_new_team_name_follows_the_ticked_members_until_typed_in(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("text=Add move")
+    d = dialog(page)
+    d.get_by_label("Category").select_option(label="Tag Team Moves (tag team)")
+    d.get_by_label("Team", exact=True).select_option(label="New team…")
+    name = d.get_by_label("Team name")
+    tick = lambda who: d.locator(".aem-picker label", has_text=who).locator("input")
+    expect(name).to_have_value("")  # just Aaron: no name yet
+    tick("Isiah Kassidy").check()
+    expect(name).to_have_value("Aaron Solo & Isiah Kassidy")
+    tick("Marq Quen").check()
+    expect(name).to_have_value("Aaron Solo & Isiah Kassidy & Marq Quen")
+    tick("Isiah Kassidy").uncheck()
+    expect(name).to_have_value("Aaron Solo & Marq Quen")
+    name.fill("The Outcasts")  # typed in: no longer follows the ticks
+    tick("Isiah Kassidy").check()
+    expect(name).to_have_value("The Outcasts")
+    name.fill("")  # cleared on purpose: stays empty
+    tick("Isiah Kassidy").uncheck()
+    expect(name).to_have_value("")
+
+
+def test_new_team_window_prefills_the_name_but_editing_a_team_does_not(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/men/Aaron%20Solo/")
+    page.click("text=More ▾")
+    page.click(".aem-menu >> text=Tag teams")
+    dialog(page).get_by_role("button", name="New team").click()
+    d = dialog(page)
+    d.locator(".aem-picker label", has_text="Marq Quen").locator("input").check()
+    expect(d.get_by_label("Team name")).to_have_value("Aaron Solo & Marq Quen")
+    d.get_by_role("button", name="Cancel").click()
+
+    page.click("text=More ▾")
+    page.click(".aem-menu >> text=Tag teams")
+    d = dialog(page)
+    d.locator("li", has_text="Private Party").get_by_role("button", name="Edit").click()
+    d = dialog(page)
+    d.locator(".aem-picker label", has_text="Aaron Solo").locator("input").check()
+    expect(d.get_by_label("Team name")).to_have_value("Private Party")
 
 
 def test_unticking_everyone_is_explained(admin):

@@ -153,6 +153,21 @@ def test_team_lifecycle(site):
     ops.remove_team(site, tid)
 
 
+@pytest.mark.parametrize("typed", ["Private Party", "private party", "  PRIVATE   party ", "Privaté Party"])
+def test_team_names_are_unique_whatever_the_members(site, typed):
+    err = fails(site, "team_exists", ops.add_team, typed, ["w_aaron"])
+    assert err.details == {"teamId": "t_pp"}
+    assert "Private Party" in err.message and "Isiah Kassidy" in err.message
+
+
+def test_renaming_a_team_onto_another_teams_name_is_refused(site):
+    tid = ops.add_team(site, "Other Team", ["w_aaron"]).result["teamId"]
+    fails(site, "team_exists", ops.rename_team, tid, "PRIVATE PARTY")
+    assert site.team(tid).name == "Other Team"
+    ops.rename_team(site, "t_pp", "PRIVATE PARTY")  # a team may change its own name's case
+    assert site.team("t_pp").name == "PRIVATE PARTY"
+
+
 def test_team_validation(site):
     fails(site, "members_required", ops.add_team, "Empty", [])
     fails(site, "wrestler_not_found", ops.add_team, "Ghosts", ["w_ghost"])
