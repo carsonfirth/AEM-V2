@@ -168,6 +168,40 @@ def test_renaming_a_team_onto_another_teams_name_is_refused(site):
     assert site.team("t_pp").name == "PRIVATE PARTY"
 
 
+def test_merging_misspelled_teams_moves_everything_into_one(site, cats):
+    tag = cats["Tag Team Moves"]
+    typo = ops.add_team(site, "Privat Party", ["w_isiah", "w_marq"]).result["teamId"]
+    ops.add_move(site, Owner("team", typo), tag, 1, media(7), "Double Dropkick")
+    before = len(site.team("t_pp").moves)
+    eff = ops.merge_teams(site, "t_pp", [typo])
+    assert [t.id for t in site.teams] == ["t_pp"]
+    assert len(site.team("t_pp").moves) == before + 1
+    assert all(m.performer_ids is None for m in site.team("t_pp").moves)  # same members
+    assert eff.wrestler_ids == {"w_isiah", "w_marq"}
+    assert "Merged 'Privat Party' into 'Private Party'" == eff.summary
+
+
+def test_merging_teams_with_different_members_keeps_who_does_each_move(site, cats):
+    tag = cats["Tag Team Moves"]
+    other = ops.add_team(site, "Solo Party", ["w_aaron", "w_isiah"]).result["teamId"]
+    ops.add_move(site, Owner("team", other), tag, 1, media(7), "Double Dropkick")
+    ops.merge_teams(site, "t_pp", [other], name="The Party")
+    team = site.team("t_pp")
+    assert team.name == "The Party" and team.member_ids == ["w_isiah", "w_marq", "w_aaron"]
+    by_name = {m.name: m.performer_ids for m in team.moves}
+    assert by_name["Double Dropkick"] == ["w_aaron", "w_isiah"]
+    assert all(set(p) == {"w_isiah", "w_marq"} for n, p in by_name.items() if n != "Double Dropkick")
+
+
+def test_merging_teams_refuses_a_move_name_both_have(site, cats):
+    tag = cats["Tag Team Moves"]
+    name = site.team("t_pp").moves[0].name
+    other = ops.add_team(site, "Other", ["w_isiah", "w_marq"]).result["teamId"]
+    ops.add_move(site, Owner("team", other), tag, 1, media(7), name.upper())
+    fails(site, "duplicate_move", ops.merge_teams, "t_pp", [other])
+    fails(site, "bad_field", ops.merge_teams, "t_pp", ["t_pp"])
+
+
 def test_team_validation(site):
     fails(site, "members_required", ops.add_team, "Empty", [])
     fails(site, "wrestler_not_found", ops.add_team, "Ghosts", ["w_ghost"])

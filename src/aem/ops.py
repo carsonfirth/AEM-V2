@@ -678,6 +678,51 @@ def set_team_members(site: Site, team_id: str, member_ids: list[str]) -> Effect:
     return Effect(affected, summary=f"Changed the members of '{team.name}'")
 
 
+def merge_teams(site: Site, keep_id: str, merge_ids: list[str],
+                name: str | None = None) -> Effect:
+    """Fold duplicate teams (e.g. misspellings) into one.
+
+    Every move of the ``merge_ids`` teams moves to ``keep_id``; their members
+    join it; the merged teams are deleted. ``name`` optionally renames the kept
+    team. Refused if two moves would end up with the same name, so nothing is
+    silently lost or doubled (remove or rename one first).
+    """
+    keep = site.team(keep_id)
+    others = [site.team(t) for t in dict.fromkeys(merge_ids) if t != keep_id]
+    if not others:
+        raise AdminError("bad_field", "Choose at least one other team to merge.")
+    seen = {match_key(m.name): m.name for m in keep.moves}
+    for t in others:
+        for m in t.moves:
+            k = match_key(m.name)
+            if k in seen:
+                raise AdminError("duplicate_move",
+                                 f"Both teams have a move called '{seen[k]}'. Remove or rename "
+                                 "one of them first.", status=409, details={"move": seen[k]})
+            seen[k] = m.name
+    affected = {w.id for t in [keep, *others] for w in site.team_members(t)}
+    members = list(dict.fromkeys(wid for t in [keep, *others] for wid in t.member_ids))
+    # A move done by "every member" of its old team must keep showing on those
+    # members' pages only, not on everyone's in the bigger merged team.
+    for t in [keep, *others]:
+        if set(t.member_ids) != set(members):
+            for m in t.moves:
+                if m.performer_ids is None:
+                    m.performer_ids = list(t.member_ids)
+    keep.member_ids = members
+    for t in others:
+        keep.moves.extend(t.moves)
+        site.teams.remove(t)
+        for r in site.removed:
+            if t.id in r.team_ids:
+                r.team_ids[:] = list(dict.fromkeys(keep_id if x == t.id else x for x in r.team_ids))
+    if name is not None:
+        _require_unique_team_name(site, _require_name(name, "team"), except_id=keep.id)
+        keep.name = _require_name(name, "team")
+    merged = ", ".join(f"'{t.name}'" for t in others)
+    return Effect(affected, summary=f"Merged {merged} into '{keep.name}'")
+
+
 def remove_team(site: Site, team_id: str) -> Effect:
     """Delete a team. Refused while it still has moves."""
     team = site.team(team_id)
