@@ -215,6 +215,18 @@ body.aem-editing .teamheading.aem-editable > .aem-hover {
 .aem-list button { padding: 3px 8px; }
 .aem-scroll { max-height: 50vh; overflow-y: auto; }
 
+/* Recent changes (audit log) */
+.aem-changes { padding-left: 0; list-style: none; text-align: left; }
+.aem-changes li.aem-change { display: block; padding: 8px 0; }
+.aem-changes li[hidden] { display: none; }
+.aem-change-meta { font-size: 0.85em; opacity: 0.75; }
+.aem-change-what { margin: 2px 0; overflow-wrap: anywhere; }
+/* The site's own details/summary rules centre them (Text Move List); not here. */
+.aem-change details { margin: 2px 0 0; text-align: left; }
+.aem-change details summary { cursor: pointer; font-size: 0.85em; opacity: 0.85; text-align: left; margin: 0; }
+.aem-change-raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8em; margin: 4px 0 0;
+	padding: 6px 8px; background: rgba(255, 255, 255, 0.06); border-radius: 4px; max-height: 240px; overflow-y: auto; }
+
 .aem-suggest { margin: 4px 0 8px; }
 .aem-chip { margin: 2px; padding: 2px 8px !important; border-radius: 12px !important; }
 .aem-ok { color: var(--aem-ok); }

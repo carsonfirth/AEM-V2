@@ -241,6 +241,29 @@ def test_access_dialog_explains_missing_cognito(admin):
     expect(dialog(page).locator(".aem-error")).to_contain_text("not_configured")
 
 
+def test_recent_changes_lists_edits_newest_first_with_filter(admin):
+    page, _, app = admin
+    for name in ("Aaron Renamed", "Aaron Again"):
+        resp = app.handle({"rawPath": "/api/wrestlers/w_aaron", "body": json.dumps({"name": name}),
+                           "requestContext": {"http": {"method": "PATCH"}, "authorizer": {"jwt": {"claims": {
+                               "email": "helper@example.test", "cognito:groups": "superusers"}}}}})
+        assert resp["statusCode"] == 200
+    page.click("text=More ▾")
+    page.click(".aem-menu >> text=Recent changes")
+    d = dialog(page)
+    rows = d.locator(".aem-change")
+    expect(rows).to_have_count(2)
+    expect(rows.first).to_contain_text("to 'Aaron Again'")
+    expect(rows.first).to_contain_text("helper@example.test")
+    expect(d).to_contain_text("Showing the newest 2 of 2 changes. That's everything.")
+    rows.first.locator("summary").click()
+    expect(rows.first.locator("pre")).to_contain_text("PATCH /api/wrestlers/w_aaron")
+    d.get_by_label("Filter").fill("renamed wrestler 'aaron solo'")
+    expect(rows.nth(0)).to_be_hidden()
+    expect(rows.nth(1)).to_be_visible()
+    expect(d).to_contain_text("1 of the 2 loaded changes match.")
+
+
 def test_admin_settings_include_root(admin):
     page, _, _ = admin
     settings = json.loads(page.locator("#aem-admin-settings").text_content())

@@ -36,6 +36,7 @@ import re
 import traceback
 import urllib.parse
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Callable
@@ -171,6 +172,7 @@ class App:
         r(("POST", r"/api/admins", self.add_admin))
         r(("DELETE", r"/api/admins/(?P<username>[^/]+)", self.revoke_admin))
         r(("POST", r"/api/rebuild", self.rebuild))
+        r(("GET", r"/api/audit", self.recent_changes))
 
     # ---- dispatch --------------------------------------------------------
     def handle(self, event: dict[str, Any]) -> dict[str, Any]:
@@ -721,6 +723,40 @@ class App:
         self.store.append_audit({"at": self.clock().isoformat(), "by": req.user,
                                  "summary": f"Revoked admin access of {username}"}, self.clock())
         return 200, {"summary": "Access revoked. They were signed out everywhere."}
+
+    AUDIT_PAGE = 50  # entries per "Recent changes" page
+
+    def recent_changes(self, req: Request):
+        """The audit log, newest first, a page at a time (owner only).
+
+        Entries are one small file each, named by time (audit/YYYY/MM/<time>-<id>.json),
+        so key order is time order. ``before`` is the key of the oldest entry already
+        shown; the reply's ``nextBefore`` is the one to send for the next page (null at
+        the start of the log). An entry that can't be read is listed, not skipped.
+        """
+        self._require_super(req)
+        before = req.query.get("before") or ""
+        if before and not re.fullmatch(r"audit/\d{4}/\d{2}/[\w.-]+\.json", before):
+            raise AdminError("bad_field", "'before' must be an audit entry key from a previous page.")
+        keys = sorted(k for k in self.store.list_keys("audit/") if k.endswith(".json"))
+        if before:
+            keys = [k for k in keys if k < before]
+        page = keys[-self.AUDIT_PAGE:][::-1]
+
+        def read(key: str) -> dict:
+            try:
+                entry = json.loads(self.store.get_bytes(key) or b"")
+                if not isinstance(entry, dict):
+                    raise ValueError("not an object")
+            except Exception as exc:  # noqa: BLE001 - shown in the list instead
+                return {"key": key, "unreadable": f"{type(exc).__name__}: {exc}"}
+            return {"key": key, **entry}
+
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            entries = list(pool.map(read, page))
+        more = len(keys) > len(page)
+        return 200, {"entries": entries, "nextBefore": page[-1] if more else None,
+                     "total": len(keys) if not before else None}
 
     def rebuild(self, req: Request):
         self._require_super(req)

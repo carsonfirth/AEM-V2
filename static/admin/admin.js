@@ -393,8 +393,9 @@
 		};
 		build(dialog);
 		if (!buttons.querySelector(".aem-cancel")) {
+			// "Close" when the dialog has no action of its own (it only shows things).
 			buttons.insertBefore(h("button", { type: "button", class: "aem-cancel",
-				onclick: function () { if (!dialog.busy) close(); } }, "Cancel"), buttons.firstChild);
+				onclick: function () { if (!dialog.busy) close(); } }, buttons.children.length ? "Cancel" : "Close"), buttons.firstChild);
 		}
 		document.body.appendChild(overlay);
 		var first = content.querySelector("input:not([type=radio]):not([type=checkbox]), select, textarea");
@@ -1336,6 +1337,65 @@
 		});
 	}
 
+	/** The audit log, newest first (owner only): who changed what, and when. */
+	function dialogRecentChanges() {
+		openDialog("Recent changes", function (d) {
+			var list = h("ul", { class: "aem-list aem-changes" });
+			var count = h("p", { class: "aem-hint" }, "Loading…");
+			var filter = h("input", { type: "search", placeholder: "e.g. a name, an email or 'Renamed'" });
+			var older = h("button", { type: "button", hidden: true }, "Show older changes");
+			var shown = 0, total = null, next = null;
+
+			function when(at) {
+				var t = new Date(at);
+				return isNaN(t) ? String(at || "unknown time") : t.toLocaleString(undefined,
+					{ year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+			}
+			function row(e) {
+				if (e.unreadable) {
+					return h("li", { class: "aem-change" }, h("div", { class: "aem-warn" },
+						"Couldn't read this entry (" + e.unreadable + "): " + e.key));
+				}
+				var details = [];
+				if (e.action) details.push("Request: " + e.action);
+				if (e.request && Object.keys(e.request).length) details.push(JSON.stringify(e.request, null, 2));
+				if (e.result && Object.keys(e.result).length) details.push("Result: " + JSON.stringify(e.result, null, 2));
+				if (e.purgedRemoved && e.purgedRemoved.length) details.push("Also purged (removed over 30 days ago): " + e.purgedRemoved.join(", "));
+				return h("li", { class: "aem-change", "data-search": [e.by, e.summary, e.action].join(" ").toLowerCase() },
+					h("div", { class: "aem-change-meta" }, when(e.at), " · ", e.by || "unknown"),
+					h("div", { class: "aem-change-what" }, e.summary || e.action || "(no summary)"),
+					details.length ? h("details", null, h("summary", null, "Details"),
+						h("pre", { class: "aem-change-raw" }, details.join("\n"))) : null);
+			}
+			function applyFilter() {
+				var q = filter.value.trim().toLowerCase(), visible = 0;
+				list.querySelectorAll(".aem-change").forEach(function (li) {
+					var hit = !q || (li.getAttribute("data-search") || "").indexOf(q) !== -1;
+					li.hidden = !hit;
+					if (hit) visible++;
+				});
+				count.textContent = (q ? visible + " of the " + shown + " loaded changes match. " : "") +
+					"Showing the newest " + shown + (total !== null ? " of " + total : "") + " changes." +
+					(next ? "" : " That's everything.");
+			}
+			async function load() {
+				var r = await api("GET", "/audit" + (next ? "?before=" + encodeURIComponent(next) : ""));
+				if (total === null) total = r.total;
+				r.entries.forEach(function (e) { list.appendChild(row(e)); });
+				shown += r.entries.length;
+				next = r.nextBefore;
+				older.hidden = !next;
+				if (!shown) list.appendChild(h("li", null, "No changes recorded yet."));
+				applyFilter();
+			}
+			filter.addEventListener("input", applyFilter);
+			older.addEventListener("click", function () { d.run(load); });
+			append(d.content, [field("Filter", filter, "Searches the changes loaded so far."), count,
+				h("div", { class: "aem-scroll" }, list), older]);
+			d.run(load);
+		});
+	}
+
 	function dialogRebuild() {
 		openDialog("Rebuild every page", function (d) {
 			append(d.content, h("p", null, "Re-renders the whole site from the data (about a minute). Only needed after " +
@@ -1380,7 +1440,7 @@
 		"Move to Women": "♀️", "Move to Men": "♂️", "Move to Alumni": "🎓", "Move to Active": "✅",
 		"Remove…": "🗑️", "Change category": "🗂️", "Change to V2": "⬆️", "Replace video": "🔄",
 		"Rename category": "🏷️", "Manage categories": "🗂️", "Edit team": "👥", "Tag teams": "👥",
-		"Restore wrestler": "♻️", "Move search suggestions": "💡", "Picture review": "🔍", "Admin access": "🔑", "Rebuild every page": "🛠️",
+		"Restore wrestler": "♻️", "Move search suggestions": "💡", "Picture review": "🔍", "Recent changes": "🕘", "Admin access": "🔑", "Rebuild every page": "🛠️",
 	};
 
 	/** A button's content: its emoji (if it has one) and its text. */
@@ -1499,6 +1559,7 @@
 				["Tag teams", dialogTeams],
 				["Restore wrestler", dialogRestore],
 				["Picture review", dialogPictureReview],
+				me.superuser && ["Recent changes", dialogRecentChanges],
 				me.superuser && ["Admin access", dialogAccess],
 				me.superuser && ["Rebuild every page", dialogRebuild],
 			].filter(Boolean)),

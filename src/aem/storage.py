@@ -18,7 +18,7 @@ Bucket layout::
     staging/<uuid>.<ext>      fresh uploads, deleted after use (1-day lifecycle)
     roster/roster.json        latest AEW roster scrape (jobs/scrape_roster.py)
     roster/img/<sha256>.<ext> roster photos
-    audit/YYYY/MM/<time>-<id>.json   one file per admin change
+    audit/YYYY/MM/<time>-<id>.json   one file per admin change (key order = time order)
     index.html, men/..., <admin-prefix>/...   rendered pages
 """
 
@@ -62,7 +62,10 @@ def _parse_site(data: bytes) -> Site:
 
 
 def audit_key(now: datetime) -> str:
-    return f"audit/{now:%Y/%m}/{now:%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:8]}.json"
+    """Key order is time order (Recent changes relies on it). Microseconds keep
+    changes made in the same second in order; keys from before they were added
+    (no microseconds) still sort correctly, since "-" sorts before digits."""
+    return f"audit/{now:%Y/%m}/{now:%Y%m%dT%H%M%S%f}-{uuid.uuid4().hex[:8]}.json"
 
 
 class LocalStore:

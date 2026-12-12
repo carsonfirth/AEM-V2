@@ -683,3 +683,48 @@ def test_move_suggestions_are_saved_and_shown_on_the_moves_page(app):
     assert '?q=Lariat">Lariat</a>' in page(app, "moves/index.html")
     status, body = call(app, "POST", "/api/move-suggestions", {"suggestions": "Lariat"})
     assert status == 400 and body["error"]["code"] == "bad_field"
+
+
+# ---- recent changes (audit log) ------------------------------------------------------
+
+def _put_audit(app, n):
+    for i in range(n):
+        key = f"audit/2026/{1 + i // 40:02d}/2026{1 + i // 40:02d}01T{i:06d}-abcd{i:04d}.json"
+        app.store.put_bytes(key, json.dumps({"at": f"t{i}", "by": "x@y.z", "summary": f"change {i}"}).encode(),
+                            "application/json", "no-store")
+
+
+def test_recent_changes_is_owner_only(app):
+    status, body = call(app, "GET", "/api/audit")
+    assert status == 403 and body["error"]["code"] == "superuser_only"
+
+
+def test_recent_changes_newest_first_in_pages(app):
+    _put_audit(app, 120)  # spread over three months
+    status, body = call(app, "GET", "/api/audit", groups="superusers")
+    assert status == 200 and body["total"] == 120
+    assert [e["summary"] for e in body["entries"][:2]] == ["change 119", "change 118"]
+    assert len(body["entries"]) == 50 and body["nextBefore"] == body["entries"][-1]["key"]
+    seen = [e["summary"] for e in body["entries"]]
+    while body["nextBefore"]:
+        status, body = call(app, "GET", "/api/audit", groups="superusers",
+                            query={"before": body["nextBefore"]})
+        seen += [e["summary"] for e in body["entries"]]
+    assert seen == [f"change {i}" for i in range(119, -1, -1)]  # every entry once, in order
+
+
+def test_recent_changes_lists_real_edits_and_unreadable_entries(app):
+    status, _ = call(app, "PATCH", "/api/wrestlers/w_aaron", {"name": "Aaron Renamed"})
+    assert status == 200
+    app.store.put_bytes("audit/2099/01/20990101T000000-broken00.json", b"{not json",
+                        "application/json", "no-store")
+    status, body = call(app, "GET", "/api/audit", groups="superusers")
+    broken, edit = body["entries"][0], body["entries"][1]
+    assert broken["key"].endswith("broken00.json") and "unreadable" in broken
+    assert edit["by"] == "carson@example.test" and "Aaron Renamed" in edit["summary"]
+    assert edit["action"] == "PATCH /api/wrestlers/w_aaron" and edit["request"] == {"name": "Aaron Renamed"}
+
+
+def test_recent_changes_rejects_odd_cursors(app):
+    status, body = call(app, "GET", "/api/audit", groups="superusers", query={"before": "../data/site.json"})
+    assert status == 400 and body["error"]["code"] == "bad_field"
