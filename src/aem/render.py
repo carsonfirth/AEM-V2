@@ -39,6 +39,7 @@ HTML_CACHE = "public, max-age=60"
 ADMIN_CACHE = "no-store"
 MEDIA_CACHE = "public, max-age=31536000, immutable"
 MOVE_INDEX_KEY = "moves/index.json"  # one copy, used by the public and admin Moves pages
+NOT_FOUND_KEY = "404.html"  # served by CloudFront for missing files (see the deploy template)
 # The Moves page hides a wrestler's Variants and Super Finishers when they
 # have other matching moves. Matched by id, which stays the same if a
 # category is renamed.
@@ -300,6 +301,14 @@ def render_moves_page(site: Site, cfg: RenderConfig, admin: bool = False) -> str
     return _ENV.get_template("moves.html").render(**ctx)
 
 
+def render_not_found_page(cfg: RenderConfig) -> str:
+    """The 404 page (public only: CloudFront serves it for any missing file).
+    No canonical address, so base.html marks it noindex."""
+    ctx = _base_context(cfg, False)
+    ctx.update(page="notfound", title="404, page not found", canonical="")
+    return _ENV.get_template("notfound.html").render(**ctx)
+
+
 def render_redirect_page(target_path: str, cfg: RenderConfig, admin: bool = False) -> str:
     ctx = _base_context(cfg, admin)
     ctx.update(target=ctx["root"] + quote(target_path, safe="/") + "/",
@@ -349,6 +358,7 @@ def render_pages(site: Site, cfg: RenderConfig, wrestler_ids: set[str] | None = 
              "application/xml; charset=utf-8", HTML_CACHE),
         Page("robots.txt", render_robots(cfg).encode("utf-8"),
              "text/plain; charset=utf-8", HTML_CACHE),
+        _html(NOT_FOUND_KEY, render_not_found_page(cfg), False),
         Page(MOVE_INDEX_KEY, json.dumps(move_index(site), ensure_ascii=False,
                                         separators=(",", ":")).encode("utf-8"),
              "application/json; charset=utf-8", HTML_CACHE),

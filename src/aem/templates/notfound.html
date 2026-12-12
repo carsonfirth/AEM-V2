@@ -1,0 +1,28 @@
+{#
+  The "page not found" page, shown by CloudFront for any address with no
+  file behind it (with HTTP status 404). It can appear at any address, so
+  every link and file in it is absolute. Kept from the original site: Kenny
+  and his line. The clip is a normal lazy video, so site.js handles it like
+  the others (including tap-to-play for reduced motion).
+#}
+{% extends "base.html" %}
+{% block description %}Page not found.{% endblock %}
+{% block nav %}
+		<a class="navitem" href="/">Home</a>
+		<a class="navitem" href="/alumni.html">Alumni</a>
+		<a class="navitem" href="/moves/">Search Moves</a>
+{% endblock %}
+{% block search %}{% endblock %}
+{% block content %}
+	<section class="notfound" aria-labelledby="notfound-heading">
+		<h2 id="notfound-heading" class="notfound-code">404</h2>
+		<p class="notfound-text">Kenny can't find your page. <a href="/">Click here to return home.</a></p>
+		<div class="videoset">
+			<div class="video">
+				<video class="lazy" height="400" muted autoplay loop playsinline preload="none" poster="/Black_square.jpg" aria-label="Kenny">
+					<source data-src="/Kenny.mp4" type="video/mp4" />
+				</video>
+			</div>
+		</div>
+	</section>
+{% endblock %}

@@ -12,6 +12,8 @@
 	<meta name="description" content="{% block description %}{% endblock %}" />
 {% if admin %}
 	<meta name="robots" content="noindex, nofollow" />
+{% elif not canonical %}
+	<meta name="robots" content="noindex" />
 {% else %}
 	<link rel="canonical" href="{{ site_url }}{{ canonical }}" />
 {% endif %}

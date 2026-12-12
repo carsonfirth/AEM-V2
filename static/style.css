@@ -962,3 +962,26 @@ h3.teamheading {
 button.movesearch-more {
 	cursor: pointer;
 }
+
+/* ---- 404 page (templates/notfound.html) ---- */
+.notfound {
+	text-align: center;
+	padding: 1rem 1rem 2rem;
+	color: white;
+	font-family: sans-serif;
+}
+.notfound-code {
+	font-size: clamp(4rem, 14vw, 9rem);
+	line-height: 1;
+	margin: 0.5rem 0 0.25rem;
+	color: #b19534;
+	font-family: "Noto Sans", sans-serif;
+	font-weight: 700;
+}
+.notfound-text {
+	font-size: 1.25rem;
+	margin: 0 0 1.5rem;
+}
+.notfound-text a {
+	color: #b19534;
+}

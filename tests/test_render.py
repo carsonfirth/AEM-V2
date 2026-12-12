@@ -193,6 +193,18 @@ def test_redirect_pages_point_at_new_address(site):
     assert 'url=/_secret123/men/Aaron%20Renamed/' in admin_old
 
 
+def test_not_found_page(site):
+    """CloudFront serves 404.html for missing files: absolute links only (it can
+    appear at any address), noindex, no canonical, public copy only, not in the sitemap."""
+    pages = pages_by_key(site)
+    html = pages["404.html"].body.decode()
+    assert '<meta name="robots" content="noindex" />' in html and "canonical" not in html
+    assert "Kenny can't find your page" in html and 'data-src="/Kenny.mp4"' in html
+    assert 'href="/"' in html and 'src="/site.js"' in html
+    assert "_secret123/404.html" not in pages
+    assert "404" not in pages["sitemap.xml"].body.decode()
+
+
 def test_pages_have_one_main_region_and_no_inline_scripts(site):
     """Screen readers jump to <main>; the site's CSP blocks inline scripts."""
     import re
