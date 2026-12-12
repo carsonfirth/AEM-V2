@@ -135,3 +135,64 @@ def test_gigantic_image_is_refused_before_decoding():
 def test_large_jpeg_still_becomes_380_square():
     out = media.make_profile_picture(image("JPEG", (4000, 3000)))
     assert Image.open(io.BytesIO(out)).size == (380, 380)
+
+
+# ---- fast start (index before the video data) ---------------------------------------
+
+from helpers import build_mp4, chunk_offsets, mp4_box  # noqa: E402
+
+CHUNKS = [b"A" * 300, b"BB" * 250, b"C" * 77, b"D" * 1000]
+
+
+def _chunks_where_the_index_says(data, chunks):
+    offsets = chunk_offsets(data)
+    sizes = [len(c) for c in chunks] * (len(offsets) // len(chunks))
+    return [data[o:o + n] for o, n in zip(offsets, sizes)]
+
+
+@pytest.mark.parametrize("co64", [False, True])
+@pytest.mark.parametrize("tracks", [1, 2])
+@pytest.mark.parametrize("between", [b"", mp4_box(b"free", b"\x00" * 40)])
+def test_faststart_moves_index_first_and_keeps_every_chunk(co64, tracks, between):
+    data, chunks = build_mp4(CHUNKS, co64=co64, tracks=tracks, between=between)
+    assert media.is_faststart(data) is False
+    assert _chunks_where_the_index_says(data, chunks) == chunks * tracks  # the fixture is right
+    out, changed = media.faststart(data)
+    assert changed and media.is_faststart(out) is True
+    assert len(out) == len(data)  # rearranged (only the offset numbers change)
+    assert _chunks_where_the_index_says(out, chunks) == chunks * tracks
+    assert out[:out.index(b"moov") - 4] == data[:data.index(b"mdat") - 4]  # header untouched
+    media.validate_video(out)  # still a valid upload
+
+
+def test_faststart_leaves_good_and_unusual_files_alone():
+    good, _ = build_mp4(CHUNKS, moov_first=True)
+    assert media.faststart(good) == (good, False)
+    bad, _ = build_mp4(CHUNKS)
+    cases = [
+        good,
+        bad[:-10],                                    # truncated index
+        bad + b"\x00\x00\x00\x10moof" + b"\x00" * 8,  # fragmented MP4
+        bad.replace(b"stco\x00\x00\x00\x00\x00\x00\x00\x04", b"stco\x00\x00\x00\x00\x00\x00\x99\x99"),  # lying count
+        b"\x00\x00\x00\x18ftypisom" + b"\x00" * 3000,  # header then junk
+        b"",
+        b"not an mp4 at all",
+    ]
+    for data in cases:
+        assert media.faststart(data) == (data, False)
+
+
+def test_uploaded_video_is_stored_fast_start(tmp_path):
+    from aem.api import App
+    from aem.render import RenderConfig
+    from aem.storage import LocalStore
+
+    data, chunks = build_mp4(CHUNKS)
+    store = LocalStore(tmp_path)
+    key = "staging/" + "a" * 32 + ".mp4"
+    store.put_bytes(key, data, "video/mp4", "no-store")
+    app = App(store=store, cfg=RenderConfig(site_url="https://example.test"))
+    mkey, stored = app.take_upload(key, "video")
+    assert media.is_faststart(stored) and stored == store.get_bytes(mkey)
+    assert mkey == media.media_key(stored, ".mp4")  # named after what's stored
+    assert _chunks_where_the_index_says(stored, chunks) == chunks

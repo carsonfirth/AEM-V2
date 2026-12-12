@@ -337,6 +337,8 @@ class App:
         data = self.store.get_bytes(key)
         if kind == "video":
             media.validate_video(data, "The uploaded video")
+            # Index first, whatever tool made the file: fewer requests, faster start.
+            data, _ = media.faststart(data)
             mkey = media.media_key(data, ".mp4")
             put_media(self.store, mkey, data, "video/mp4")
         else:
@@ -842,6 +844,9 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
         return result
     if task == "roster":
         return run_roster_task(_APP.store, event.get("by"))
+    if task == "faststart-media":  # one-off backfill, see maintenance.py
+        from .maintenance import faststart_slice
+        return faststart_slice(_APP.store, event.get("prefix", ""))
     return _APP.handle(event)
 
 

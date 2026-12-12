@@ -163,3 +163,128 @@ def make_profile_picture(data: bytes | None, filename: str = "the picture") -> b
 def media_key(data: bytes, ext: str) -> str:
     """Content-addressed key: the same file always gets the same key."""
     return f"media/{hashlib.sha256(data).hexdigest()}{ext}"
+
+
+# --------------------------------------------------------------------------
+# "Fast start": the MP4 index (moov) before the video data (mdat)
+# --------------------------------------------------------------------------
+# An MP4 is a list of boxes. ``mdat`` holds the video and audio, ``moov`` the
+# index a player needs before it can show anything (where each frame is,
+# durations, codec). Most tools (FFmpeg by default) write the index LAST,
+# because it can only be written once encoding is done. A browser then has to
+# fetch the start, discover there's no index, fetch the end for it, and come
+# back: extra requests and a slower start for every clip. Moving moov to the
+# front fixes that without re-encoding anything: the bytes are only
+# rearranged, plus the index's chunk offsets (stco/co64 boxes) are shifted by
+# the index's size, since the data now starts later in the file.
+
+# Boxes whose content is just more boxes, on the way down to the offset tables.
+_MP4_CONTAINERS = {b"moov", b"trak", b"mdia", b"minf", b"stbl", b"edts", b"dinf", b"mvex", b"udta"}
+
+
+def _mp4_boxes(data: bytes, start: int, end: int) -> list[tuple[bytes, int, int, int]] | None:
+    """(type, box start, header size, box end) for each box in data[start:end], or
+    None if the layout doesn't add up (a damaged or unusual file)."""
+    boxes, i = [], start
+    while i < end:
+        if end - i < 8:
+            return None
+        size, typ = struct.unpack(">I4s", data[i:i + 8])
+        header = 8
+        if size == 1:  # 64-bit size follows
+            if end - i < 16:
+                return None
+            (size,) = struct.unpack(">Q", data[i + 8:i + 16])
+            header = 16
+        elif size == 0:  # "to the end of the file"
+            size = end - i
+        if size < header or i + size > end:
+            return None
+        boxes.append((typ, i, header, i + size))
+        i += size
+    return boxes
+
+
+def _shift_chunk_offsets(moov: bytearray, start: int, end: int, shift) -> bool:
+    """Rewrite every stco/co64 entry in moov[start:end] with shift(offset).
+    False if something can't be done safely (then the file is left alone)."""
+    boxes = _mp4_boxes(moov, start, end)
+    if boxes is None:
+        return False
+    for typ, b_start, header, b_end in boxes:
+        body = b_start + header
+        if typ in _MP4_CONTAINERS:
+            if not _shift_chunk_offsets(moov, body, b_end, shift):
+                return False
+        elif typ in (b"stco", b"co64"):
+            if b_end - body < 8:
+                return False
+            (count,) = struct.unpack(">I", moov[body + 4:body + 8])
+            width, fmt = (4, ">I") if typ == b"stco" else (8, ">Q")
+            if body + 8 + count * width > b_end:
+                return False
+            for n in range(count):
+                at = body + 8 + n * width
+                (offset,) = struct.unpack(fmt, moov[at:at + width])
+                new = shift(offset)
+                if typ == b"stco" and new > 0xFFFFFFFF:
+                    return False  # would need co64; never happens for clips this small
+                moov[at:at + width] = struct.pack(fmt, new)
+    return True
+
+
+def faststart(data: bytes) -> tuple[bytes, bool]:
+    """Return (the MP4 with its index first, whether anything changed).
+
+    Never raises and never makes a file worse: if the index is already first,
+    or the file is fragmented, damaged or unusual in any way, it comes back
+    unchanged. The video and audio data are not touched.
+    """
+    try:
+        boxes = _mp4_boxes(data, 0, len(data))
+        if not boxes:
+            return data, False
+        types = [b[0] for b in boxes]
+        if b"moov" not in types or b"mdat" not in types or b"moof" in types:
+            return data, False  # no index, no data, or fragmented (offsets work differently)
+        if types.count(b"moov") != 1:
+            return data, False
+        m = types.index(b"moov")
+        first_mdat = types.index(b"mdat")
+        if m < first_mdat:
+            return data, False  # already fast-start
+        _, insert_at, _, _ = boxes[first_mdat]
+        _, moov_start, _, moov_end = boxes[m]
+        moov_len = moov_end - moov_start
+
+        def shift(offset: int) -> int:
+            # Everything from the first mdat up to where the index used to be
+            # moves later by the index's size; anything after it stays put.
+            return offset + moov_len if insert_at <= offset < moov_start else offset
+
+        moov = bytearray(data[moov_start:moov_end])
+        if not _shift_chunk_offsets(moov, 0, len(moov), lambda o: o):  # dry run: is it all readable?
+            return data, False
+        body = _mp4_boxes(moov, 0, len(moov))
+        if body is None or len(body) != 1:
+            return data, False
+        typ, _, header, _ = body[0]
+        if not _shift_chunk_offsets(moov, header, len(moov), shift):
+            return data, False
+        out = data[:insert_at] + bytes(moov) + data[insert_at:moov_start] + data[moov_end:]
+        if len(out) != len(data):
+            return data, False
+        return out, True
+    except Exception:  # noqa: BLE001 - an optimisation must never break an upload
+        return data, False
+
+
+def is_faststart(data: bytes) -> bool | None:
+    """True if the index comes before the video data, False if after, None if unknown."""
+    boxes = _mp4_boxes(data, 0, len(data))
+    if not boxes:
+        return None
+    types = [b[0] for b in boxes]
+    if b"moov" not in types or b"mdat" not in types:
+        return None
+    return types.index(b"moov") < types.index(b"mdat")
