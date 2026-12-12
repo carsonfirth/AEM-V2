@@ -60,8 +60,20 @@
 		return false;
 	}
 
+	// A wrestler's page (moves, no roster tiles). Only here does the search go
+	// into the address (to share a link to one move) and do quotes match a
+	// whole move name: "Canadian Destroyer" shows that move but not
+	// "Rolling Canadian Destroyer". Home and Alumni search as before.
+	var wrestlerPage = !document.querySelector(".pfp") && !!document.querySelector(".video");
+
+	function exactTerm(term) {
+		var m = wrestlerPage && /^["\u201c\u201d](.+)["\u201c\u201d]$/.exec(term);
+		return m ? m[1].trim() : null;
+	}
+
 	function filter(term) {
 		var shown = 0;
+		var exact = exactTerm(term);
 		var tiles = document.getElementsByClassName("pfp");
 		for (var i = 0; i < tiles.length; i++) {
 			var hit = tileText(tiles[i]).indexOf(term) !== -1;
@@ -71,10 +83,9 @@
 		var videos = document.getElementsByClassName("video");
 		for (var j = 0; j < videos.length; j++) {
 			var video = videos[j].querySelector("video");
-			var label = (video ? (video.getAttribute("aria-label") || "") : "") + " | " +
-				(videos[j].getAttribute("data-team") || "");
-			label = label.toLowerCase();
-			var match = label.indexOf(term) !== -1;
+			var name = (video ? (video.getAttribute("aria-label") || "") : "").toLowerCase();
+			var label = name + " | " + (videos[j].getAttribute("data-team") || "").toLowerCase();
+			var match = exact !== null ? name === exact : label.indexOf(term) !== -1;
 			videos[j].style.display = match ? "" : "none";
 			if (match) shown++;
 		}
@@ -160,8 +171,12 @@
 		searchInput.addEventListener("input", function () {
 			filter(searchInput.value.trim().toLowerCase());
 			fitMoveLabels(); // labels that were hidden at load are fitted once shown
+			// On a wrestler's page, keep the search in the address so the page as
+			// filtered can be shared (replace, not push: no history entry per letter).
+			var q = searchInput.value.trim();
+			if (wrestlerPage) history.replaceState(null, "", location.pathname + (q ? "?q=" + encodeURIComponent(q) : "") + location.hash);
 		});
-		// A search passed in the address (from "+N more"): fill the box and run it.
+		// A search passed in the address (a shared link, or "+N more"): fill the box and run it.
 		var startTerm = new URLSearchParams(location.search).get("q");
 		if (startTerm) {
 			searchInput.value = startTerm;

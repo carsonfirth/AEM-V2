@@ -283,6 +283,33 @@ def test_search_hides_empty_sections_and_says_no_match(server, page):
     expect(page.locator(".nomatch")).to_be_hidden()
 
 
+def test_wrestler_page_search_is_shareable_and_quotes_match_one_move(server, page):
+    base, _ = server
+    page.goto(base + "/men/Aaron%20Solo/")
+    page.fill("#searchInput", "corkscrew kick")
+    expect(page).to_have_url(re.compile(r"/men/Aaron%20Solo/\?q=corkscrew%20kick$"))  # copy and send
+    page.fill("#searchInput", "")
+    expect(page).to_have_url(re.compile(r"/men/Aaron%20Solo/$"))
+
+    videos = page.locator(".video")
+    page.goto(base + "/men/Aaron%20Solo/?q=%22corkscrew%20kick%22")  # a shared link, quoted
+    expect(page.locator("#searchInput")).to_have_value('"corkscrew kick"')
+    expect(videos.filter(has=page.locator('video[aria-label="Corkscrew Kick"]'))).to_be_visible()
+    expect(videos.filter(has=page.locator('video[aria-label="Double Underhook Facebuster"]'))).to_be_hidden()
+    page.goto(base + "/men/Aaron%20Solo/?q=%22corkscrew%22")  # quoted = the whole name only
+    expect(page.locator(".nomatch")).to_be_visible()
+    page.goto(base + "/men/Aaron%20Solo/?q=corkscrew")  # unquoted = contains
+    expect(page.locator(".nomatch")).to_be_hidden()
+
+
+def test_home_page_search_leaves_the_address_alone(server, page):
+    base, _ = server
+    page.goto(base + "/")
+    page.fill("#searchInput", "aaron")
+    expect(page.locator(".pfp:visible")).to_have_count(1)
+    assert "?q=" not in page.url
+
+
 def test_dialog_keeps_keyboard_focus_and_returns_it(admin):
     page, _, _ = admin
     opener = page.get_by_role("button", name="Add wrestler", exact=True)
