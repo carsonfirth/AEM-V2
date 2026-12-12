@@ -51,7 +51,9 @@ def invoke(lam, function: str, payload: dict) -> dict:
 
 def rewrite(args) -> None:
     lam, _ = clients(args.profile)
-    with ThreadPoolExecutor(max_workers=len(SLICES)) as pool:
+    # 3 at a time: the account runs at most 10 functions at once, and the live
+    # editor API must keep room (it shares that limit).
+    with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(lambda p: invoke(lam, args.function,
                                                  {"aemTask": "faststart-media", "prefix": p}), SLICES))
     for r in results:
