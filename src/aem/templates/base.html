@@ -18,7 +18,7 @@
 	<link rel="canonical" href="{{ site_url }}{{ canonical }}" />
 {% endif %}
 	<link rel="icon" href="/favicon.ico" />
-	<link rel="stylesheet" href="/style.css" />
+	<link rel="stylesheet" href="{{ asset('style.css') }}" />
 {% if admin %}
 	<link rel="stylesheet" href="{{ root }}admin/admin.css" />
 {% endif %}
@@ -27,7 +27,7 @@
 
 	<!-- Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
-	<script src="/ga.js" data-ga-id="{{ ga_id }}"></script>
+	<script src="{{ asset('ga.js') }}" data-ga-id="{{ ga_id }}"></script>
 {% endif %}
 </head>
 <body data-page="{{ page }}"{% block body_attrs %}{% endblock %}>
@@ -54,7 +54,7 @@
 		<br /><br /><br />
 		<img class="cf" src="/Graphics/Carson_Symbol-100px.png" alt="CF Logo" />
 	</footer>
-	<script src="/site.js"></script>
+	<script src="{{ asset('site.js') }}"></script>
 {% if admin %}
 	<script id="aem-admin-settings" type="application/json">{{ admin_settings_json }}</script>
 	<script src="{{ root }}admin/admin.js"></script>

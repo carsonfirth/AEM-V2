@@ -379,3 +379,16 @@ def test_moves_page_is_rendered_with_its_index_and_suggestions(site):
     assert '<a class="navitem" href="/moves/">Moves</a>' in pages["index.html"].body.decode()
     assert '<a class="navitem" href="/moves/">Moves</a>' in pages["alumni.html"].body.decode()
     assert 'href="/moves/"' not in pages["men/Isiah Kassidy/index.html"].body.decode()  # home + alumni only
+
+
+def test_scripts_and_styles_link_to_versioned_copies(site):
+    plain = pages_by_key(site)["index.html"].body.decode()
+    assert 'href="/style.css"' in plain and 'src="/site.js"' in plain  # no versions: plain names
+    cfg = RenderConfig(site_url="https://example.test", admin_prefix="_secret123",
+                       asset_versions={"style.css": "abc123", "site.js": "def456", "ga.js": "0a1b2c"})
+    pages = {p.key: p.body.decode() for p in render_pages(site, cfg)}
+    for key in ("index.html", "men/Aaron Solo/index.html", "404.html", "_secret123/index.html"):
+        html = pages[key]
+        assert 'href="/style.abc123.css"' in html and 'src="/site.def456.js"' in html, key
+        assert "/style.css" not in html and "/site.js" not in html, key
+    assert 'src="/ga.0a1b2c.js"' in pages["index.html"]

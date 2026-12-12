@@ -56,6 +56,22 @@ class RenderConfig:
     ga_id: str | None = "G-45DZXZZWFM"
     admin_prefix: str | None = None  # e.g. "_k3x9..."; None = render no admin pages
     admin_settings: dict = field(default_factory=dict)  # API/login config for admin.js
+    # Content versions of the site's own scripts and styles ({"style.css": "3fa9c01b2e"}).
+    # When set, pages link to "/style.3fa9c01b2e.css" etc., copies the deploy uploads
+    # with a one-year cache: browsers keep them until the file really changes (it
+    # then gets a new name). Empty = plain names (local previews, tests).
+    asset_versions: dict = field(default_factory=dict)
+
+
+VERSIONED_ASSETS = ("style.css", "site.js", "ga.js")  # see RenderConfig.asset_versions
+
+
+def versioned_name(name: str, version: str | None) -> str:
+    """"style.css" + "abc" -> "style.abc.css" (the name the deploy uploads)."""
+    if not version:
+        return name
+    stem, dot, ext = name.rpartition(".")
+    return f"{stem}.{version}.{ext}"
 
 
 @dataclass
@@ -216,6 +232,7 @@ def _script_json(data: dict) -> Markup:
 def _base_context(cfg: RenderConfig, admin: bool) -> dict:
     root = f"/{cfg.admin_prefix}/" if admin else "/"
     return {
+        "asset": lambda name: "/" + versioned_name(name, cfg.asset_versions.get(name)),
         "admin": admin,
         "root": root,
         "ga_id": None if admin else cfg.ga_id,

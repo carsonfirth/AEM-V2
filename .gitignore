@@ -69,3 +69,6 @@ test-results/
 
 # Editable-install metadata (pip install -e .)
 *.egg-info/
+
+# Written by the deploy (content versions of the static scripts/styles)
+src/aem/asset_versions.json

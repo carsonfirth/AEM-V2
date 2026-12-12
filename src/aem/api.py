@@ -817,7 +817,15 @@ def build_app_from_env() -> App:
         lam.invoke(FunctionName=function, InvocationType="Event",
                    Payload=json.dumps({"aemTask": "roster", "by": "editor"}).encode())
 
+    # Written by the deploy next to this code: the content versions of style.css,
+    # site.js and ga.js, whose versioned copies it uploads (see RenderConfig).
+    versions_file = os.path.join(os.path.dirname(__file__), "asset_versions.json")
+    asset_versions = {}
+    if os.path.exists(versions_file):
+        with open(versions_file, encoding="utf-8") as f:
+            asset_versions = json.load(f)
     cfg = RenderConfig(
+        asset_versions=asset_versions,
         site_url=env.get("SITE_URL", "https://allelitemoves.com"),
         ga_id=env.get("GA_ID") or None,
         admin_prefix=env["ADMIN_PREFIX"],
