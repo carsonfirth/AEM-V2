@@ -188,7 +188,7 @@
 	// Like the V1 captions: a name stays on one line, shrinking as needed
 	// (10.5cqw down to 7cqw, i.e. 10.5% to 7% of the video's width). A name
 	// too long even then wraps onto two balanced lines, from 7.5cqw shrinking
-	// to 4.5cqw at the least. The bracketed line does the same, from 6cqw,
+	// to 4.5cqw at the least. The bracketed line does the same, from 5cqw,
 	// but always stays clearly smaller than the name (see subSizes).
 	// Sizes are in cqw, so a fit stays right at any screen width and is
 	// worked out once per label (after the font has loaded).
@@ -218,7 +218,7 @@
 	}
 
 	var MAIN_SIZES = steps(10.5, 7), MAIN_WRAP = steps(7.5, 4.5);
-	var SUB_MAX = 6, SUB_RATIO = 0.7; // the bracket line is at most 70% of the name's size
+	var SUB_MAX = 5, SUB_RATIO = 0.55; // the bracket line is at most 55% of the name's size (V1's proportion)
 
 	// The bracket line's sizes, given the size the name ended up at: never
 	// bigger than SUB_RATIO of it, one line down to 4cqw, then wrapping down

@@ -349,12 +349,12 @@ details {
 	position: absolute;
 	left: 2.5%;
 	right: 2.5%;
-	bottom: 4.5%;
+	bottom: 3.5%;
 	color: white;
 	font-family: "Noto Sans", "Segoe UI", Arial, sans-serif;
 	font-weight: 700;
 	line-height: 1.02;
-	letter-spacing: -0.03em;
+	letter-spacing: -0.058em;
 	text-align: center;
 	text-shadow: 0.5cqw 0.5cqw 0.9cqw rgba(0, 0, 0, 0.85), 0 0 0.6cqw rgba(0, 0, 0, 0.45);
 	overflow-wrap: break-word;
@@ -371,15 +371,15 @@ details {
 /* With a bracket line the pair sits lower, as in V1, but descenders still
    clear the bottom edge. */
 .move-label.has-sub {
-	bottom: 2.5%;
+	bottom: 0.75%;
 }
 
 .move-sub {
 	display: block;
-	font-size: 6cqw;
+	font-size: 5cqw;
 	line-height: 1;
-	letter-spacing: -0.01em;
-	margin-top: 0.6cqw; /* clear the name's descenders (p, g, y) */
+	letter-spacing: 0.03em;
+	margin-top: -0.3em; /* tucked under the name as in V1; lowercase stays below its baseline */
 }
 
 /* Tag-team subsection heading inside a team category (e.g. Tag Team Moves). */

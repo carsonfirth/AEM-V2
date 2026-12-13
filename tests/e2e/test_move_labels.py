@@ -4,12 +4,15 @@ A wrestler page full of awkward V2 names is rendered by the real renderer,
 served by the dev server, and measured in headless Chromium at desktop and
 phone widths. Every label must:
 
-- stay inside its video, with a margin at the sides and bottom (measured on
-  the font's full text box, which is taller than any descender);
+- stay inside its video, with a margin at the sides; at the bottom the
+  font's full text box (taller than any descender) may reach the edge, as
+  the V1 captions do, but not pass it;
 - not overflow its own box sideways;
 - be sized within the fit rules in static/site.js: the name between 4.5% and
   10.5% of the video's width, the bracket line always clearly smaller;
-- keep its lines apart, and cover no more than the bottom third of the video;
+- keep its lines apart (the bracket line may tuck into the space under the
+  name, as in V1, but its lowercase letters stay below the name's baseline),
+  and cover no more than the bottom third of the video;
 - use the self-hosted Noto Sans Bold.
 
 Needs Playwright (see test_admin_ui.py); skipped when it isn't installed.
@@ -118,8 +121,8 @@ def check_label(m):
         problems.append(f"text sticks out {box['left'] + MARGIN - text['left']:.1f}px on the left")
     if text["right"] > box["right"] - MARGIN:
         problems.append(f"text sticks out {text['right'] - box['right'] + MARGIN:.1f}px on the right")
-    if text["bottom"] > box["bottom"] - MARGIN:
-        problems.append(f"text sticks out {text['bottom'] - box['bottom'] + MARGIN:.1f}px at the bottom")
+    if text["bottom"] > box["bottom"] + 0.5:
+        problems.append(f"text sticks out {text['bottom'] - box['bottom']:.1f}px at the bottom")
     if m["labelOverflowX"] > 0 or m["main"]["overflowX"] > 0 or (m["sub"] and m["sub"]["overflowX"] > 0):
         problems.append("a line is wider than the label")
     if text["bottom"] - text["top"] > 0.36 * w:
@@ -136,13 +139,16 @@ def check_label(m):
     if "Noto Sans" not in main["family"]:
         problems.append(f"font is {main['family']}")
     if sub:
-        if sub["size"] > 0.7 * main["size"] + 0.2:
+        if sub["size"] > 0.55 * main["size"] + 0.2:
             problems.append(f"bracket line ({sub['size']:.1f}px) not smaller than name ({main['size']:.1f}px)")
         if sub["size"] < 3 * cq - 0.2:
             problems.append(f"bracket line {sub['size'] / cq:.2f}cqw is below 3")
         if sub["lines"] > 3:
             problems.append(f"bracket line is {sub['lines']} lines")
-        if sub["top"] < main["bottom"] - 0.5:
+        # The tuck: at most 0.35 of the bracket line's size. Its x-height
+        # starts 0.355em below its box top, and the name's baseline is above
+        # the name's box bottom, so lowercase can't reach the name.
+        if sub["top"] < main["bottom"] - 0.35 * sub["size"] - 0.5:
             problems.append("bracket line overlaps the name")
     return [f"{name!r}: {p}" for p in problems]
 
