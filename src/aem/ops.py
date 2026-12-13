@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 from .errors import AdminError
 from .model import (CATEGORY_KINDS, GENDERS, STATUSES, Category, Move, Removed,
                     Site, Team, Wrestler, new_id)
+from .labels import check_line_breaks, parse_move_text
 from .names import clean_display_name, match_key, slugify
 
 REMOVED_RETENTION_DAYS = 30
@@ -348,6 +349,17 @@ def _require_move_name(name: str) -> str:
     return _require_name(name, "move")
 
 
+def _require_move_text(raw: str, version: int) -> tuple[str, list[int]]:
+    """A typed move name, maybe with line breaks (newlines) -> (name, breaks).
+
+    Breaks only mean something for V2 (the label over the video); a V1 name
+    is burned into its video, so any break there is just a space.
+    """
+    name, breaks = parse_move_text(raw)
+    name = _require_move_name(name)
+    return name, (check_line_breaks(name, breaks) if version == 2 else [])
+
+
 def _same_move_name(a: str, b: str) -> bool:
     """Names that are the same apart from capitals and spacing."""
     return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
@@ -388,7 +400,7 @@ def add_move(site: Site, owner: Owner, category_id: str, version: int, video: st
     _check_category_fits(site, owner, category)
     if version not in (1, 2):
         raise AdminError("invalid_version", f"Move version must be V1 or V2, not '{version}'.")
-    name = _require_move_name(name)
+    name, breaks = _require_move_text(name, version)
     if not video:
         raise AdminError("video_required", "A move needs a video. Upload one first.")
     if if_duplicate not in (None, "add", "replace"):
@@ -409,6 +421,7 @@ def add_move(site: Site, owner: Owner, category_id: str, version: int, video: st
         move = same[0]
         old_category = site.category(move.category_id).name
         move.name, move.category_id, move.version = name, category.id, version
+        move.line_breaks = breaks
         move.video, move.source_file, move.performer_ids = video, source_file, performers
         moved = f", moved from {old_category} to {category.name}" if old_category != category.name else ""
         return Effect(_affected_by_owner(site, owner),
@@ -417,7 +430,7 @@ def add_move(site: Site, owner: Owner, category_id: str, version: int, video: st
                       result={"moveId": move.id, "replaced": True})
     move = Move(id=move_id or new_id("m"), name=name, category_id=category.id,
                 version=version, video=video, source_file=source_file,
-                performer_ids=performers)
+                performer_ids=performers, line_breaks=breaks)
     holder.moves.append(move)
     return Effect(_affected_by_owner(site, owner),
                   summary=f"Added V{version} move '{name}' to '{holder.name}' "
@@ -434,9 +447,14 @@ def rename_move(site: Site, owner: Owner, move_id: str, new_name: str) -> Effect
                          f"'{move.name}' is a V1 move: its name is part of the video "
                          "itself, so it can't be renamed here. Use 'Change to V2' to "
                          "upload a text-free video, then the name can be edited.")
-    new_name = _require_move_name(new_name)
-    old = move.name
-    move.name = new_name
+    new_name, breaks = _require_move_text(new_name, 2)
+    old, old_breaks = move.name, move.line_breaks
+    move.name, move.line_breaks = new_name, breaks
+    if old == new_name:
+        if old_breaks == breaks:
+            raise AdminError("no_change", f"'{new_name}' already has that name and line breaks.")
+        return Effect(_affected_by_owner(site, owner),
+                      summary=f"Changed the line breaks of '{new_name}' on '{holder.name}'")
     return Effect(_affected_by_owner(site, owner),
                   summary=f"Renamed move '{old}' to '{new_name}' on '{holder.name}'")
 
@@ -503,9 +521,10 @@ def upgrade_move(site: Site, owner: Owner, move_id: str, video: str, name: str) 
     move = _get_move(holder, move_id)
     if not video:
         raise AdminError("video_required", "This needs a new video without the name in it.")
-    name = _require_move_name(name)
+    name, breaks = _require_move_text(name, 2)
     was_v1 = move.version == 1
     move.version, move.video, move.name = 2, video, name
+    move.line_breaks = breaks
     summary = (f"Changed '{name}' on '{holder.name}' to V2" if was_v1
                else f"Replaced the video of '{name}' on '{holder.name}'")
     return Effect(_affected_by_owner(site, owner), summary=summary)

@@ -25,11 +25,25 @@ import pytest
 pytest.importorskip("playwright")
 
 from aem.devserver import Server, build_app, make_handler  # noqa: E402
+from aem.labels import LABEL_WIDTH_CQW, MIN_SIZE_CQW, line_width_em, parse_move_text  # noqa: E402
 from aem.model import Move, Site, Wrestler  # noqa: E402
 from aem.storage import _site_bytes  # noqa: E402
 
 LONGEST = "Double Underhook Piledriver from the Top Rope onto the Steel Stairs (Ringside!!)"
 WIDEST = "MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWWWWW MMMMMM WWW"
+
+
+def _at_limit() -> str:
+    """A line as long as the editor allows on its own line (just under the limit)."""
+    limit, line = LABEL_WIDTH_CQW / MIN_SIZE_CQW, ""
+    for ch in "Dual Basement Dropkicks Elite Trigger Superkick Boom" * 2:
+        if line_width_em(line + ch) > limit:
+            break
+        line += ch
+    return line.strip()
+
+
+AT_LIMIT = _at_limit()
 
 # name -> what it exercises
 NAMES = {
@@ -49,6 +63,10 @@ NAMES = {
     "Gogogo Pyjamas Jumping Quickly": "many descenders",
     "Fireman's Carry Powerslam (through table)": "the y of Carry hangs over a tall letter below",
     "Panama Sunrise (to floor)": "nothing hangs over the bracket line",
+    "Camel Clutch +\nDual Basement Dropkicks": "line break chosen in the editor",
+    "Undisputed Elite Trigger\n+ The Boom": "chosen break, long first line",
+    "Hanging\nGuillotine\nChoke (on the apron)": "three chosen lines and a bracket line",
+    "Go\n" + AT_LIMIT: "a chosen line as long as the editor allows",
 }
 assert len(LONGEST) == 80 and len(WIDEST) == 80
 
@@ -66,8 +84,9 @@ def label_page(tmp_path):
     """Serve a site whose one wrestler has a V2 move for every name above."""
     site = Site.empty()
     finishers = next(c.id for c in site.categories if c.name == "Finishers")
-    moves = [Move(f"m_{i}", name, finishers, 2, f"media/{i:064x}.mp4")
-             for i, name in enumerate(NAMES)]
+    moves = [Move(f"m_{i}", *parse_move_text(typed)[:1], finishers, 2, f"media/{i:064x}.mp4",
+                  line_breaks=parse_move_text(typed)[1])
+             for i, typed in enumerate(NAMES)]
     site.wrestlers = [Wrestler(id="w_lt", name="Label Tester", gender="men", moves=moves)]
     data = tmp_path / "site.json"
     data.write_bytes(_site_bytes(site))
@@ -95,6 +114,7 @@ MEASURE = """() => [...document.querySelectorAll('.move-label')].map(label => {
     };
     return {
         name: label.textContent,
+        manual: !!label.querySelector('.move-main.manual'),
         fitted: label.hasAttribute('data-fit'),
         width: box.width,
         box: { left: box.left, right: box.right, top: box.top, bottom: box.bottom },
@@ -123,7 +143,7 @@ def check_label(m):
         problems.append(f"text sticks out {box['left'] + MARGIN - text['left']:.1f}px on the left")
     if text["right"] > box["right"] - MARGIN:
         problems.append(f"text sticks out {text['right'] - box['right'] + MARGIN:.1f}px on the right")
-    if text["bottom"] > box["bottom"] + 0.5:
+    if text["bottom"] > box["bottom"] + 1:  # the text box, ~2px below the lowest ink
         problems.append(f"text sticks out {text['bottom'] - box['bottom']:.1f}px at the bottom")
     if m["labelOverflowX"] > 0 or m["main"]["overflowX"] > 0 or (m["sub"] and m["sub"]["overflowX"] > 0):
         problems.append("a line is wider than the label")
@@ -134,7 +154,10 @@ def check_label(m):
     cq = w / 100
     if not 4.5 * cq - 0.2 <= main["size"] <= 10.5 * cq + 0.2:
         problems.append(f"name size {main['size'] / cq:.2f}cqw is outside 4.5-10.5")
-    if main["lines"] > 2 and main["size"] > 4.5 * cq + 0.2:
+    if m["manual"]:
+        if main["lines"] > 3:
+            problems.append(f"chosen line breaks give {main['lines']} lines")
+    elif main["lines"] > 2 and main["size"] > 4.5 * cq + 0.2:
         problems.append(f"name is {main['lines']} lines but could still shrink")
     if main["lines"] > 4:
         problems.append(f"name is {main['lines']} lines")
@@ -189,6 +212,20 @@ def test_short_names_stay_full_size_on_one_line(label_page, page):
     assert spear["main"]["size"] == pytest.approx(10.5 * spear["width"] / 100, abs=0.2)
     assert labels["Apron One Winged Angel(to floor)"]["main"]["lines"] == 1  # shrinks, doesn't wrap
     assert labels["Avalanche Spanish Fly from the top rope to the outside"]["main"]["lines"] == 2
+
+
+def test_chosen_line_breaks_are_kept_and_sized_to_fit(label_page, page):
+    page.goto(label_page)
+    labels = by_name(measure(page))
+    for typed in [n for n in NAMES if "\n" in n]:
+        main_text = typed.split(" (")[0]
+        m = next(v for k, v in labels.items() if k.startswith(main_text))
+        assert m["manual"] and m["main"]["lines"] == main_text.count("\n") + 1, typed
+    cq = labels["Camel Clutch +\nDual Basement Dropkicks"]["width"] / 100
+    # Longer than an automatic line may be (7cqw) but bigger than a wrapped one would get.
+    assert labels["Camel Clutch +\nDual Basement Dropkicks"]["main"]["size"] > 7.5 * cq
+    at_limit = next(v for k, v in labels.items() if k.startswith("Go\n"))
+    assert MIN_SIZE_CQW * cq - 0.3 <= at_limit["main"]["size"] <= (MIN_SIZE_CQW + 0.25) * cq + 0.3
 
 
 def test_brackets_get_their_own_smaller_line(label_page, page):

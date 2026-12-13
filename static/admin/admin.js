@@ -445,6 +445,18 @@
 			hint ? h("span", { class: "aem-hint" }, hint) : null);
 	}
 
+	// A V2 move name: Enter starts a new line, which is where the name breaks
+	// over the video (the site checks every line fits). Without breaks the
+	// name wraps by itself as usual.
+	var LINE_BREAK_HINT = "Press Enter to choose where the name starts a new line over the video (V2). " +
+		"Without that, long names break onto two lines by themselves.";
+	function moveNameBox(value) {
+		return h("textarea", { rows: 2, class: "aem-move-name", spellcheck: "false", value: value || "" });
+	}
+	function oneLine(text) {
+		return text.trim().replace(/\s*\n\s*/g, " ");
+	}
+
 	function select(options, value) {
 		return h("select", null, options.map(function (o) {
 			return h("option", { value: o.value, selected: o.value === value }, o.label);
@@ -729,6 +741,7 @@
 			version: Number(el.dataset.version),
 			categoryId: el.dataset.categoryId,
 			name: el.dataset.moveName,
+			text: el.dataset.moveText || el.dataset.moveName, // with line breaks, for editing
 			sharedWith: el.dataset.sharedWith,
 		};
 	}
@@ -843,7 +856,7 @@
 				{ value: "2", label: "V2: name shown as text over the video" },
 				{ value: "1", label: "V1: name is already in the video" }], batch.version);
 			var file = fileInput("video");
-			var name = h("input", { type: "text" });
+			var name = moveNameBox("");
 			var cat = select(categoryOptions(), presetCategory || state.categories[0].id);
 			var teamBox = h("div");
 			var chooser = null;
@@ -870,7 +883,7 @@
 			});
 			name.addEventListener("input", resetQuestion);
 			append(d.content, [field("Type", version), field("Video", file, "MP4 only, up to 2 MB."),
-				field("Move name", name, "Shown over the video (V2), and used by search and the text move list."),
+				field("Move name", name, "Shown over the video (V2), and used by search and the text move list. " + LINE_BREAK_HINT),
 				field("Category", cat), teamBox, duplicateBox]);
 
 			async function save(ifDuplicate) {
@@ -913,7 +926,7 @@
 
 			function finish(resp, owner) {
 				toast(resp.summary || "Added.");
-				batch.added.push({ name: name.value.trim(), replaced: !!(resp.result && resp.result.replaced) });
+				batch.added.push({ name: oneLine(name.value), replaced: !!(resp.result && resp.result.replaced) });
 				batch.version = radioValue(version);
 				batch.categoryId = cat.value;
 				batch.teamId = chooser ? owner.split("/").pop() : null;
@@ -934,8 +947,8 @@
 			});
 		}
 		openDialog("Rename move", function (d) {
-			var name = h("input", { type: "text", value: m.name });
-			append(d.content, [sharedNote(m), field("Name", name)]);
+			var name = moveNameBox(m.text);
+			append(d.content, [sharedNote(m), field("Name", name, LINE_BREAK_HINT)]);
 			d.button("Rename", async function () {
 				done(d, await api("PATCH", ownerPath(m.ownerKind, m.ownerId) + "/moves/" + m.id, { name: name.value.trim() }));
 			}, { primary: true });
@@ -980,12 +993,12 @@
 		var label = m.version === 1 ? "Change to V2" : "Replace video";
 		openDialog(label + ": " + m.name, function (d) {
 			var file = fileInput("video");
-			var name = h("input", { type: "text", value: m.name });
+			var name = moveNameBox(m.text);
 			append(d.content, [sharedNote(m),
 				h("p", null, m.version === 1
 					? "Upload the new video (without the name in it). The name below is shown over it."
 					: "Upload a new video for this move. Its category and team stay the same."),
-				field("New video", file, "MP4 only, up to 2 MB, without the name in it."), field("Name", name)]);
+				field("New video", file, "MP4 only, up to 2 MB, without the name in it."), field("Name", name, LINE_BREAK_HINT)]);
 			d.button(label, async function () {
 				if (!name.value.trim()) throw new ApiError(400, "name_required", "Type the move's name.");
 				var key = await upload(file.files[0], "video", d.status);

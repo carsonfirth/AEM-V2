@@ -392,3 +392,15 @@ def test_scripts_and_styles_link_to_versioned_copies(site):
         assert 'href="/style.abc123.css"' in html and 'src="/site.def456.js"' in html, key
         assert "/style.css" not in html and "/site.js" not in html, key
     assert 'src="/ga.0a1b2c.js"' in pages["index.html"]
+
+
+def test_v2_label_with_line_breaks(site, cats):
+    from aem.model import Move
+    site.wrestlers[0].moves.append(Move("m_a3", "Camel Clutch + Dual Basement Dropkicks (in the ring)",
+                                        cats["Finishers"], 2, "media/" + "f" * 64 + ".mp4", line_breaks=[14]))
+    html = render_wrestler_page(site, site.wrestlers[0], RenderConfig())
+    assert ('<span class="move-main manual">Camel Clutch +\nDual Basement Dropkicks</span>'
+            '<span class="move-sub">(in the ring)</span>') in html
+    assert 'aria-label="Camel Clutch + Dual Basement Dropkicks (in the ring)"' in html  # one line for search
+    admin = render_wrestler_page(site, site.wrestlers[0], CFG, admin=True)
+    assert 'data-move-text="Camel Clutch +\nDual Basement Dropkicks (in the ring)"' in admin

@@ -354,7 +354,6 @@ details {
 	font-family: "Noto Sans", "Segoe UI", Arial, sans-serif;
 	font-weight: 700;
 	line-height: 1.02;
-	letter-spacing: -0.058em;
 	text-align: center;
 	text-shadow: 0.5cqw 0.5cqw 0.9cqw rgba(0, 0, 0, 0.85), 0 0 0.6cqw rgba(0, 0, 0, 0.45);
 	overflow-wrap: break-word;
@@ -366,6 +365,15 @@ details {
 	display: block;
 	font-size: 10.5cqw;
 	line-height: 1.05; /* V1's spacing when a long name wraps */
+	/* Tight, like V1's captions. Set here (not on .move-label) so it scales
+	   with the name's own size; aem.labels uses the same figure. */
+	letter-spacing: -0.0245em;
+}
+
+/* Line breaks chosen in the editor: the text holds a newline at each one,
+   and lines never wrap by themselves (site.js shrinks them to fit). */
+.move-main.manual {
+	white-space: pre;
 }
 
 /* With a bracket line the pair sits lower, as in V1, but descenders still

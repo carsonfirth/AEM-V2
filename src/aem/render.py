@@ -29,6 +29,7 @@ from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 
+from .labels import edit_text, split_move_label
 from .model import Category, Move, Site, Team, Wrestler
 from .names import anchor_id, sort_key
 
@@ -113,39 +114,18 @@ def _media_url(key: str | None) -> str:
     return "/" + quote(key, safe="/") if key else "/placeholder.jpg"
 
 
-def split_move_label(name: str) -> tuple[str, str | None]:
-    """Split a V2 move name into its main line and an optional bracketed line.
-
-    Like the burned-in V1 captions, a trailing "(...)" goes on a second,
-    smaller line: "Apron One Winged Angel (to floor)" ->
-    ("Apron One Winged Angel", "(to floor)"). Only a bracket group at the
-    very end is split off; brackets mid-name stay inline, and a name that is
-    only brackets is left whole.
-    """
-    name = name.strip()
-    if not name.endswith(")"):
-        return name, None
-    depth = 0
-    for i in range(len(name) - 1, -1, -1):
-        if name[i] == ")":
-            depth += 1
-        elif name[i] == "(":
-            depth -= 1
-            if depth == 0:
-                main = name[:i].strip()
-                return (main, name[i:]) if main else (name, None)
-    return name, None  # unbalanced brackets: show as typed
-
-
 def _move_view(move: Move, owner_kind: str, owner_id: str, shared_with: list[str],
                team_name: str | None = None) -> dict:
     main, sub = split_move_label(move.name)
+    breaks = move.line_breaks if move.version == 2 else []
     return {
         "team_name": team_name,  # page search matches the team too
         "id": move.id,
         "name": move.name,
-        "label_main": main,
+        "label_main": edit_text(main, breaks),  # a newline at each chosen break
+        "label_manual": bool(breaks),
         "label_sub": sub,
+        "edit_text": edit_text(move.name, breaks) if breaks else None,
         "version": move.version,
         "url": _media_url(move.video),
         "owner_kind": owner_kind,

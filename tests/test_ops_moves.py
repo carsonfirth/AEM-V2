@@ -351,3 +351,35 @@ def test_move_suggestions_are_validated(site):
     fails(site, "name_too_long", ops.set_move_suggestions, ["x" * 200])
     err = fails(site, "too_many_suggestions", ops.set_move_suggestions, [f"Move {i}" for i in range(31)])
     assert err.details == {"count": 31}
+
+
+# ---- line breaks in V2 names -------------------------------------------------------
+
+def test_v2_move_keeps_typed_line_breaks(site, cats):
+    eff = ops.add_move(site, AARON, cats["Finishers"], 2, media(9), "Camel Clutch +\nDual Basement Dropkicks")
+    move = next(m for m in site.wrestler("w_aaron").moves if m.id == eff.result["moveId"])
+    assert (move.name, move.line_breaks) == ("Camel Clutch + Dual Basement Dropkicks", [14])
+
+
+def test_v1_move_ignores_line_breaks(site, cats):
+    eff = ops.add_move(site, AARON, cats["Finishers"], 1, media(9), "Camel Clutch +\nDual Basement Dropkicks")
+    move = next(m for m in site.wrestler("w_aaron").moves if m.id == eff.result["moveId"])
+    assert (move.name, move.line_breaks) == ("Camel Clutch + Dual Basement Dropkicks", [])
+
+
+def test_rename_can_change_only_the_line_breaks(site):
+    willow = Owner("wrestler", "w_willow")
+    ops.rename_move(site, willow, "m_w1", "Doctor\nBomb")
+    move = site.wrestler("w_willow").moves[0]
+    assert (move.name, move.line_breaks) == ("Doctor Bomb", [6])
+    eff = ops.rename_move(site, willow, "m_w1", "Doctor Bomb")
+    assert move.line_breaks == [] and "line breaks" in eff.summary
+    fails(site, "no_change", ops.rename_move, willow, "m_w1", "Doctor Bomb")
+    fails(site, "line_too_wide", ops.rename_move, willow, "m_w1", "Doctor\n" + "W" * 30)
+    assert (move.name, move.line_breaks) == ("Doctor Bomb", [])
+
+
+def test_change_to_v2_takes_line_breaks(site):
+    ops.upgrade_move(site, AARON, "m_a1", media(99), "Double Underhook\nFacebuster")
+    m = site.wrestler("w_aaron").moves[0]
+    assert (m.name, m.line_breaks) == ("Double Underhook Facebuster", [16])

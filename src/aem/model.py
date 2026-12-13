@@ -69,6 +69,9 @@ class Move:
     video: str  # media key, e.g. "media/<sha256>.mp4"
     source_file: str | None = None  # original V1 filename, kept for reference
     performer_ids: list[str] | None = None
+    # V2 only: positions of spaces in ``name`` shown as line breaks in the
+    # label over the video (chosen in the editor; see aem.labels).
+    line_breaks: list[int] = field(default_factory=list)
 
     def performed_by(self, wrestler_id: str) -> bool:
         """For a team move: does this member do it?"""
@@ -86,6 +89,8 @@ class Move:
             data["sourceFile"] = self.source_file
         if self.performer_ids is not None:
             data["performerIds"] = list(self.performer_ids)
+        if self.line_breaks:
+            data["lineBreaks"] = list(self.line_breaks)
         return data
 
     @classmethod
@@ -98,6 +103,7 @@ class Move:
             video=data["video"],
             source_file=data.get("sourceFile"),
             performer_ids=list(data["performerIds"]) if data.get("performerIds") is not None else None,
+            line_breaks=[int(b) for b in data.get("lineBreaks", [])],
         )
         if move.version not in MOVE_VERSIONS:
             raise ValueError(f"move {move.id}: version must be 1 or 2")

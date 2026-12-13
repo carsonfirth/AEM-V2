@@ -194,6 +194,7 @@
 	// worked out once per label (after the font has loaded).
 	function fitLine(line, label, sizes, wrapSizes, maxLines) {
 		var cq = label.parentNode.clientWidth / 100;
+		if (line.classList.contains("manual")) return fitManual(line, label);
 		line.style.whiteSpace = "nowrap";
 		for (var i = 0; i < sizes.length; i++) {
 			line.style.fontSize = sizes[i] + "cqw";
@@ -211,13 +212,28 @@
 		return wrapSizes[wrapSizes.length - 1];
 	}
 
+	// Line breaks chosen in the editor (class "manual", a newline at each):
+	// the lines stay as typed and may run longer than an automatic line, so
+	// the text shrinks until the longest fits, from full size (7.5cqw with
+	// three lines) down to 4.5cqw. The editor refuses a line too long even
+	// for that, so it always fits.
+	function fitManual(line, label) {
+		line.style.whiteSpace = "pre";
+		var sizes = line.textContent.split("\n").length > 2 ? MAIN_WRAP : MANUAL_SIZES;
+		for (var i = 0; i < sizes.length; i++) {
+			line.style.fontSize = sizes[i] + "cqw";
+			if (line.scrollWidth <= label.clientWidth) return sizes[i];
+		}
+		return sizes[sizes.length - 1];
+	}
+
 	function steps(from, to) {
 		var out = [];
 		for (var s = from; s >= to - 0.001; s -= 0.25) out.push(Math.round(s * 100) / 100);
 		return out;
 	}
 
-	var MAIN_SIZES = steps(10.5, 7), MAIN_WRAP = steps(7.5, 4.5);
+	var MAIN_SIZES = steps(10.5, 7), MAIN_WRAP = steps(7.5, 4.5), MANUAL_SIZES = steps(10.5, 4.5);
 	var SUB_MAX = 5, SUB_RATIO = 0.55; // the bracket line is at most 55% of the name's size (V1's proportion)
 
 	// The bracket line's sizes, given the size the name ended up at: never

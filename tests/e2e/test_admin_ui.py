@@ -207,6 +207,47 @@ def test_v1_move_rename_is_explained(admin):
     expect(dialog(page)).to_contain_text("V1 video")
 
 
+def test_v2_move_rename_with_a_chosen_line_break(admin):
+    page, base, app = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/women/Willow%20Nightingale/")
+    page.click("#aem-edit-toggle")
+    video = page.locator(".video.v2").first
+    video.hover()
+    video.locator(".aem-menu-btn").click()
+    video.locator(".aem-menu >> text=Rename").click()
+    d = dialog(page)
+    box = d.get_by_label("Name")
+    box.fill("Doctor Bomb")
+    box.press("End")
+    box.press("Enter")  # Enter starts a new line, it doesn't save
+    box.type("#2 Topé")
+    expect(d).to_be_visible()
+    d.get_by_role("button", name="Rename", exact=True).click()
+    expect(page.locator(".move-main.manual")).to_have_text("Doctor Bomb\n#2 Topé", timeout=10000)
+    move = app.store.load_site()[0].wrestler("w_willow").moves[0]
+    assert (move.name, move.line_breaks) == ("Doctor Bomb #2 Topé", [11])
+    # Opening Rename again shows the break where it was put.
+    video = page.locator(".video.v2").first
+    video.hover()
+    video.locator(".aem-menu-btn").click()
+    video.locator(".aem-menu >> text=Rename").click()
+    expect(dialog(page).get_by_label("Name")).to_have_value("Doctor Bomb\n#2 Topé")
+
+
+def test_a_line_too_long_for_the_video_is_explained(admin):
+    page, base, _ = admin
+    page.goto(f"{base}/{ADMIN_PREFIX}/women/Willow%20Nightingale/")
+    page.click("#aem-edit-toggle")
+    video = page.locator(".video.v2").first
+    video.hover()
+    video.locator(".aem-menu-btn").click()
+    video.locator(".aem-menu >> text=Rename").click()
+    d = dialog(page)
+    d.get_by_label("Name").fill("Doctor\n" + "W" * 30)
+    d.get_by_role("button", name="Rename", exact=True).click()
+    expect(d.locator(".aem-error")).to_contain_text("too long to fit across the video")
+
+
 def test_change_from_an_older_page_keeps_both_changes(admin):
     page, _, app = admin
     site, version = app.store.load_site()  # someone else saves after the page loaded
