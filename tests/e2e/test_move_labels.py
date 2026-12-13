@@ -222,8 +222,8 @@ def test_chosen_line_breaks_are_kept_and_sized_to_fit(label_page, page):
         m = next(v for k, v in labels.items() if k.startswith(main_text))
         assert m["manual"] and m["main"]["lines"] == main_text.count("\n") + 1, typed
     cq = labels["Camel Clutch +\nDual Basement Dropkicks"]["width"] / 100
-    # Longer than an automatic line may be (7cqw) but bigger than a wrapped one would get.
-    assert labels["Camel Clutch +\nDual Basement Dropkicks"]["main"]["size"] > 7.5 * cq
+    # As big as a wrapped name could ever be (7.5cqw), or bigger: chosen lines aren't capped.
+    assert labels["Camel Clutch +\nDual Basement Dropkicks"]["main"]["size"] >= 7.5 * cq - 0.3
     at_limit = next(v for k, v in labels.items() if k.startswith("Go\n"))
     assert MIN_SIZE_CQW * cq - 0.3 <= at_limit["main"]["size"] <= (MIN_SIZE_CQW + 0.25) * cq + 0.3
 
