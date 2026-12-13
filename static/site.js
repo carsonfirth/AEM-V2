@@ -239,8 +239,66 @@
 			if (sub) {
 				var s = subSizes(mainSize);
 				fitLine(sub, label, s.one, s.wrap, 2);
+				if (main) {
+					try { clearTails(main, sub); } catch (e) { sub.style.marginTop = ""; } // never worse than the plain tuck
+				}
 			}
 			label.setAttribute("data-fit", "1");
+		}
+	}
+
+	// The bracket line is tucked up into the space under the name, as in V1.
+	// A hanging letter (g, j, p, q, y) on the name's last line can then reach
+	// a tall letter or bracket below it ("Carry" over "(through"). Where one
+	// touch, drop the bracket line just far enough to clear it (plus a hair);
+	// labels where nothing touches keep the V1 tuck exactly.
+	// Ink boxes come from the font itself (canvas measureText), placed at
+	// each letter's position on the page.
+	var inkCtx = null;
+	function glyphBoxes(line) {
+		var text = line.firstChild, boxes = [];
+		if (!text || text.nodeType !== 3) return boxes;
+		inkCtx = inkCtx || document.createElement("canvas").getContext("2d");
+		if (!inkCtx) return boxes;
+		var px = parseFloat(getComputedStyle(line).fontSize);
+		inkCtx.font = '700 ' + px + 'px "Noto Sans"';
+		var range = document.createRange();
+		for (var i = 0; i < text.length; i++) {
+			var ch = text.data.charAt(i);
+			if (/\s/.test(ch)) continue;
+			range.setStart(text, i);
+			range.setEnd(text, i + 1);
+			var r = range.getClientRects()[0];
+			var m = inkCtx.measureText(ch);
+			if (!r || m.fontBoundingBoxAscent === undefined) return []; // older browser: leave as is
+			var base = r.top + m.fontBoundingBoxAscent;
+			boxes.push({ line: Math.round(r.top), left: r.left - m.actualBoundingBoxLeft,
+				right: r.left + m.actualBoundingBoxRight,
+				top: base - m.actualBoundingBoxAscent, bottom: base + m.actualBoundingBoxDescent,
+				hangs: m.actualBoundingBoxDescent > 0.1 * px }); // g j p q y , ; (not round letters' overshoot)
+		}
+		return boxes;
+	}
+
+	function clearTails(main, sub) {
+		sub.style.marginTop = "";
+		var upper = glyphBoxes(main), lower = glyphBoxes(sub);
+		if (!upper.length || !lower.length) return;
+		var lastLine = Math.max.apply(null, upper.map(function (g) { return g.line; }));
+		var firstLine = Math.min.apply(null, lower.map(function (g) { return g.line; }));
+		var size = parseFloat(getComputedStyle(sub).fontSize);
+		var gap = 0.15 * size, push = 0; // clear of the shadow too
+		upper.forEach(function (g) {
+			if (g.line !== lastLine || !g.hangs) return;
+			lower.forEach(function (h) {
+				if (h.line === firstLine && g.right > h.left && h.right > g.left && g.bottom > h.top) {
+					push = Math.max(push, g.bottom + gap - h.top);
+				}
+			});
+		});
+		if (push > 0) {
+			var margin = parseFloat(getComputedStyle(sub).marginTop) || 0;
+			sub.style.marginTop = ((margin + push) / size) + "em"; // em: stays right at any width
 		}
 	}
 

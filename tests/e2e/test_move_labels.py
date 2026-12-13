@@ -47,6 +47,8 @@ NAMES = {
     "(2x)": "only brackets: not split",
     "Doctor Bomb #2 'Topé' (über élite)": "accents and punctuation",
     "Gogogo Pyjamas Jumping Quickly": "many descenders",
+    "Fireman's Carry Powerslam (through table)": "the y of Carry hangs over a tall letter below",
+    "Panama Sunrise (to floor)": "nothing hangs over the bracket line",
 }
 assert len(LONGEST) == 80 and len(WIDEST) == 80
 
@@ -196,6 +198,40 @@ def test_brackets_get_their_own_smaller_line(label_page, page):
     assert v["sub"] is not None and v["sub"]["size"] < v["main"]["size"]
     assert labels["Spear (2x) to floor"]["sub"] is None  # mid-name brackets stay inline
     assert labels["(2x)"]["sub"] is None  # nothing before the brackets: not split
+
+
+# Ink boxes of each letter, as the smart tuck in site.js measures them.
+TAILS = """(name) => {
+    const label = [...document.querySelectorAll('.move-label')].find(l => l.textContent.startsWith(name));
+    const ctx = document.createElement('canvas').getContext('2d');
+    const ink = el => { const t = el.firstChild, size = parseFloat(getComputedStyle(el).fontSize), out = [];
+        ctx.font = '700 ' + size + 'px "Noto Sans"'; const r = document.createRange();
+        for (let i = 0; i < t.length; i++) { if (/\\s/.test(t.data[i])) continue;
+            r.setStart(t, i); r.setEnd(t, i + 1); const b = r.getClientRects()[0], m = ctx.measureText(t.data[i]);
+            const base = b.top + m.fontBoundingBoxAscent;
+            out.push({ l: b.left - m.actualBoundingBoxLeft, r: b.left + m.actualBoundingBoxRight,
+                       t: base - m.actualBoundingBoxAscent, b: base + m.actualBoundingBoxDescent,
+                       hangs: m.actualBoundingBoxDescent > 0.1 * size }); }
+        return out; };
+    const a = ink(label.querySelector('.move-main')), c = ink(label.querySelector('.move-sub'));
+    let touch = false;
+    for (const g of a) for (const h of c) if (g.hangs && g.r > h.l && h.r > g.l && g.b > h.t) touch = true;
+    return { touch, pushed: !!label.querySelector('.move-sub').style.marginTop };
+}"""
+
+
+@pytest.mark.parametrize("viewport", list(VIEWPORTS))
+def test_hanging_letters_never_touch_the_bracket_line(label_page, browser, viewport):
+    """The bracket line is tucked up as in V1; where a g/j/p/q/y would touch
+    a letter below, only that label's bracket line drops to clear it."""
+    context = browser.new_context(viewport=VIEWPORTS[viewport])
+    page = context.new_page()
+    page.goto(label_page)
+    measure(page)
+    fire = page.evaluate(TAILS, "Fireman's Carry Powerslam")
+    assert fire == {"touch": False, "pushed": True}
+    assert page.evaluate(TAILS, "Panama Sunrise") == {"touch": False, "pushed": False}
+    context.close()
 
 
 def test_fit_holds_when_the_window_is_resized(label_page, browser):
